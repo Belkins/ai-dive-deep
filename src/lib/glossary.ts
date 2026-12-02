@@ -613,6 +613,24 @@ export const glossary: Record<string, GlossaryEntry> = {
       'A TypeScript or JavaScript function a mod registers on an event, shaped ($, e, next): it can let the event carry on, change it on the way, or answer it itself. Unlike a settings hook, it runs inside the session and can draw on screen.',
     related: ['Mod', 'Hook'],
   },
+  'Data licensing': {
+    term: 'Data licensing',
+    definition:
+      'Granting an AI developer scoped rights to train on or query private data while the owner keeps ownership of the asset, like leasing a building rather than selling it. Priced per unit (repository, company archive, hour, task, or agent trajectory) by scarcity, structure, and clean rights rather than per gigabyte. Market benchmarks live in <a href="/research-notes/#the-data-gold-rush-what-ai-labs-pay-for-private-data">Research Notes</a>.',
+    related: ['Data provenance', 'Zero-egress local custody', 'Receipt'],
+  },
+  'Data provenance': {
+    term: 'Data provenance',
+    definition:
+      'Verifiable evidence of where a dataset came from, who owns the rights, what consents exist, and what redaction or scrubbing ran before delivery. As synthetic generation drops toward zero cost, clean title and human-origin history become the scarce bottleneck.',
+    related: ['Data licensing', 'Receipt', 'Eval'],
+  },
+  'Zero-egress local custody': {
+    term: 'Zero-egress local custody',
+    definition:
+      'Running inspection, valuation, or redaction locally on the owner\u2019s own machine (for example through a local <code>stdio</code> MCP server) so only bounded counts and fixed labels leave the environment, never raw source code, operational archives, or credentials.',
+    related: ['MCP', 'stdio', 'Fail closed', 'Data licensing'],
+  },
 };
 
 export const glossaryTerms = Object.keys(glossary);

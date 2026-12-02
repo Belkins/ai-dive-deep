@@ -231,6 +231,10 @@ Most operators overestimate the difficulty. After your first server, every subse
 - **Rotate creds on a schedule.** OAuth refresh handles itself; API keys do not. Ninety-day rotation, written down somewhere.
 - **Pin SDK versions** in `package.json` and `requirements.txt`. MCP is moving fast and a breaking change in a minor release will ruin your Tuesday.
 
+<Callout type="tip" title="Production pattern: split local custody from hosted tools">
+One live production example of pairing both transports is [Rightmark MCP](https://rightmark.ai/connect-ai/), served over Streamable HTTP at `https://mcp.rightmark.ai/mcp` with 44 tools (six public read-only tools work with no sign-in) and OAuth 2.1 plus a browser approval gate (`rightmark.ai/mcp/approve/`) for every binding action. Sensitive inspection stays on the owner's computer through a separate local stdio server (`@rightmark/local-custody-mcp`) wrapping Repo Check 2.5.1 and Clean Room 0.2.0, so raw source code, operational archives, and credentials never leave local disk. Split hosted orchestration from zero-egress local custody whenever the underlying files cannot leave your network.
+</Callout>
+
 ## What the stack actually produces — four workflows
 
 Everything above is plumbing. Here's what the plumbing pumps. These four are from Anthropic's [small-business solutions](https://claude.com/solutions/small-business) — the owner with no finance team, no ops hire, no analyst, and the connector stack standing in for all three. I'm including them because the pattern is identical at portfolio scale; the only thing that changes is how many zeros are on the gap.

@@ -41,7 +41,7 @@ const render = (term) => renderToStaticMarkup(createElement(widget.default, { te
 
 test('every popover definition is rendered as the HTML it is written in, not as text', () => {
   const terms = Object.keys(glossary);
-  assert.equal(terms.length, 105);
+  assert.equal(terms.length, 108);
   // Escaped as text, a definition holding <code>, <a> or an entity would not appear verbatim.
   const asText = terms.filter((t) => !render(t).includes(`>${glossary[t].definition}</div>`));
   assert.deepEqual(asText, []);

@@ -65,7 +65,7 @@ test('glossary JSON-LD descriptions are plain text while the set keeps every ter
   const url = 'https://dive.vladyslavpodoliako.com/glossary/';
   const set = seo.createDefinedTermSet(`Glossary — ${PUBLISHER.name}`, url, Object.values(glossary));
   assert.equal(set.name, "Glossary — Vlad's Playbook");
-  assert.equal(set.hasDefinedTerm.length, 105);
+  assert.equal(set.hasDefinedTerm.length, 108);
   const withMarkup = set.hasDefinedTerm.filter((t) => /<\/?[a-z][^>]*>/i.test(t.description));
   assert.deepEqual(withMarkup.map((t) => t.name), []);
   const abliteration = set.hasDefinedTerm.find((t) => t.name === 'Abliteration');
