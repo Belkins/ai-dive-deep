@@ -14,9 +14,14 @@ const dataUrl = `data:text/javascript;base64,${Buffer.from(outputText).toString(
 const { MODEL_RELEASES, MODEL_RELEASES_CHECKED } = await import(dataUrl);
 
 test('new models retain exact API identities, release dates, and source provenance', () => {
-  assert.equal(MODEL_RELEASES_CHECKED, '2026-11-09');
+  assert.equal(MODEL_RELEASES_CHECKED, '2026-12-02');
   assert.deepEqual(MODEL_RELEASES.map((m) => m.modelId), [
+    'gemini-4-neon',
+    'gpt-6.2-astra',
+    'gpt-6.2-sol',
+    'gemini-4-hydrogen',
     'claude-fable-5-2',
+    'gemini-4-carbon',
     'claude-haiku-5-5',
     'claude-sonnet-5-5',
     'claude-opus-5-5',
@@ -33,21 +38,58 @@ test('new models retain exact API identities, release dates, and source provenan
 
 test('pricing qualifiers and fallback boundaries remain adjacent to headline rates', () => {
   const byId = Object.fromEntries(MODEL_RELEASES.map((m) => [m.modelId, m]));
-  const astra = byId['gpt-6-astra'];
-  const fable = byId['claude-fable-5-1'];
+  const neon = byId['gemini-4-neon'];
+  const carbon = byId['gemini-4-carbon'];
+  const hydrogen = byId['gemini-4-hydrogen'];
+  const astra62 = byId['gpt-6.2-astra'];
+  const sol62 = byId['gpt-6.2-sol'];
   const fable52 = byId['claude-fable-5-2'];
+  const haiku55 = byId['claude-haiku-5-5'];
+  const astra6 = byId['gpt-6-astra'];
+  const fable51 = byId['claude-fable-5-1'];
+
+  assert.equal(neon.inputPerMillion, 3);
+  assert.equal(neon.outputPerMillion, 15);
+  assert.match(neon.pricingNote, /\$0\.15.*explicit caching is not supported/);
+  assert.match(neon.availability, /No Free API tier/);
+
+  assert.equal(carbon.inputPerMillion, 4);
+  assert.equal(carbon.outputPerMillion, 20);
+  assert.match(carbon.pricingNote, /effective Dec 1, 2026/);
+  assert.match(carbon.boundary, /no xhigh/);
+
+  assert.equal(hydrogen.inputPerMillion, 1.5);
+  assert.equal(hydrogen.outputPerMillion, 7.5);
+  assert.match(hydrogen.pricingNote, /Free tier/);
+
+  assert.equal(astra62.inputPerMillion, 8);
+  assert.equal(astra62.outputPerMillion, 40);
+  assert.match(astra62.pricingNote, /\$0\.40\/MTok/);
+  assert.match(astra62.pricingNote, /272K.*\$16 \/ \$60/);
+  assert.match(astra62.boundary, /rejects reasoning\.effort set to "none"/);
+
+  assert.equal(sol62.inputPerMillion, 2);
+  assert.equal(sol62.outputPerMillion, 10);
+  assert.match(sol62.pricingNote, /\$0\.10\/MTok/);
+  assert.match(sol62.pricingNote, /272K.*\$4 \/ \$15/);
+
   assert.equal(fable52.inputPerMillion, 8);
   assert.equal(fable52.outputPerMillion, 40);
   assert.match(fable52.pricingNote, /Cache reads cost \$0\.20/);
-  assert.equal(astra.inputPerMillion, 10);
-  assert.equal(fable.inputPerMillion, 10);
-  assert.equal(astra.outputPerMillion, 50);
-  assert.equal(fable.outputPerMillion, 50);
-  assert.match(astra.pricingNote, /272K.*whole request.*\$20.*\$75/);
-  assert.match(fable.pricingNote, /Cache reads cost \$0\.25/);
-  assert.match(astra.availability, /Staged rollout/);
-  assert.match(fable.boundary, /fallback/);
-  assert.match(fable.boundary, /Restricted-access Mythos.*not interchangeable/);
+
+  assert.match(haiku55.context, /128,000-token maximum output/);
+  assert.match(haiku55.boundary, /100K prompt cliff/);
+
+  assert.equal(astra6.inputPerMillion, 10);
+  assert.equal(astra6.outputPerMillion, 50);
+  assert.match(astra6.availability, /Legacy since GPT-6\.2 Astra/);
+  assert.match(astra6.pricingNote, /272K.*whole request.*\$20.*\$75/);
+
+  assert.equal(fable51.inputPerMillion, 10);
+  assert.equal(fable51.outputPerMillion, 50);
+  assert.match(fable51.pricingNote, /Cache reads cost \$0\.25/);
+  assert.match(fable51.boundary, /fallback/);
+  assert.match(fable51.boundary, /Restricted-access Mythos.*not interchangeable/);
 });
 
 test('current model notes remain visibly untested and expose stable navigation target', () => {

@@ -54,11 +54,11 @@ const navItems = [
         <div id="leaderboard" data-section-target class="scroll-mt-24 mt-14">
           <h2 class="font-display text-3xl mb-4">The 2026 open-weights bench</h2>
           <div class="space-y-4 leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.88)' }}>
-            <p>This is the Onyx Open Source LLM Leaderboard, rebuilt as a tier list — snapshot from March 24, 2026. Tabs across the top swap categories. Filters let you slice by parameter size and by lab. The chips show MoE total params (active param counts are smaller — Kimi K2.5 is 1T total / ~32B active; DeepSeek V3.2 is 685B / 37B). Hover any model for license and strengths.</p>
+            <p>This is the Onyx Open Source LLM Leaderboard, rebuilt as a tier list — Onyx snapshot from October 13, 2026 (captured December 2, 2026; predates late-October and November releases such as Kimi K3.1 Pro, Mistral Large 4, and Tencent Hy4). Tabs across the top swap categories. Filters let you slice by parameter size and by lab. The chips show MoE total params (active param counts are smaller — Kimi K2.6 is 1T total / ~32B active; DeepSeek V3.2 is 685B / 37B). Hover any model for license and strengths.</p>
           </div>
           <OnyxLeaderboard client:visible />
           <div class="space-y-4 leading-relaxed mt-6" style={{ color: 'rgb(var(--fg) / 0.88)' }}>
-            <p>The load-bearing observation: six of six S-tier slots are Chinese labs. America's open-weights contribution to S-tier is zero. Meta's Llama 4 is C-tier. OpenAI's gpt-oss-120B is B-tier. Not a political claim — a procurement fact. If you run open weights for sovereignty, you trade US closed-model dependency for Chinese open-weight dependency. Choose deliberately, with eyes open.</p>
+            <p>The load-bearing observation: seven of seven S-tier slots are Chinese labs. America's open-weights contribution to S-tier is still zero — NVIDIA's Nemotron 3 Ultra reaches A-tier, OpenAI's gpt-oss-120B sits in B-tier, and Meta's Llama 4 Maverick stays in C-tier. Not a political claim — a procurement fact. If you run open weights for sovereignty, you trade US closed-model dependency for Chinese open-weight dependency. Choose deliberately, with eyes open.</p>
             <p>Second observation: <em>open weights ≠ open source</em>. Llama 4's Community License caps you at 700M MAU; Kimi K2.5 / K2.6 require attribution above $20M/month revenue. GLM-4.7, DeepSeek V3.2 / R1, Step-3.5-Flash, Qwen 3.x, and MiniMax M2.5 are all genuinely MIT or Apache 2.0. Read the LICENSE file before you wire one into production. The Hugging Face card is not the contract.</p>
             <p>My actual picks, May 2026, by job:</p>
             <ul class="list-disc pl-5 space-y-1.5">

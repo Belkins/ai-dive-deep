@@ -6,7 +6,7 @@ import {
 } from '@/lib/sovereign-stack';
 
 const TIER_ORDER: Tier[] = ['S', 'A', 'B', 'C', 'D'];
-const ALL_LABS: Lab[] = ['zai', 'moonshot', 'minimax', 'deepseek', 'stepfun', 'alibaba', 'mimo', 'mistral', 'nvidia', 'openai', 'meta', 'google'];
+const ALL_LABS = Object.keys(LAB_META) as Lab[];
 
 type SizeFilter = 'all' | 'small' | 'medium' | 'large';
 

@@ -130,12 +130,12 @@ export default function LMArenaLeaderboard() {
 
         <div className="lmb-foot">
           <span>
-            Captured {cat.source.captured} from Arena's published board. Ten of eleven Elo boards
-            were cross-checked against the {LMARENA_SNAPSHOT}{' '}
+            Captured {cat.source.captured}. Ten of eleven Elo boards were captured on {LMARENA_SNAPSHOT}{' '}
+            from Arena's official{' '}
             <a href={LMARENA_MIRROR} target="_blank" rel="noopener" style={{ color: 'rgb(var(--accent))' }}>
-              community mirror
+              Hugging Face leaderboard dataset
             </a>{' '}
-            capture; Image-to-Code is single-sourced. Arena remains the primary source.
+            (updated 2026-12-01); Image-to-Code retains its dated 2026-09-05 single-sourced capture because the HF dataset omits it. Arena remains the primary source.
           </span>
           <a href={cat.source.url} target="_blank" rel="noopener" style={{ color: 'rgb(var(--accent))', fontWeight: 600 }}>
             Open {cat.name} on arena.ai →

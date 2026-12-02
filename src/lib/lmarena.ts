@@ -1,56 +1,42 @@
 // Arena (formerly LMArena) leaderboard snapshot — a hand-verified static mirror
-// of the public boards. The live page blocks iframe embedding and Arena ships no
-// machine-readable public API, so this file is the one source of truth; edit it
-// and the widget re-renders.
+// of the public boards. The live page blocks iframe embedding and returned
+// HTTP 403 to automated requests on 2026-12-02, so ten of eleven Elo boards and
+// the overall Agent board were captured from Arena's official Hugging Face
+// dataset (`lmarena-ai/leaderboard-dataset`, lastModified 2026-12-01).
 //
-// Capture: 2026-09-05. All eleven Elo boards and the overall Agent board were
-// retrieved from their public arena.ai URLs and their embedded JSON parsed.
-// Elo rows retain Arena's rank and display name; scores are Math.round(rating).
-// Each `source` retains the exact published cutoff, counts and snapshot id,
-// separately from our capture date. Text and Vision use Arena's default
-// style-controlled overall boards; the other nine use raw overall boards.
-// Ten Elo boards plus Agent's top ten were corroborated against the community
-// mirror's data/2026-09-05/: ranks, names, scores and vote/session counts match.
-// Image-to-Code is still single-sourced. Arena is always the primary citation.
+// Elo rows retain Arena's published rank and display name; scores are
+// Math.round(rating). Each `source` retains the exact `leaderboard_publish_date`
+// and total model count separately from our capture date (`2026-12-02`). Text
+// and Vision use Arena's default style-controlled overall boards; the other nine
+// use raw overall boards.
+//
+// IMAGE-TO-CODE RETENTION: `image_to_webdev` (Image-to-Code) is absent from
+// `lmarena-ai/leaderboard-dataset` and from the community mirror (which stopped
+// capturing non-empty boards after 2026-10-07). Rather than fabricating rows,
+// Image-to-Code retains its dated 2026-09-05 single-sourced capture (`votes
+// through 2026-08-25`) with explicit provenance.
 //
 // THE BOARDS DO NOT SHARE A DATE. Arena recomputes each board on its own
-// cadence. Ten Elo cutoffs advanced since August; Document's published cutoff
-// is still 2026-07-26 and its displayed rows are unchanged. No board failed
-// retrieval. The current cutoff spread is 40 days (2026-07-26 to 2026-09-04).
-// Each category's visible `freshness` is the source cutoff, not today's date.
+// cadence. Across the ten HF-sourced Elo boards, publish dates span 2026-11-10
+// to 2026-11-30 (and Image-to-Code remains 2026-08-25). Each category's visible
+// `freshness` reflects the source cutoff, not our capture date.
 //
-// New-model availability was checked across ALL published entries, not just
-// the displayed top rows: claude-fable-5.1-max ranks only on Text (#3, 1504)
-// and Code (#1, 1763). No GPT-6 Astra variant has a published ranking on these
-// eleven overall Elo boards or overall Agent. Both families appear in Arena's
-// shared model catalog; catalog presence is not a scored leaderboard entry.
-//
-// Structural changes since the 2026-07-27 capture:
-//   1. Arena renamed three boards: WebDev → Code, Image-to-WebDev →
-//      Image-to-Code, Video Edit → Video-to-Video. The snapshot ids in the
-//      payload still carry the old slugs (`webdev-overall-raw`,
-//      `image_to_webdev-overall-raw`), which is how the continuity is provable.
-//   2. Arena's organization column now displays xAI's models under "SpaceXAI".
-//      This file keeps its own vendor taxonomy (`xai`, labelled "xAI").
-//
-// Methodology caveat that must travel with any diff against an older capture:
-// Arena's 2026-07-12 changelog states claude-fable-5's scores "have been updated
-// to reflect only votes collected on or after July 1" for Code, Vision, Document
-// and Search. Any Fable 5 delta vs. a pre-July mirror measures a methodology
-// change, not a capability change.
+// Note on `totalVotes`: Arena's official HF Parquet stores per-model `vote_count`
+// rather than a pre-aggregated board total, so `totalVotes` stays optional and
+// is retained only where directly published (Image-to-Code).
 
 export type Row = { rank: number; model: string; score: number; vendor: Vendor };
 export type Vendor =
   | 'anthropic' | 'openai' | 'google' | 'meta' | 'xai'
   | 'zhipu' | 'moonshot' | 'alibaba' | 'baidu' | 'bytedance'
-  | 'deepseek' | 'minimax' | 'nvidia' | 'other';
+  | 'deepseek' | 'minimax' | 'nvidia' | 'amazon' | 'microsoft' | 'other';
 
 export type ArenaSource = {
   url: string;
   snapshotId: string;
   captured: string;
   voteCutoffISOString: string;
-  totalVotes: number;
+  totalVotes?: number;
   totalModels: number;
 };
 
@@ -66,9 +52,9 @@ export type Category = {
   note?: string;
 };
 
-export const LMARENA_SNAPSHOT = '2026-09-05';
+export const LMARENA_SNAPSHOT = '2026-12-02';
 export const LMARENA_LIVE = 'https://arena.ai/leaderboard';
-export const LMARENA_MIRROR = 'https://github.com/oolong-tea-2026/arena-ai-leaderboards/tree/main/data/2026-09-05';
+export const LMARENA_MIRROR = 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset';
 
 export const VENDOR_META: Record<Vendor, { label: string; color: string }> = {
   anthropic: { label: 'Anthropic', color: '#FF6B2C' },
@@ -84,78 +70,78 @@ export const VENDOR_META: Record<Vendor, { label: string; color: string }> = {
   deepseek:  { label: 'DeepSeek',  color: '#4D6BFE' },
   minimax:   { label: 'MiniMax',   color: '#E8554E' },
   nvidia:    { label: 'NVIDIA',    color: '#77B900' },
+  amazon:    { label: 'Amazon',    color: '#FF9900' },
+  microsoft: { label: 'Microsoft', color: '#00A4EF' },
   other:     { label: '',          color: '#71717A' },
 };
 
-// Effort suffixes and harness parentheticals are load-bearing. Fable 5.1's
-// `max` result is not a result for `high` or the default API configuration.
-// Opus 5 high/max and Sol's `(codex-harness)` remain distinct competitors.
-// Board intervals in notes are rounded endpoints from Arena's rating bounds;
-// overlapping intervals do not establish a statistically resolved winner.
+// Effort parentheticals are load-bearing. `Gemini 4 Carbon (High)` is Google's
+// ceiling on Carbon (no xHigh); `Claude Fable 5.2 (xHigh)` on Code is not a
+// result for `High` or default API settings. Board intervals in notes are
+// rounded endpoints from Arena's rating bounds; overlapping intervals do not
+// establish a statistically resolved winner.
 export const LMARENA: Category[] = [
   {
     id: 'text',
     name: 'Text',
     blurb: 'The headline board — head-to-head chat votes.',
-    freshness: 'votes through 2026-09-02 · 8.00M votes · 400 models',
+    freshness: 'votes through 2026-11-22 · 427 models · official HF dataset',
     source: {
       url: 'https://arena.ai/leaderboard/text',
       snapshotId: 'leaderboard-sets/public/leaderboards/text-overall-style_control/leaderboard-snapshots/latest',
-      captured: '2026-09-05',
-      voteCutoffISOString: '2026-09-02T21:00:00.000Z',
-      totalVotes: 7999020,
-      totalModels: 400,
+      captured: '2026-12-02',
+      voteCutoffISOString: '2026-11-22T00:00:00.000Z',
+      totalModels: 427,
     },
     rows: [
-      { rank: 1,  model: 'claude-fable-5',          score: 1507, vendor: 'anthropic' },
-      { rank: 2,  model: 'claude-opus-4-6-high',    score: 1505, vendor: 'anthropic' },
-      { rank: 3,  model: 'claude-fable-5.1-max',    score: 1504, vendor: 'anthropic' },
-      { rank: 4,  model: 'claude-opus-4-7-high',    score: 1502, vendor: 'anthropic' },
-      { rank: 5,  model: 'muse-spark-1.2 (xHigh)',  score: 1499, vendor: 'meta' },
-      { rank: 6,  model: 'claude-opus-4-6',         score: 1498, vendor: 'anthropic' },
-      { rank: 7,  model: 'claude-opus-4-7',         score: 1494, vendor: 'anthropic' },
-      { rank: 8,  model: 'gemini-3.8-flash-high',   score: 1494, vendor: 'google' },
-      { rank: 9,  model: 'claude-opus-5-high',      score: 1493, vendor: 'anthropic' },
-      { rank: 10, model: 'muse-spark-1.1',          score: 1492, vendor: 'meta' },
-      { rank: 11, model: 'gemini-3.7-flash-high',   score: 1491, vendor: 'google' },
-      { rank: 12, model: 'kimi-k3-max',             score: 1489, vendor: 'moonshot' },
+      { rank: 1,  model: 'Gemini 4 Carbon (High)',  score: 1527, vendor: 'google' },
+      { rank: 2,  model: 'Gemini 4 Argon (High)',   score: 1520, vendor: 'google' },
+      { rank: 3,  model: 'Gemini 4 Neon (High)',    score: 1512, vendor: 'google' },
+      { rank: 4,  model: 'Muse Wonder (Max)',       score: 1512, vendor: 'meta' },
+      { rank: 5,  model: 'Claude Opus 5.5 (High)',  score: 1507, vendor: 'anthropic' },
+      { rank: 6,  model: 'Claude Fable 5 (High)',   score: 1504, vendor: 'anthropic' },
+      { rank: 7,  model: 'Claude Opus 4.6 (High)',  score: 1503, vendor: 'anthropic' },
+      { rank: 8,  model: 'Claude Fable 5.2 (Max)',  score: 1502, vendor: 'anthropic' },
+      { rank: 9,  model: 'Claude Fable 5.1 (Max)',  score: 1502, vendor: 'anthropic' },
+      { rank: 10, model: 'Claude Opus 4.7 (High)',  score: 1501, vendor: 'anthropic' },
+      { rank: 11, model: 'Gemini 3.8 Flash (High)', score: 1498, vendor: 'google' },
+      { rank: 12, model: 'Muse Spark 1.3 (Max)',    score: 1498, vendor: 'meta' },
     ],
-    note: 'Style-controlled overall board. Fable 5.1 enters at #3 as claude-fable-5.1-max: 1504 on 2,906 votes, with a 1493–1515 interval that overlaps Fable 5 at #1 (1502–1512). This is a max-effort result, not a generic Fable 5.1 score. Gemini 3.8 Flash and 3.7 Flash carry Arena\'s Preliminary flag. No OpenAI model is in the top 12; GPT-6 Astra is catalog-listed but has no published row on this board.',
+    note: 'Style-controlled overall board. Google sweeps #1–#3: Gemini 4 Carbon (High) leads at 1527 on 4,255 votes (1517–1536), overlapping #2 Gemini 4 Argon (High) at 1520 (1515–1525; deprecated effective 2026-12-15, routing to Carbon) and Argon overlapping #3 Gemini 4 Neon (High) at 1512 (1504–1521, 5,611 votes). Neon (#3) and Muse Wonder (Max) (#4) both round to 1512 with distinct unrounded ratings (1512.2 vs 1511.9). No OpenAI model appears in the top 12 on style-controlled Text.',
   },
   {
     id: 'code',
     name: 'Code',
     blurb: 'Build a working web app from a prompt.',
-    freshness: 'votes through 2026-09-04 · 0.65M votes · 125 models',
+    freshness: 'votes through 2026-11-23 · 162 models · official HF dataset',
     source: {
       url: 'https://arena.ai/leaderboard/code',
       snapshotId: 'leaderboard-sets/public/leaderboards/webdev-overall-raw/leaderboard-snapshots/latest',
-      captured: '2026-09-05',
-      voteCutoffISOString: '2026-09-04T17:00:00.000Z',
-      totalVotes: 648157,
-      totalModels: 125,
+      captured: '2026-12-02',
+      voteCutoffISOString: '2026-11-23T00:00:00.000Z',
+      totalModels: 162,
     },
     rows: [
-      { rank: 1,  model: 'claude-fable-5.1-max',               score: 1763, vendor: 'anthropic' },
-      { rank: 2,  model: 'qwen3.8-max-0902',                   score: 1689, vendor: 'alibaba' },
-      { rank: 3,  model: 'claude-opus-5-max',                  score: 1687, vendor: 'anthropic' },
-      { rank: 4,  model: 'kimi-k3-max',                        score: 1674, vendor: 'moonshot' },
-      { rank: 5,  model: 'qwen3.8-max',                        score: 1670, vendor: 'alibaba' },
-      { rank: 6,  model: 'claude-opus-5-high',                 score: 1662, vendor: 'anthropic' },
-      { rank: 7,  model: 'claude-fable-5',                     score: 1629, vendor: 'anthropic' },
-      { rank: 8,  model: 'grok-4.6-high',                      score: 1625, vendor: 'xai' },
-      { rank: 9,  model: 'qwen3.8-flash-next',                 score: 1625, vendor: 'alibaba' },
-      { rank: 10, model: 'hy4-preview',                        score: 1623, vendor: 'other' },
-      { rank: 11, model: 'muse-spark-1.3 (xHigh)',             score: 1618, vendor: 'meta' },
-      { rank: 12, model: 'gpt-5.6-sol-xhigh (codex-harness)',  score: 1618, vendor: 'openai' },
+      { rank: 1,  model: 'Claude Fable 5.2 (xHigh)',  score: 1822, vendor: 'anthropic' },
+      { rank: 2,  model: 'Claude Opus 5.5 (Max)',     score: 1820, vendor: 'anthropic' },
+      { rank: 3,  model: 'Claude Sonnet 5.5 (xHigh)', score: 1773, vendor: 'anthropic' },
+      { rank: 4,  model: 'Gemini 4 Carbon (High)',    score: 1769, vendor: 'google' },
+      { rank: 5,  model: 'Gemini 4 Neon (xHigh)',     score: 1765, vendor: 'google' },
+      { rank: 6,  model: 'GPT-6 Astra (Max)',         score: 1764, vendor: 'openai' },
+      { rank: 7,  model: 'GPT-6.2 Astra (Max)',       score: 1761, vendor: 'openai' },
+      { rank: 8,  model: 'GPT-6.2 Sol (Max)',         score: 1755, vendor: 'openai' },
+      { rank: 9,  model: 'Qwen4-Max (xHigh)',         score: 1752, vendor: 'alibaba' },
+      { rank: 10, model: 'GPT-6.1 Sol (Max)',         score: 1745, vendor: 'openai' },
+      { rank: 11, model: 'Claude Fable 5.1 (Max)',    score: 1742, vendor: 'anthropic' },
+      { rank: 12, model: 'Muse Wonder Full (Max)',    score: 1724, vendor: 'meta' },
     ],
-    note: 'The payload still calls this board webdev. Fable 5.1 at max leads at 1763 on 2,227 votes (1746–1779), above #2 Qwen3.8 Max 0902 at 1689 (1672–1706). The intervals do not overlap, but this is web-app preference evidence, not repository-resolution or general-agent evidence. Arena marks the Qwen rows at #2, #5 and #9 and hy4-preview at #10 as Preliminary. Sol retains its xhigh effort and codex-harness qualifier. Astra has no published row.',
+    note: 'The dataset still names this board webdev. Anthropic sweeps #1–#3: Claude Fable 5.2 (xHigh) at 1822 on 2,159 votes (1806–1837) and Claude Opus 5.5 (Max) at 1820 on 5,121 votes (1810–1831) are statistically tied ~50 Elo points ahead of the #3–#9 cluster (1752–1773, overlapping CIs across Sonnet 5.5, Gemini 4 Carbon/Neon, GPT-6/6.2, and Qwen4-Max). Web-app preference is not repository-resolution or general-agent evidence.',
   },
   {
     id: 'image-to-code',
     name: 'Image-to-Code',
     blurb: 'Turn a screenshot into a working front-end.',
-    freshness: 'votes through 2026-08-25 · 110K votes · 44 models · single-sourced',
+    freshness: 'votes through 2026-08-25 · 110K votes · 44 models · dated 2026-09-05 capture (omitted from HF dataset)',
     source: {
       url: 'https://arena.ai/leaderboard/image-to-code',
       snapshotId: 'leaderboard-sets/public/leaderboards/image_to_webdev-overall-raw/leaderboard-snapshots/latest',
@@ -176,223 +162,215 @@ export const LMARENA: Category[] = [
       { rank: 9,  model: 'claude-opus-4-7',                    score: 1564, vendor: 'anthropic' },
       { rank: 10, model: 'gemini-3.6-flash-high',              score: 1544, vendor: 'google' },
     ],
-    note: 'Single-sourced from Arena\'s image_to_webdev payload. Opus 5 at max leads on 1,765 votes (1649–1680), clear of Fable 5\'s 1611–1635 interval. Qwen3.8 Max at #3 carries Arena\'s Preliminary flag. This board still has relatively thin samples and an August 25 cutoff. Neither Fable 5.1 nor Astra has a published row; do not transfer their Text or Code results here.',
+    note: 'Dated 2026-09-05 single-sourced capture retained honestly: Arena\'s official Hugging Face dataset omits image_to_webdev, and direct arena.ai requests returned HTTP 403 on 2026-12-02. Opus 5 at max led on 1,765 votes (1649–1680). Do not transfer December Text or Code scores for Fable 5.2, GPT-6.2, or Gemini 4 here.',
   },
   {
     id: 'document',
     name: 'Document',
     blurb: 'Long-document reasoning and synthesis.',
-    freshness: 'votes through 2026-07-26 · 0.32M votes · 39 models · cutoff unchanged since July',
+    freshness: 'votes through 2026-11-30 · 48 models · official HF dataset',
     source: {
       url: 'https://arena.ai/leaderboard/document',
       snapshotId: 'leaderboard-sets/public/leaderboards/document-overall-raw/leaderboard-snapshots/latest',
-      captured: '2026-09-05',
-      voteCutoffISOString: '2026-07-26T18:00:00.000Z',
-      totalVotes: 322650,
-      totalModels: 39,
+      captured: '2026-12-02',
+      voteCutoffISOString: '2026-11-30T00:00:00.000Z',
+      totalModels: 48,
     },
     rows: [
-      { rank: 1,  model: 'claude-opus-5-high',    score: 1520, vendor: 'anthropic' },
-      { rank: 2,  model: 'claude-opus-4-6',       score: 1510, vendor: 'anthropic' },
-      { rank: 3,  model: 'claude-opus-4-6-high',  score: 1506, vendor: 'anthropic' },
-      { rank: 4,  model: 'claude-fable-5',        score: 1504, vendor: 'anthropic' },
-      { rank: 5,  model: 'claude-opus-4-7',       score: 1498, vendor: 'anthropic' },
-      { rank: 6,  model: 'claude-opus-4-7-high',  score: 1497, vendor: 'anthropic' },
-      { rank: 7,  model: 'gpt-5.5-high',          score: 1485, vendor: 'openai' },
-      { rank: 8,  model: 'claude-sonnet-4-6',     score: 1483, vendor: 'anthropic' },
-      { rank: 9,  model: 'gpt-5.5',               score: 1480, vendor: 'openai' },
-      { rank: 10, model: 'gpt-5.6-terra-xhigh',   score: 1479, vendor: 'openai' },
+      { rank: 1,  model: 'Claude Fable 5.1 (Max)',  score: 1514, vendor: 'anthropic' },
+      { rank: 2,  model: 'Claude Opus 5 (High)',    score: 1509, vendor: 'anthropic' },
+      { rank: 3,  model: 'Claude Opus 4.6 (High)',  score: 1507, vendor: 'anthropic' },
+      { rank: 4,  model: 'Claude Opus 4.6',         score: 1506, vendor: 'anthropic' },
+      { rank: 5,  model: 'Claude Fable 5 (High)',   score: 1496, vendor: 'anthropic' },
+      { rank: 6,  model: 'Claude Opus 4.7 (High)',  score: 1495, vendor: 'anthropic' },
+      { rank: 7,  model: 'Claude Opus 4.7',         score: 1495, vendor: 'anthropic' },
+      { rank: 8,  model: 'GPT-5.5 (High)',          score: 1485, vendor: 'openai' },
+      { rank: 9,  model: 'Gemini 3.8 Flash (High)', score: 1484, vendor: 'google' },
+      { rank: 10, model: 'Claude Sonnet 4.6',       score: 1482, vendor: 'anthropic' },
     ],
-    note: 'Rechecked September 5: Arena still publishes the July 26 cutoff and the same displayed rows. This does not establish that no new votes have been collected. Opus 5 high leads on 1,663 votes versus #2\'s 37,271, with overlapping intervals (1505–1535 vs 1504–1516). Neither Fable 5.1 nor Astra has a published row. This remains a July result, not a September document evaluation.',
+    note: 'Finally advanced past the July cutoff (now published 2026-11-30 across 48 models). Claude Fable 5.1 (Max) leads at 1514 on 1,443 votes (1499–1529), overlapping #2 Opus 5 (High) (1503–1514) through #4 Opus 4.6 (1501–1512). Neither Fable 5.2, GPT-6.2, nor Gemini 4 ranks in the top 15 on this board yet.',
   },
   {
     id: 'vision',
     name: 'Vision',
     blurb: 'Understanding images, charts, and screenshots.',
-    freshness: 'votes through 2026-08-27 · 1.26M votes · 148 models',
+    freshness: 'votes through 2026-11-25 · 170 models · official HF dataset',
     source: {
       url: 'https://arena.ai/leaderboard/vision',
       snapshotId: 'leaderboard-sets/public/leaderboards/vision-overall-style_control/leaderboard-snapshots/latest',
-      captured: '2026-09-05',
-      voteCutoffISOString: '2026-08-27T13:00:00.000Z',
-      totalVotes: 1258468,
-      totalModels: 148,
+      captured: '2026-12-02',
+      voteCutoffISOString: '2026-11-25T00:00:00.000Z',
+      totalModels: 170,
     },
     rows: [
-      { rank: 1,  model: 'claude-fable-5',          score: 1313, vendor: 'anthropic' },
-      { rank: 2,  model: 'claude-opus-4-7-high',    score: 1301, vendor: 'anthropic' },
-      { rank: 3,  model: 'qwen3.8-max',             score: 1300, vendor: 'alibaba' },
-      { rank: 4,  model: 'claude-opus-4-7',         score: 1299, vendor: 'anthropic' },
-      { rank: 5,  model: 'claude-opus-4-6-high',    score: 1299, vendor: 'anthropic' },
-      { rank: 6,  model: 'muse-spark',              score: 1294, vendor: 'meta' },
-      { rank: 7,  model: 'claude-opus-4-6',         score: 1293, vendor: 'anthropic' },
-      { rank: 8,  model: 'muse-spark-1.2 (xHigh)',  score: 1292, vendor: 'meta' },
-      { rank: 9,  model: 'claude-opus-5-high',      score: 1290, vendor: 'anthropic' },
-      { rank: 10, model: 'gemini-3-pro',            score: 1289, vendor: 'google' },
+      { rank: 1,  model: 'Claude Fable 5 (High)',   score: 1309, vendor: 'anthropic' },
+      { rank: 2,  model: 'Claude Fable 5.2 (Max)',  score: 1302, vendor: 'anthropic' },
+      { rank: 3,  model: 'Claude Opus 4.7',         score: 1299, vendor: 'anthropic' },
+      { rank: 4,  model: 'Claude Opus 4.6 (High)',  score: 1298, vendor: 'anthropic' },
+      { rank: 5,  model: 'Claude Opus 4.7 (High)',  score: 1298, vendor: 'anthropic' },
+      { rank: 6,  model: 'Qwen3.8-Max',             score: 1295, vendor: 'alibaba' },
+      { rank: 7,  model: 'Gemini 3.7 Flash (High)', score: 1294, vendor: 'google' },
+      { rank: 8,  model: 'Muse Spark',              score: 1294, vendor: 'meta' },
+      { rank: 9,  model: 'Claude Opus 4.6',         score: 1293, vendor: 'anthropic' },
+      { rank: 10, model: 'Muse Spark 1.2 (xHigh)',  score: 1293, vendor: 'meta' },
     ],
-    note: 'Style-controlled overall board. Fable 5 holds #1 at 1313 on 10,002 votes, but its 1305–1322 interval overlaps #2 Opus 4.7 high\'s 1295–1308. Ranks 2–10 span 12 Elo points. The published cutoff is August 27; neither Fable 5.1 nor Astra has a scored row, even though both families appear in Arena\'s shared catalog.',
+    note: 'Style-controlled overall board. Claude Fable 5 (High) holds #1 at 1309 on 15,428 votes (1302–1316), overlapping #2 Claude Fable 5.2 (Max) at 1302 on 1,776 votes (1287–1317). Ranks 2–10 sit within 9 Elo points. Neither GPT-6.2 nor Gemini 4 ranks in the top 10 yet.',
   },
   {
     id: 'search',
     name: 'Search',
     blurb: 'Grounded answers with live web retrieval.',
-    freshness: 'votes through 2026-08-24 · 1.11M votes · 34 models',
+    freshness: 'votes through 2026-11-19 · 45 models · official HF dataset',
     source: {
       url: 'https://arena.ai/leaderboard/search',
       snapshotId: 'leaderboard-sets/public/leaderboards/search-overall-raw/leaderboard-snapshots/latest',
-      captured: '2026-09-05',
-      voteCutoffISOString: '2026-08-24T20:00:00.000Z',
-      totalVotes: 1110523,
-      totalModels: 34,
+      captured: '2026-12-02',
+      voteCutoffISOString: '2026-11-19T00:00:00.000Z',
+      totalModels: 45,
     },
     rows: [
-      { rank: 1,  model: 'gpt-5.6-sol-xhigh',         score: 1257, vendor: 'openai' },
-      { rank: 2,  model: 'claude-opus-4-6-search',    score: 1253, vendor: 'anthropic' },
-      { rank: 3,  model: 'gpt-5.5-search',            score: 1242, vendor: 'openai' },
-      { rank: 4,  model: 'claude-opus-4-7',           score: 1233, vendor: 'anthropic' },
-      { rank: 5,  model: 'claude-fable-5',            score: 1230, vendor: 'anthropic' },
-      { rank: 6,  model: 'ernie-5.1',                 score: 1227, vendor: 'baidu' },
-      { rank: 7,  model: 'claude-sonnet-4-6-search',  score: 1221, vendor: 'anthropic' },
-      { rank: 8,  model: 'grok-4.5',                  score: 1213, vendor: 'xai' },
-      { rank: 9,  model: 'gemini-3.1-pro-grounding',  score: 1210, vendor: 'google' },
-      { rank: 10, model: 'gemini-3-pro-grounding',    score: 1207, vendor: 'google' },
+      { rank: 1,  model: 'Amazon-Web-Search-Agent',  score: 1266, vendor: 'amazon' },
+      { rank: 2,  model: 'Qwen3.8-Max',              score: 1261, vendor: 'alibaba' },
+      { rank: 3,  model: 'GPT-5.6 Sol (xHigh)',      score: 1256, vendor: 'openai' },
+      { rank: 4,  model: 'Claude Opus 4.6 (Search)', score: 1252, vendor: 'anthropic' },
+      { rank: 5,  model: 'GPT-5.5 (Search)',         score: 1246, vendor: 'openai' },
+      { rank: 6,  model: 'Claude Opus 5 (High)',     score: 1238, vendor: 'anthropic' },
+      { rank: 7,  model: 'Claude Fable 5.1 (High)',  score: 1237, vendor: 'anthropic' },
+      { rank: 8,  model: 'GPT-6 Astra (Max)',        score: 1231, vendor: 'openai' },
+      { rank: 9,  model: 'Claude Opus 4.7',          score: 1230, vendor: 'anthropic' },
+      { rank: 10, model: 'GPT-6.1 Sol (Max)',        score: 1230, vendor: 'openai' },
     ],
-    note: 'This board has finally advanced beyond July. GPT-5.6 Sol xhigh leads at 1257 on 29,663 votes (1250–1265), but overlaps #2 Opus 4.6 Search at 1253 (1248–1258). Arena\'s display name omits -search from Sol; the published model key is gpt-5.6-sol-search-xhigh. Neither Astra nor Fable 5.1 has a published row. Search scores should not be substituted for ordinary chat scores.',
+    note: 'Amazon-Web-Search-Agent enters at #1 with 1266 on 1,565 votes (1251–1281), overlapping #2 Qwen3.8-Max (1250–1272) and #3 GPT-5.6 Sol (xHigh) (1250–1263, 68,265 votes). Search scores measure retrieval-and-synthesis pipelines and should not be substituted for base chat rankings.',
   },
   {
     id: 'text-to-image',
     name: 'Text-to-Image',
     blurb: 'Generate an image from a prompt.',
-    freshness: 'votes through 2026-09-04 · 6.12M votes · 76 models',
+    freshness: 'votes through 2026-11-29 · 88 models · official HF dataset',
     source: {
       url: 'https://arena.ai/leaderboard/text-to-image',
       snapshotId: 'leaderboard-sets/public/leaderboards/text_to_image-overall-raw/leaderboard-snapshots/latest',
-      captured: '2026-09-05',
-      voteCutoffISOString: '2026-09-04T12:00:00.000Z',
-      totalVotes: 6120042,
-      totalModels: 76,
+      captured: '2026-12-02',
+      voteCutoffISOString: '2026-11-29T00:00:00.000Z',
+      totalModels: 88,
     },
     rows: [
-      { rank: 1,  model: 'gpt-image-2 (medium)',                                 score: 1382, vendor: 'openai' },
-      { rank: 2,  model: 'mai-image-2.6',                                        score: 1332, vendor: 'other' },
-      { rank: 3,  model: 'grok-imagine-image-2.0 (low)',                         score: 1315, vendor: 'xai' },
-      { rank: 4,  model: 'reve-2.1',                                             score: 1301, vendor: 'other' },
-      { rank: 5,  model: 'muse-image',                                           score: 1279, vendor: 'meta' },
-      { rank: 6,  model: 'reve-2.0',                                             score: 1270, vendor: 'other' },
-      { rank: 7,  model: 'gemini-3.1-flash-image (nano-banana-2) [web-search]',  score: 1261, vendor: 'google' },
-      { rank: 8,  model: 'seedream-5.0-pro',                                     score: 1258, vendor: 'bytedance' },
-      { rank: 9,  model: 'qwen-image-3.0-pro',                                   score: 1254, vendor: 'alibaba' },
-      { rank: 10, model: 'mai-image-2.5',                                        score: 1254, vendor: 'other' },
+      { rank: 1,  model: 'GPT-Image-2.5 Sunburst',          score: 1430, vendor: 'openai' },
+      { rank: 2,  model: 'GPT-Image-2.6 Sunburst (Medium)', score: 1414, vendor: 'openai' },
+      { rank: 3,  model: 'GPT-Image-2.5 Flare',             score: 1397, vendor: 'openai' },
+      { rank: 4,  model: 'GPT-Image-2 (Medium)',            score: 1382, vendor: 'openai' },
+      { rank: 5,  model: 'MAI-Image-2.7',                   score: 1378, vendor: 'microsoft' },
+      { rank: 6,  model: 'GPT-Image-2.6 Flare (Medium)',    score: 1377, vendor: 'openai' },
+      { rank: 7,  model: 'MAI-Image-2.6',                   score: 1329, vendor: 'microsoft' },
+      { rank: 8,  model: 'Grok Imagine Image 2.0',          score: 1318, vendor: 'xai' },
+      { rank: 9,  model: 'Gemini Nano Banana 2.1',          score: 1305, vendor: 'google' },
+      { rank: 10, model: 'Reve 2.1',                        score: 1302, vendor: 'other' },
     ],
-    note: 'gpt-image-2 (medium) leads at 1382, 50 points above Microsoft\'s mai-image-2.6 at 1332. The latter is no longer labelled -preview and has 10,086 votes (1325–1339), well below the leader\'s 1377–1386 interval. Grok Imagine Image 2.0 (low) remains Preliminary on 2,682 votes. Preserve the medium/low and web-search configuration labels when comparing.',
+    note: 'OpenAI sweeps #1–#4 and #6: GPT-Image-2.5 Sunburst leads at 1430 on 83,564 votes (1425–1434), clear of #2 GPT-Image-2.6 Sunburst (Medium) at 1414 (1407–1421). Microsoft\'s MAI-Image-2.7 moves to #5 (1378), and Gemini Nano Banana 2.1 enters at #9 (1305). Preserve quality-tier labels when comparing.',
   },
   {
     id: 'image-edit',
     name: 'Image Edit',
     blurb: 'Edit an existing image to instruction.',
-    freshness: 'votes through 2026-09-03 · 29.43M votes · 53 models',
+    freshness: 'votes through 2026-11-29 · 65 models · official HF dataset',
     source: {
       url: 'https://arena.ai/leaderboard/image-edit',
       snapshotId: 'leaderboard-sets/public/leaderboards/image_edit-overall-raw/leaderboard-snapshots/latest',
-      captured: '2026-09-05',
-      voteCutoffISOString: '2026-09-03T22:00:00.000Z',
-      totalVotes: 29426679,
-      totalModels: 53,
+      captured: '2026-12-02',
+      voteCutoffISOString: '2026-11-29T00:00:00.000Z',
+      totalModels: 65,
     },
     rows: [
-      { rank: 1,  model: 'gpt-image-2 (medium)',                                 score: 1461, vendor: 'openai' },
-      { rank: 2,  model: 'mai-image-2.6',                                        score: 1439, vendor: 'other' },
-      { rank: 3,  model: 'grok-imagine-image-2.0 (low)',                         score: 1439, vendor: 'xai' },
-      { rank: 4,  model: 'muse-image',                                           score: 1403, vendor: 'meta' },
-      { rank: 5,  model: 'mai-image-2.5',                                        score: 1400, vendor: 'other' },
-      { rank: 6,  model: 'seedream-5.0-pro',                                     score: 1394, vendor: 'bytedance' },
-      { rank: 7,  model: 'chatgpt-image-latest-high-fidelity (20251216)',        score: 1390, vendor: 'openai' },
-      { rank: 8,  model: 'grok-imagine-image-quality (20260519)',                score: 1390, vendor: 'xai' },
-      { rank: 9,  model: 'gemini-3-pro-image-2k (nano-banana-pro)',              score: 1390, vendor: 'google' },
-      { rank: 10, model: 'gemini-3.1-flash-image (nano-banana-2) [web-search]',  score: 1388, vendor: 'google' },
+      { rank: 1,  model: 'GPT-Image-2.5 Sunburst',          score: 1519, vendor: 'openai' },
+      { rank: 2,  model: 'GPT-Image-2.5 Flare',             score: 1484, vendor: 'openai' },
+      { rank: 3,  model: 'GPT-Image-2.6 Sunburst (Medium)', score: 1480, vendor: 'openai' },
+      { rank: 4,  model: 'MAI-Image-2.7',                   score: 1472, vendor: 'microsoft' },
+      { rank: 5,  model: 'GPT-Image-2 (Medium)',            score: 1461, vendor: 'openai' },
+      { rank: 6,  model: 'GPT-Image-2.6 Flare (Medium)',    score: 1458, vendor: 'openai' },
+      { rank: 7,  model: 'Grok Imagine Image 2.0',          score: 1438, vendor: 'xai' },
+      { rank: 8,  model: 'MAI-Image-2.6',                   score: 1427, vendor: 'microsoft' },
+      { rank: 9,  model: 'Grok Imagine Image 2.0 (20260801)', score: 1419, vendor: 'xai' },
+      { rank: 10, model: 'Gemini Nano Banana 2.1',          score: 1417, vendor: 'google' },
     ],
-    note: '29.43M total votes. Microsoft\'s mai-image-2.6 moves to #2 on 5,086 votes, narrowly ahead of Grok Imagine Image 2.0 (low), which Arena still marks Preliminary. Both round to 1439 with overlapping intervals (1429–1448 and 1430–1447); their distinct published ranks must not be reconstructed from rounded scores. gpt-image-2 (medium) remains #1 at 1461.',
+    note: 'GPT-Image-2.5 Sunburst leads cleanly at 1519 on 172,922 votes (1515–1523), 35 points ahead of #2 GPT-Image-2.5 Flare (1484, 1480–1488), which overlaps #3 GPT-Image-2.6 Sunburst (Medium) (1475–1486). Gemini Nano Banana 2.1 sits at #10 on 215,621 votes.',
   },
   {
     id: 'text-to-video',
     name: 'Text-to-Video',
     blurb: 'Generate video from a prompt.',
-    freshness: 'votes through 2026-09-04 · 0.67M votes · 47 models',
+    freshness: 'votes through 2026-11-30 · 51 models · official HF dataset',
     source: {
       url: 'https://arena.ai/leaderboard/text-to-video',
       snapshotId: 'leaderboard-sets/public/leaderboards/text_to_video-overall-raw/leaderboard-snapshots/latest',
-      captured: '2026-09-05',
-      voteCutoffISOString: '2026-09-04T16:00:00.000Z',
-      totalVotes: 668045,
-      totalModels: 47,
+      captured: '2026-12-02',
+      voteCutoffISOString: '2026-11-30T00:00:00.000Z',
+      totalModels: 51,
     },
     rows: [
-      { rank: 1,  model: 'gemini-omni-1.1-flash',       score: 1515, vendor: 'google' },
-      { rank: 2,  model: 'gemini-omni-flash',           score: 1511, vendor: 'google' },
-      { rank: 3,  model: 'wan3.0',                      score: 1494, vendor: 'alibaba' },
-      { rank: 4,  model: 'flux-3-video',                score: 1494, vendor: 'other' },
-      { rank: 5,  model: 'dreamina-seedance-2.5-720p',  score: 1482, vendor: 'bytedance' },
-      { rank: 6,  model: 'dreamina-seedance-2.0-720p',  score: 1479, vendor: 'bytedance' },
-      { rank: 7,  model: 'minimax-h3',                  score: 1462, vendor: 'minimax' },
-      { rank: 8,  model: 'muse-video',                  score: 1456, vendor: 'meta' },
-      { rank: 9,  model: 'happyhorse-1.0',              score: 1427, vendor: 'alibaba' },
-      { rank: 10, model: 'sora-2-pro',                  score: 1367, vendor: 'openai' },
+      { rank: 1,  model: 'Gemini Omni 1.2 Flash',        score: 1541, vendor: 'google' },
+      { rank: 2,  model: 'Gemini Omni 1.1 Flash',        score: 1514, vendor: 'google' },
+      { rank: 3,  model: 'gemini-omni-flash',            score: 1511, vendor: 'google' },
+      { rank: 4,  model: 'kling-4.0-20261103',           score: 1505, vendor: 'other' },
+      { rank: 5,  model: 'Grok Imagine Video 1.5',       score: 1487, vendor: 'xai' },
+      { rank: 6,  model: 'Dreamina Seedance 2.5 (720p)', score: 1487, vendor: 'bytedance' },
+      { rank: 7,  model: 'Dreamina Seedance 2.0 (720p)', score: 1480, vendor: 'bytedance' },
+      { rank: 8,  model: 'Wan 3.0',                      score: 1476, vendor: 'alibaba' },
+      { rank: 9,  model: 'Muse Video',                   score: 1458, vendor: 'meta' },
+      { rank: 10, model: 'SkyReels V4',                  score: 1458, vendor: 'other' },
     ],
-    note: 'Gemini Omni 1.1 Flash enters at #1 on 1,777 votes (1499–1530), overlapping Gemini Omni Flash at #2 (1502–1521). Wan3.0 and Seedance 2.5 join at #3 and #5. Flux 3 Video at #4 remains Preliminary on 1,290 votes. The new #1 is a published preference lead, not a statistically isolated winner.',
+    note: 'Gemini Omni 1.2 Flash leads cleanly at 1541 on 32,626 votes (1532–1549), clear of #2 Gemini Omni 1.1 Flash (1498–1529) and #3 gemini-omni-flash (1503–1519). Ranks #5/#6 (1487.4 vs 1487.0) and #9/#10 (1458.3 vs 1457.8) round to identical integers; published ranks preserve exact unrounded ratings.',
   },
   {
     id: 'image-to-video',
     name: 'Image-to-Video',
     blurb: 'Animate a still image into video.',
-    freshness: 'votes through 2026-09-02 · 1.91M votes · 47 models',
+    freshness: 'votes through 2026-11-30 · 51 models · official HF dataset',
     source: {
       url: 'https://arena.ai/leaderboard/image-to-video',
       snapshotId: 'leaderboard-sets/public/leaderboards/image_to_video-overall-raw/leaderboard-snapshots/latest',
-      captured: '2026-09-05',
-      voteCutoffISOString: '2026-09-02T20:00:00.000Z',
-      totalVotes: 1906002,
-      totalModels: 47,
+      captured: '2026-12-02',
+      voteCutoffISOString: '2026-11-30T00:00:00.000Z',
+      totalModels: 51,
     },
     rows: [
-      { rank: 1,  model: 'minimax-h3',                   score: 1497, vendor: 'minimax' },
-      { rank: 2,  model: 'gemini-omni-1.1-flash',        score: 1488, vendor: 'google' },
-      { rank: 3,  model: 'wan3.0',                       score: 1481, vendor: 'alibaba' },
-      { rank: 4,  model: 'dreamina-seedance-2.5-720p',   score: 1478, vendor: 'bytedance' },
-      { rank: 5,  model: 'dreamina-seedance-2.0-720p',   score: 1477, vendor: 'bytedance' },
-      { rank: 6,  model: 'gemini-omni-flash',            score: 1462, vendor: 'google' },
-      { rank: 7,  model: 'grok-imagine-video-1.5-720p',  score: 1456, vendor: 'xai' },
-      { rank: 8,  model: 'flux-3-video-20260811',        score: 1449, vendor: 'other' },
-      { rank: 9,  model: 'happyhorse-1.0',               score: 1442, vendor: 'alibaba' },
-      { rank: 10, model: 'wan2.7-i2v',                   score: 1428, vendor: 'alibaba' },
+      { rank: 1,  model: 'Gemini Omni 1.2 Flash',        score: 1510, vendor: 'google' },
+      { rank: 2,  model: 'kling-4.0-20261103',           score: 1498, vendor: 'other' },
+      { rank: 3,  model: 'MiniMax H3',                   score: 1495, vendor: 'minimax' },
+      { rank: 4,  model: 'Dreamina Seedance 2.5 (720p)', score: 1495, vendor: 'bytedance' },
+      { rank: 5,  model: 'Gemini Omni 1.1 Flash',        score: 1488, vendor: 'google' },
+      { rank: 6,  model: 'Wan 3.0',                      score: 1483, vendor: 'alibaba' },
+      { rank: 7,  model: 'Dreamina Seedance 2.0 (720p)', score: 1479, vendor: 'bytedance' },
+      { rank: 8,  model: 'SkyReels V4',                  score: 1477, vendor: 'other' },
+      { rank: 9,  model: 'gemini-omni-flash',            score: 1466, vendor: 'google' },
+      { rank: 10, model: 'HiDream-O1-Video-1.0',         score: 1457, vendor: 'other' },
     ],
-    note: 'MiniMax-H3 stays #1 at 1497 on 36,137 votes (1491–1503). New #2 Gemini Omni 1.1 Flash has 3,732 votes (1477–1499), with an overlapping interval; Wan3.0 at #3 has only 1,401 votes. Seedance 2.5 and 2.0 are separate rows at #4 and #5, not aliases.',
+    note: 'Gemini Omni 1.2 Flash takes #1 at 1510 on 69,629 votes (1504–1517), overlapping #2 kling-4.0-20261103 (1478–1518 on 1,380 votes) but clear of #3 MiniMax H3 (1490–1501 on 152,480 votes). MiniMax H3 (#3, 1495.4) and Dreamina Seedance 2.5 (#4, 1495.1) both round to 1495.',
   },
   {
     id: 'video-to-video',
     name: 'Video-to-Video',
     blurb: 'Edit an existing clip to instruction.',
-    freshness: 'votes through 2026-08-26 · 28K votes · 10 models · complete board',
+    freshness: 'votes through 2026-11-10 · 12 models · official HF dataset',
     source: {
       url: 'https://arena.ai/leaderboard/video-to-video',
       snapshotId: 'leaderboard-sets/public/leaderboards/video_to_video-overall-raw/leaderboard-snapshots/latest',
-      captured: '2026-09-05',
-      voteCutoffISOString: '2026-08-26T18:00:00.000Z',
-      totalVotes: 27930,
-      totalModels: 10,
+      captured: '2026-12-02',
+      voteCutoffISOString: '2026-11-10T00:00:00.000Z',
+      totalModels: 12,
     },
     rows: [
-      { rank: 1,  model: 'wan3.0',                      score: 1414, vendor: 'alibaba' },
-      { rank: 2,  model: 'dreamina-seedance-2.5-720p',  score: 1410, vendor: 'bytedance' },
-      { rank: 3,  model: 'minimax-h3',                  score: 1392, vendor: 'minimax' },
-      { rank: 4,  model: 'gemini-omni-flash',           score: 1367, vendor: 'google' },
-      { rank: 5,  model: 'dreamina-seedance-2.0-720p',  score: 1365, vendor: 'bytedance' },
-      { rank: 6,  model: 'happyhorse-1.0',              score: 1307, vendor: 'alibaba' },
-      { rank: 7,  model: 'grok-imagine-video',          score: 1258, vendor: 'xai' },
-      { rank: 8,  model: 'kling-o3-pro',                score: 1255, vendor: 'other' },
-      { rank: 9,  model: 'kling-o1-pro',                score: 1197, vendor: 'other' },
-      { rank: 10, model: 'runway-gen4-aleph',           score: 1182, vendor: 'other' },
+      { rank: 1,  model: 'Wan 3.0',                      score: 1424, vendor: 'alibaba' },
+      { rank: 2,  model: 'Dreamina Seedance 2.5 (720p)', score: 1419, vendor: 'bytedance' },
+      { rank: 3,  model: 'Gemini Omni 1.2 Flash',        score: 1396, vendor: 'google' },
+      { rank: 4,  model: 'gemini-omni-flash',            score: 1380, vendor: 'google' },
+      { rank: 5,  model: 'MiniMax H3',                   score: 1378, vendor: 'minimax' },
+      { rank: 6,  model: 'Dreamina Seedance 2.0 (720p)', score: 1368, vendor: 'bytedance' },
+      { rank: 7,  model: 'SkyReels V4',                  score: 1364, vendor: 'other' },
+      { rank: 8,  model: 'HappyHorse 1.0',               score: 1306, vendor: 'other' },
+      { rank: 9,  model: 'Kling O3 Pro',                 score: 1266, vendor: 'other' },
+      { rank: 10, model: 'Grok Imagine Video',           score: 1250, vendor: 'xai' },
     ],
-    note: 'The complete board now has ten models. Wan3.0 debuts #1 on 463 votes (1388–1440), Seedance 2.5 #2 on 429 (1383–1436), and MiniMax-H3 is #3 on 962 (1374–1411). All three intervals overlap. At 27,930 total votes this remains a small, thin-sample board, despite the apparent precision of its ranks.',
+    note: 'The board holds 12 models (top 10 shown; Kling O1 Pro at #11 and Runway Gen-4 Aleph at #12 sit below). Wan 3.0 leads at 1424 on 2,062 votes (1410–1437), overlapping #2 Dreamina Seedance 2.5 (1407–1431) and clear of #3 Gemini Omni 1.2 Flash (1379–1412 on 1,167 votes). Still a thin-sample board compared with Text or Image Edit.',
   },
 ];
 
@@ -401,35 +379,34 @@ export const LMARENA: Category[] = [
 //
 // It does not use Elo. Its metric is a "Net Improvement Score" expressed as a
 // percentage, and it renders prettified display names rather than model slugs.
-// Coercing it into the `score: number` Elo shape above would render 13.74 in a
-// column that reads 1507 two tabs over — the exact category error this chapter
+// Coercing it into the `score: number` Elo shape above would render 27.44 in a
+// column that reads 1527 two tabs over — the exact category error this chapter
 // exists to argue against. It gets its own shape and its own panel.
 
 export type AgentRow = { rank: number; model: string; net: string; vendor: Vendor };
 
 export const ARENA_AGENT_META = {
-  published: '2026-09-01',
-  captured: '2026-09-05',
-  lastUpdatedISOString: '2026-09-01T21:00:00.000Z',
+  published: '2026-11-22',
+  captured: '2026-12-02',
+  lastUpdatedISOString: '2026-11-22T00:00:00.000Z',
   source: 'https://arena.ai/leaderboard/agent',
-  totalSessions: 2188416,
-  totalModels: 58,
-  sessions: '2,188,416 sessions · 58 models',
+  totalModels: 69,
+  sessions: '69 models · official HF leaderboard dataset (updated 2026-12-01)',
   metric: 'Net Improvement Score',
-  note: 'Overall Agent board, not its Code subcategory. Percentages are 100 × avgScore.value with 100 × avgScore.ci, not Elo or a task-success rate. Opus 5 high leads at 13.74% ± 1.80%, with an interval overlapping both Opus 5 max and Fable 5 high. Neither Fable 5.1 nor GPT-6 Astra appears among the 58 published rows; shared model-catalog entries are not ranked evidence.',
+  note: 'Overall Agent board from Arena\'s official HF dataset (2026-12-01). Percentages are 100 × score with half-width 95% CI, not Elo or a task-success rate. Claude Fable 5.2 (Max) leads cleanly at 27.44% ± 3.00% (12,418 sessions, p50 $9.15/task), ahead of #2 Claude Opus 5.5 (Max) at 19.12% ± 2.07% (15,162 sessions, p50 $5.79) and #3 Gemini 4 Neon (High) at 18.29% ± 2.50% (5,666 sessions, p50 $2.48 — overlapping #2 at 43% of its median task cost).',
 };
 
 export const ARENA_AGENT: AgentRow[] = [
-  { rank: 1,  model: 'Claude Opus 5 (High)',      net: '13.74% ± 1.80%', vendor: 'anthropic' },
-  { rank: 2,  model: 'Claude Opus 5 (Max)',       net: '11.69% ± 2.01%', vendor: 'anthropic' },
-  { rank: 3,  model: 'Claude Fable 5 (High)',     net: '10.61% ± 1.53%', vendor: 'anthropic' },
-  { rank: 4,  model: 'GPT 5.6 Sol (xHigh)',       net: '9.49% ± 1.51%',  vendor: 'openai' },
-  { rank: 5,  model: 'Claude Opus 4.8 (High)',    net: '9.22% ± 1.53%',  vendor: 'anthropic' },
-  { rank: 6,  model: 'Kimi K3 (Max)',             net: '8.71% ± 0.66%',  vendor: 'moonshot' },
-  { rank: 7,  model: 'GPT 5.5 (xHigh)',           net: '7.53% ± 1.08%',  vendor: 'openai' },
-  { rank: 8,  model: 'Claude Sonnet 5 (High)',    net: '7.51% ± 2.11%',  vendor: 'anthropic' },
-  { rank: 9,  model: 'Claude Opus 4.7 (High)',    net: '6.49% ± 1.42%',  vendor: 'anthropic' },
-  { rank: 10, model: 'GLM 5.2 (Max)',            net: '6.23% ± 0.77%',  vendor: 'zhipu' },
+  { rank: 1,  model: 'Claude Fable 5.2 (Max)',    net: '27.44% ± 3.00%', vendor: 'anthropic' },
+  { rank: 2,  model: 'Claude Opus 5.5 (Max)',     net: '19.12% ± 2.07%', vendor: 'anthropic' },
+  { rank: 3,  model: 'Gemini 4 Neon (High)',      net: '18.29% ± 2.50%', vendor: 'google' },
+  { rank: 4,  model: 'Gemini 4 Carbon (High)',    net: '16.13% ± 0.69%', vendor: 'google' },
+  { rank: 5,  model: 'Claude Sonnet 5.5 (Max)',   net: '15.21% ± 2.90%', vendor: 'anthropic' },
+  { rank: 6,  model: 'GPT-6 Astra (Max)',         net: '14.64% ± 2.04%', vendor: 'openai' },
+  { rank: 7,  model: 'GPT-6.2 Astra (Max)',       net: '13.91% ± 2.90%', vendor: 'openai' },
+  { rank: 8,  model: 'Claude Opus 5.5 (High)',    net: '13.86% ± 1.07%', vendor: 'anthropic' },
+  { rank: 9,  model: 'Gemini 4 Hydrogen (High)',  net: '13.59% ± 1.76%', vendor: 'google' },
+  { rank: 10, model: 'Claude Fable 5.1 (Max)',    net: '13.15% ± 2.08%', vendor: 'anthropic' },
 ];
 
 // ---------------------------------------------------------------------------
