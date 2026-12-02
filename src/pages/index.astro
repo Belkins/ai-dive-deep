@@ -50,11 +50,25 @@ const edWhen = new Date(ed.date + 'T00:00:00Z').toLocaleDateString('en-US', { mo
     <h2 class="font-display text-2xl m-0 mb-3">New model field guides</h2>
     <p class="text-sm mb-4" style="color: rgb(var(--muted))">Published evidence, practical trial recipes, and the checks that come before a model switch.</p>
     <ul class="grid gap-3 sm:grid-cols-2 list-none p-0 m-0">
+      <li class="sm:col-span-2"><a href={`${base}/chapters/59-gemini-4-neon/`} class="block card no-underline h-full hover:border-flame" style="color: rgb(var(--fg))"><TileEyebrow added="2026-12-02" category="Chapter 59" /><h3 class="font-display text-xl m-0">Gemini 4 Neon for Real Work</h3><p class="text-sm mt-2 mb-0" style="color: rgb(var(--muted))">Where the $3/$15 workhorse beats bigger models, where xhigh burns money, and how Neon plans for Hydrogen.</p></a></li>
       <li><a href={`${base}/chapters/54-claude-opus-5-5/`} class="block card no-underline h-full hover:border-flame" style="color: rgb(var(--fg))"><h3 class="font-display text-xl m-0">Claude Opus 5.5</h3><p class="text-sm mt-2 mb-0" style="color: rgb(var(--muted))">The effort dial, early stops, and a week of receipts.</p></a></li>
       <li><a href={`${base}/chapters/55-claude-sonnet-5-5/`} class="block card no-underline h-full hover:border-flame" style="color: rgb(var(--fg))"><h3 class="font-display text-xl m-0">Claude Sonnet 5.5</h3><p class="text-sm mt-2 mb-0" style="color: rgb(var(--muted))">Same-task receipts, and when the cheaper model is enough.</p></a></li>
       <li><a href={`${base}/chapters/49-gpt-6-astra/`} class="block card no-underline h-full hover:border-flame" style="color: rgb(var(--fg))"><h3 class="font-display text-xl m-0">GPT-6 Astra</h3><p class="text-sm mt-2 mb-0" style="color: rgb(var(--muted))">Performance, use cases, and the cost of a finished job.</p></a></li>
       <li><a href={`${base}/chapters/50-claude-fable-5-1/`} class="block card no-underline h-full hover:border-flame" style="color: rgb(var(--fg))"><h3 class="font-display text-xl m-0">Claude Fable 5.1</h3><p class="text-sm mt-2 mb-0" style="color: rgb(var(--muted))">Difficult workflows, fallback-aware trials, and real costs.</p></a></li>
     </ul>
+  </section>
+
+  <section class="container-wide pt-2 pb-8" aria-labelledby="data-gold-rush-heading">
+    <div class="card">
+      <TileEyebrow added="2026-12-02" category="Research note" />
+      <h2 id="data-gold-rush-heading" class="font-display text-2xl m-0">The Data Gold Rush: what AI labs pay for private data</h2>
+      <p class="text-sm mt-3 mb-0" style="color: rgb(var(--muted))">AI labs have read the public internet. Now they pay for what is private: clean git histories, verifiable eval sets, agent trajectories, and operational records. Read the December 2026 note covering 50 Q4 Price Index benchmarks (indicative ranges, not offers) and 107 public licensing deals ($1.2B public-market floor across 24 priced licenses and sales, with live-access deals leading training-only 37 to 21 since January 2025).</p>
+      <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <a href={`${base}/research-notes/#the-data-gold-rush-what-ai-labs-pay-for-private-data`} class="link-inline font-medium">Read the Data Gold Rush note →</a>
+        <a href="https://rightmark.ai/" target="_blank" rel="noopener noreferrer" class="link-inline">Explore Rightmark (standalone data licensing) ↗</a>
+        <a href="https://rightmark.ai/repo-check/" target="_blank" rel="noopener noreferrer" class="link-inline">Run Repo Check locally ↗</a>
+      </div>
+    </div>
   </section>
 
   <section class="container-wide pt-4 pb-8">

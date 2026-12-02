@@ -65,6 +65,7 @@ export const CHAPTERS: ChapterMeta[] = [
   { number: 56, slug: '56-skill-leaderboard', title: 'Read Before You Install', subtitle: '700 Ranked Repos, 118 Read From Source and Nine Installs' },
   { number: 57, slug: '57-claude-code-mods', title: 'Claude Code Mods', subtitle: 'Six Built and Tested in 32 Minutes, and the Guard That Blocked Its Author' },
   { number: 58, slug: '58-conductor-never-codes', title: 'The Conductor Never Codes', subtitle: 'Two Products, Five Sessions at Once and the Homepage I Sent Back' },
+  { number: 59, slug: '59-gemini-4-neon', title: 'Gemini 4 Neon for Real Work', subtitle: 'Where the $3/$15 workhorse beats bigger models, where xhigh burns money, and how Neon plans for Hydrogen.' },
 ];
 
 // Narrative parts — the journey shape. Different from SECTIONS (which is by topic).
@@ -112,7 +113,7 @@ export const PARTS: { key: PartKey; label: string; tagline: string; intro: strin
     label: 'Part VI — The Frontier and the Tier',
     tagline: 'Agents that talk, write, browse, and the honest tier list.',
     intro: 'Voice, browser, persona, archetype agents. Two-agent infrastructure. Frameworks beyond Claude Code. Team adoption when twelve people need to use it. Failure stories with dollar amounts. The tier list, ranked without diplomatic phrasing. Plus the community skill ecosystem — what to steal and what to publish.',
-    slugs: ['10-wild-stuff', '27-voice-agents', '32-archetypes-rick', '33-browser-agents', '34-write-on-behalf', '35-codex-and-cc', '42-codex-on-a-loop', '43-codex-saviour', '36-frameworks-beyond', '39-skills-you-should-steal', '26-team-adoption', '28-failure-receipts', '24-tier-list', '49-gpt-6-astra', '50-claude-fable-5-1', '51-jev-system-one', '54-claude-opus-5-5', '55-claude-sonnet-5-5', '56-skill-leaderboard'],
+    slugs: ['10-wild-stuff', '27-voice-agents', '32-archetypes-rick', '33-browser-agents', '34-write-on-behalf', '35-codex-and-cc', '42-codex-on-a-loop', '43-codex-saviour', '36-frameworks-beyond', '39-skills-you-should-steal', '26-team-adoption', '28-failure-receipts', '24-tier-list', '49-gpt-6-astra', '50-claude-fable-5-1', '51-jev-system-one', '54-claude-opus-5-5', '55-claude-sonnet-5-5', '59-gemini-4-neon', '56-skill-leaderboard'],
   },
 ];
 
@@ -150,7 +151,7 @@ export const SECTIONS: { key: SectionKey; label: string; description: string; sl
     key: 'agents',
     label: 'AI Agents',
     description: 'The wild stuff. Rick archetypes. Browser agents. Persona agents. Frameworks beyond Claude Code.',
-    slugs: ['10-wild-stuff', '32-archetypes-rick', '33-browser-agents', '34-write-on-behalf', '36-frameworks-beyond', '35-codex-and-cc', '42-codex-on-a-loop', '43-codex-saviour', '27-voice-agents', '39-skills-you-should-steal', '56-skill-leaderboard'],
+    slugs: ['10-wild-stuff', '32-archetypes-rick', '33-browser-agents', '34-write-on-behalf', '36-frameworks-beyond', '35-codex-and-cc', '42-codex-on-a-loop', '43-codex-saviour', '27-voice-agents', '39-skills-you-should-steal', '56-skill-leaderboard', '59-gemini-4-neon'],
   },
   {
     key: 'building',
@@ -162,7 +163,7 @@ export const SECTIONS: { key: SectionKey; label: string; description: string; sl
     key: 'resources',
     label: 'Team + Tier',
     description: "Get twelve people to use this. Rate every tool without diplomatic phrasing.",
-    slugs: ['26-team-adoption', '24-tier-list', '49-gpt-6-astra', '50-claude-fable-5-1', '51-jev-system-one', '54-claude-opus-5-5', '55-claude-sonnet-5-5'],
+    slugs: ['26-team-adoption', '24-tier-list', '49-gpt-6-astra', '50-claude-fable-5-1', '51-jev-system-one', '54-claude-opus-5-5', '55-claude-sonnet-5-5', '59-gemini-4-neon'],
   },
 ];
 

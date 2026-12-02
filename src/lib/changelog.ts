@@ -16,11 +16,28 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    edition: 'Edition 21',
+    date: '2026-12-02',
+    tagline: 'Chapter 59 on Gemini 4 Neon, December 2026 model and benchmark refresh across AA v5.0.2, Arena and Onyx, plus The Data Gold Rush research note and Rightmark updates.',
+    bannerText: 'Chapter 59: Gemini 4 Neon for Real Work, Dec 2026 benchmarks, and the Data Gold Rush.',
+    bannerHref: '/chapters/59-gemini-4-neon/',
+    shipped: [
+      'Chapter 59: Gemini 4 Neon for Real Work. $3/$15 pricing, $0.15 implicit caching, five operator workflows (two-tier Orchestrator with Hydrogen, multi-file coding, Box multimodal data rooms, 47-app Zapier automation, cyber defense), the xhigh spend trap, two SVG figures, and the bridge into private-data economics.',
+      'December 2026 model and benchmark refresh: updated model release notes for Gemini 4 Neon, Carbon and Hydrogen plus GPT-6.2 Astra and Sol alongside the Claude 5.2 and 5.5 lineup; Artificial Analysis upgraded to Intelligence Index v5.0.2 (10-row selection); Arena refreshed across ten Elo boards plus the Agent board from the official Hugging Face dataset; Onyx open-weights bench updated to October 13, 2026.',
+      'The Data Gold Rush research note (2026-12-02): Q4 2026 Rightmark Price Index (50 prices across 36 sources, indicative ranges only), 107-deal public tracker ($1.2B public-market floor across 24 licenses and sales, live-access leading training-only 37 to 21 since Jan 2025), 166 anonymized Private Sale lots across 12 categories, and mainstream developer demand signals.',
+      'Rightmark MCP and status updates across Chapter 12, /claude-code-mcp/, Chapter 58 and /swarm-build-playbook/ (Repo Check v2.5.1, zero-egress @rightmark/local-custody-mcp, hosted Streamable HTTP with OAuth 2.1 browser approval), plus three new glossary terms (Data licensing, Data provenance, Zero-egress local custody) and editorial bridges in Chapters 25, 29 and 48.',
+    ],
+    receipts: [
+      { label: 'Chapters', value: '59 (added Ch 59: Gemini 4 Neon for Real Work)' },
+      { label: 'Independent boards', value: 'AA Intelligence Index v5.0.2 + Arena (2026-12-02) + Onyx (2026-10-13)' },
+      { label: 'Private-data benchmarks tracked', value: '50 Price Index rows (36 sources) and 107 public deals' },
+    ],
+  },
+
+  {
     edition: 'Edition 20.2',
     date: '2026-11-09',
     tagline: 'The SOP library: six general-purpose department templates with explicit approval boundaries and unrun checks.',
-    bannerText: 'AI SOP library: six department templates, Markdown downloads, and planner presets.',
-    bannerHref: '/sops/',
     shipped: [
       'Six indexable SOP pages for sales, marketing, operations, customer success, recruiting, and AI agent trial planning, plus a department index.',
       'One typed content source for the procedures and matching Markdown downloads. Steps, quality checks, and acceptance tests remain explicitly not run; these are not actual Belkins SOPs or hands-on test reports.',

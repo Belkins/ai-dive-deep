@@ -76,8 +76,9 @@ const faqLd = {
   </nav>
 
   <CurrentModels />
-  <div class="container-prose pb-6 text-sm">
-    <p>Put the reference into a trial: <a href={`${base}/chapters/49-gpt-6-astra/`}>GPT-6 Astra field guide</a> and <a href={`${base}/chapters/50-claude-fable-5-1/`}>Claude Fable 5.1 field guide</a>. These are source-backed guides with proposed exercises, not completed comparative tests. The <a href={`${base}/chapters/54-claude-opus-5-5/`}>Claude Opus 5.5</a> and <a href={`${base}/chapters/55-claude-sonnet-5-5/`}>Claude Sonnet 5.5</a> field guides add one small same-task measurement, two runs per setting.</p>
+  <div class="container-prose pb-6 text-sm space-y-3">
+    <p>Put the reference into a trial: start with the <a href={`${base}/chapters/59-gemini-4-neon/`}>Gemini 4 Neon field guide</a>, alongside the <a href={`${base}/chapters/49-gpt-6-astra/`}>GPT-6 Astra</a> and <a href={`${base}/chapters/50-claude-fable-5-1/`}>Claude Fable 5.1</a> guides. All three are source-backed guides with proposed exercises, not completed comparative tests. The <a href={`${base}/chapters/54-claude-opus-5-5/`}>Claude Opus 5.5</a> and <a href={`${base}/chapters/55-claude-sonnet-5-5/`}>Claude Sonnet 5.5</a> field guides add one small same-task measurement, two runs per setting.</p>
+    <p style="color: rgb(var(--muted))">As frontier task costs converge, private ground truth becomes the scarcest input. See the December 2026 research note on <a href={`${base}/research-notes/#the-data-gold-rush-what-ai-labs-pay-for-private-data`} class="link-inline">The Data Gold Rush</a> for indicative private-data licensing ranges across repos, eval sets, and agent trajectories.</p>
   </div>
 
   <section id="sec-crowd" style="scroll-margin-top: 7rem" class="container-prose pt-6 pb-2">
@@ -105,7 +106,7 @@ const faqLd = {
   <section id="sec-labs" style="scroll-margin-top: 7rem" class="container-prose pt-12 pb-2">
     <div class="text-xs uppercase tracking-wider mb-3" style="color: rgb(var(--accent-2))">Dated comparison archive</div>
     <h2 class="m-0 font-display text-2xl md:text-3xl leading-tight">Lab claims, with their test conditions</h2>
-    <p class="mt-3 text-sm" style="color: rgb(var(--muted))"><strong>Historical comparison captured 2026-07-27, not the latest model ranking.</strong> These cards preserve the Opus 5 launch-window claims and independent comparisons available then. Their scores, absences and commentary belong to that archive; Astra and Fable 5.1 are covered in the <a href="#sec-models" class="link-inline">current model notes</a>.</p>
+    <p class="mt-3 text-sm" style="color: rgb(var(--muted))"><strong>Historical comparison captured 2026-07-27, not the latest model ranking.</strong> These cards preserve the Opus 5 launch-window claims and independent comparisons available then. Their scores, absences and commentary belong to that archive; Gemini 4 Neon, Carbon and Hydrogen, GPT-6.2 Astra and Sol, Claude Fable 5.2, and the Claude 5.5 lineup are covered in the <a href="#sec-models" class="link-inline">current model notes</a>.</p>
     <p class="mt-3 text-sm" style="color: rgb(var(--muted))">Vendor-run and independently run results carry different provenance, not an automatic point adjustment. Check the dataset split, grader, tool access, effort setting and fallback model before trusting a comparison. Where those conditions differ, the gap is not a clean model-to-model result. Validate on your own workload; dated sources remain on the <a href={`${base}/research-notes/`} class="link-inline">research notes timeline</a>.</p>
     <div class="mt-6 grid gap-4 sm:grid-cols-2">
       {LAB_CLAIMS.map((c) => (
@@ -179,7 +180,7 @@ const faqLd = {
     <div class="text-xs uppercase tracking-wider mb-3" style="color: rgb(var(--accent))">What an operator actually uses</div>
     <h2 class="m-0 font-display text-2xl md:text-3xl leading-tight">Vlad's tier list</h2>
     <p class="mt-3 text-sm" style="color: rgb(var(--muted))">
-      <strong>Model tiers updated <time datetime={MODEL_TIERS_UPDATED}>{MODEL_TIERS_UPDATED}</time>; tools tiers from 2026-07-27.</strong> Both are Vlad's workflow preferences, not benchmark rankings. A placement here is not a matched-workload test; Dive's evaluation of Astra and Fable 5.1 is still pending.
+      <strong>Model tiers updated <time datetime={MODEL_TIERS_UPDATED}>{MODEL_TIERS_UPDATED}</time>; tools tiers from 2026-07-27.</strong> Both are Vlad's workflow preferences, not benchmark rankings. A placement here is not a matched-workload test; Dive's evaluation of the late-2026 releases (Gemini 4 Neon, GPT-6.2 Astra and Sol, and Claude Fable 5.2) is still pending.
     </p>
   </section>
 

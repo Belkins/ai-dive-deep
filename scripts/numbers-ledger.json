@@ -3,15 +3,15 @@
   "max_age_days": 90,
   "comment": "Patterns the lint should monitor. hard_deprecations FAIL the build; soft_facts WARN if stale beyond max_age_days. Run `python3 scripts/check-stale-numbers.py --update-ledger` after manual review to reset last_verified.",
   "hard_deprecations": [
-    {"regex": "\\bclaude-3-opus(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-opus-5"},
-    {"regex": "\\bclaude-3-5-sonnet(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-sonnet-5"},
-    {"regex": "\\bclaude-3-5-haiku(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-haiku-4-5"},
-    {"regex": "\\bclaude-3-haiku(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-haiku-4-5"},
-    {"regex": "\\bclaude-3-sonnet(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-sonnet-5"},
+    {"regex": "\\bclaude-3-opus(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-opus-5-5"},
+    {"regex": "\\bclaude-3-5-sonnet(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-sonnet-5-5"},
+    {"regex": "\\bclaude-3-5-haiku(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-haiku-5-5"},
+    {"regex": "\\bclaude-3-haiku(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-haiku-5-5"},
+    {"regex": "\\bclaude-3-sonnet(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-sonnet-5-5"},
     {"regex": "\\bgpt-3\\.5-turbo(-\\d+k)?\\b", "reason": "deprecated model ID"},
     {"regex": "\\btext-davinci-\\d+\\b", "reason": "deprecated OpenAI legacy completion model"},
     {"regex": "\\bcode-davinci-\\d+\\b", "reason": "deprecated OpenAI legacy code model"},
-    {"regex": "\\bgemini-1\\.5-(pro|flash)(-\\d+)?\\b", "reason": "deprecated Gemini ID; current generation is gemini-3"},
+    {"regex": "\\bgemini-1\\.5-(pro|flash)(-\\d+)?\\b", "reason": "deprecated Gemini ID; current generation is gemini-4"},
     {"regex": "\\bgemini-pro-vision\\b", "reason": "deprecated; vision is unified in current Gemini models"},
     {"regex": "0\\.83 points, against a stated ±1%", "reason": "AA launch-week Opus 5 gap (July 2026) stated in the present tense; the 2026-08-17 refresh replaced it (issue #8). Keep only as a dated past-tense contrast."}
   ],
@@ -34,7 +34,7 @@
       "source": "public/og-default.svg",
       "render": "public/og-default.png",
       "command": "node scripts/build-og-default.mjs --playwright <playwright-core folder>",
-      "source_sha256": "3a5c335edc91ef5916d42ce53a396e7b9da52c48cf9b048deb47ac131b27de5e"
+      "source_sha256": "83b8c3dde4591318ecbcd7818330d0982ff8f0e2add78d8b418668a3b202ddce"
     }
   ],
   "soft_facts": [

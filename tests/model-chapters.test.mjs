@@ -90,7 +90,7 @@ const guides55 = ['54-claude-opus-5-5', '55-claude-sonnet-5-5'];
 test('chapters 54 and 55 are wired: neighbours, Part VI, Team + Tier, figures and glossary keys', () => {
   assert.equal(getNeighbors(guides55[0]).prev.slug, '51-jev-system-one');
   assert.equal(getNeighbors(guides55[0]).next.slug, guides55[1]);
-  assert.equal(getNeighbors(guides55[1]).next.slug, '56-skill-leaderboard');
+  assert.equal(getNeighbors(guides55[1]).next.slug, '59-gemini-4-neon');
   for (const slug of guides55) {
     assert.equal(PARTS.find(part => part.slugs.includes(slug)).key, 'VI', `${slug}: sits with the other model guides in Part VI`);
     assert.ok(SECTIONS.find(section => section.key === 'resources').slugs.includes(slug), `${slug}: listed under Team + Tier`);
@@ -109,7 +109,7 @@ test('chapters 54 and 55 are wired: neighbours, Part VI, Team + Tier, figures an
 
 test('chapter 56 is wired: neighbours, Part VI and AI Agents beside Chapter 39, figures and glossary keys', () => {
   const slug = '56-skill-leaderboard';
-  assert.equal(getNeighbors(slug).prev.slug, '55-claude-sonnet-5-5');
+  assert.equal(getNeighbors(slug).prev.slug, '59-gemini-4-neon');
   assert.equal(getNeighbors(slug).next, null);
   assert.equal(PARTS.find(part => part.slugs.includes(slug)).key, 'VI', 'the chapter hero shows the Part VI pill');
   const agents = SECTIONS.find(section => section.key === 'agents');
@@ -205,6 +205,39 @@ test('chapter 58 is wired: neighbours, Part V and Building Products after Chapte
   const edition = CHANGELOG.find(entry => entry.edition === 'Edition 20');
   assert.equal(edition?.date, '2026-10-12', 'Edition 20 ships the chapter');
   assert.ok(edition.shipped.some(line => line.startsWith('Chapter 58: The Conductor Never Codes.')), 'a shipped line names the chapter');
+});
+
+test('chapter 59 is wired: neighbours, Part VI, Team + Tier and AI Agents, dated evidence callout, discovery links, figures, glossary keys, and Edition 21', () => {
+  const slug = '59-gemini-4-neon';
+  assert.equal(getNeighbors(slug).prev.slug, '55-claude-sonnet-5-5');
+  assert.equal(getNeighbors(slug).next.slug, '56-skill-leaderboard');
+  const part = PARTS.find(item => item.slugs.includes(slug));
+  assert.equal(part.key, 'VI', 'the chapter hero shows the Part VI pill');
+  assert.ok(SECTIONS.find(section => section.key === 'resources').slugs.includes(slug), 'listed under Team + Tier');
+  assert.ok(SECTIONS.find(section => section.key === 'agents').slugs.includes(slug), 'listed under AI Agents');
+  const content = read(`src/content/chapters/${slug}.mdx`);
+  assert.match(content.split('---')[1], /^title: "Gemini 4 Neon for Real Work"$/m, 'the page <title> comes from the chapter title');
+  assert.match(content, /title="Evidence status: 2026-12-02"/, 'the evidence callout must carry the source check date');
+  assert.doesNotMatch(content, /^\s*- \[[xX]\]/m, 'proposed workflows must not read as completed checks');
+  assert.doesNotMatch(content, /TODO|TBD/);
+  for (const href of ['/chapters/58-conductor-never-codes/', '/tier-list/', '/research-notes/#the-data-gold-rush-what-ai-labs-pay-for-private-data']) {
+    assert.ok(content.includes(href), `the chapter must link to ${href}`);
+  }
+  for (const file of ['src/pages/index.astro', 'src/pages/tier-list.astro']) {
+    assert.ok(read(file).includes(`/chapters/${slug}/`), `${file} must link to /chapters/${slug}/`);
+  }
+  const ids = [...content.matchAll(new RegExp(`id="(${slug}-\\d+)"`, 'g'))].map(m => m[1]);
+  assert.deepEqual(ids.slice().sort(), [1, 2].map(n => `${slug}-${n}`), 'both figures are placed');
+  for (const id of ids) {
+    assert.ok(id in SCREENSHOTS, `figure id ${id} must have a file in public/screens/`);
+    assert.ok(onDisk(id), `figure file ${SCREENSHOTS[id]} must exist in public/screens/`);
+  }
+  for (const term of [...content.matchAll(/<GlossaryTerm term="([^"]+)"/g)].map(m => m[1])) {
+    assert.ok(term in glossary, `glossary term "${term}" must be a key in glossary.ts`);
+  }
+  const edition = CHANGELOG.find(entry => entry.edition === 'Edition 21');
+  assert.equal(edition?.date, '2026-12-02', 'Edition 21 ships the chapter');
+  assert.ok(edition.shipped.some(line => line.startsWith('Chapter 59: Gemini 4 Neon for Real Work.')), 'a shipped line names Chapter 59');
 });
 
 test('the Claude Code mods reference page keeps its search fields and its ways in', () => {

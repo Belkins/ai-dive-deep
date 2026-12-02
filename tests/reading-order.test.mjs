@@ -23,7 +23,9 @@ test('the first chapter of Part I has no previous, the last chapter of Part VI h
   assert.equal(getNeighbors('01-killed-my-tabs').prev, null);
   assert.equal(slugOf(getNeighbors('01-killed-my-tabs').next), '02-five-tools');
   assert.equal(getNeighbors('56-skill-leaderboard').next, null);
-  assert.equal(slugOf(getNeighbors('56-skill-leaderboard').prev), '55-claude-sonnet-5-5');
+  assert.equal(slugOf(getNeighbors('56-skill-leaderboard').prev), '59-gemini-4-neon');
+  assert.equal(slugOf(getNeighbors('59-gemini-4-neon').prev), '55-claude-sonnet-5-5');
+  assert.equal(slugOf(getNeighbors('59-gemini-4-neon').next), '56-skill-leaderboard');
 });
 
 test('at a part boundary Next is the first chapter of the following part, and Previous mirrors it', () => {
