@@ -43,7 +43,7 @@ test('the committed map keeps both GIF ids on their GIFs and lists their videos'
   const src = readFileSync(new URL('../src/lib/screenshots.ts', import.meta.url), 'utf8');
   const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   return import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`).then(({ SCREENSHOTS, SCREENSHOT_COUNT, VIDEOS }) => {
-    assert.equal(SCREENSHOT_COUNT, 133);
+    assert.equal(SCREENSHOT_COUNT, 135);
     assert.equal(SCREENSHOTS['dynamic-workflows-slider'], 'dynamic-workflows-slider.gif');
     assert.equal(SCREENSHOTS['42-codex-on-a-loop-3'], '42-codex-on-a-loop-3.gif');
     assert.ok(!Object.keys(SCREENSHOTS).some((id) => id.endsWith('.poster')), 'a poster became a screenshot id');

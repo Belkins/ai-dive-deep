@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#0E0F11"/>
+
+  <!-- Header -->
+  <text x="80" y="80" fill="#F4F1EA" font-size="48" font-weight="700">Effort dials and the xhigh spend trap</text>
+  <text x="80" y="126" fill="#9A9789" font-size="24">Gemini 4 Neon on Zapier AutomationBench 1.0.6 (657 tasks, 47 apps, Nov 17 to 18, 2026).</text>
+  <text x="80" y="158" fill="#9A9789" font-size="24">Low to xhigh adds 13% more passes while cost per task rises 320% and failures cost 1.7x passes.</text>
+
+  <!-- Vertical divider -->
+  <line x1="795" y1="205" x2="795" y2="808" stroke="#3A3933" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Cost per task (Passed vs Failed) by effort -->
+  <text x="80" y="226" fill="#22D3A0" font-size="19" font-weight="700" letter-spacing="1">LEFT: COST PER TASK BY EFFORT (PASSED VS. FAILED)</text>
+  <rect x="80" y="244" width="18" height="18" rx="3" fill="#22D3A0"/>
+  <text x="108" y="259" fill="#F4F1EA" font-size="19">Passed task cost</text>
+  <rect x="292" y="244" width="18" height="18" rx="3" fill="#FF6B2C"/>
+  <text x="320" y="259" fill="#F4F1EA" font-size="19">Failed task cost</text>
+
+  <!-- Left grid: x=220 ($0.00) to x=700 ($2.50), 192px per $1.00 -->
+  <line x1="220" y1="286" x2="220" y2="762" stroke="#9A9789" stroke-width="2"/>
+  <text x="220" y="790" fill="#9A9789" font-size="18" text-anchor="middle">$0</text>
+  <line x1="316" y1="286" x2="316" y2="762" stroke="#3A3933" stroke-width="1"/>
+  <text x="316" y="790" fill="#9A9789" font-size="18" text-anchor="middle">$0.50</text>
+  <line x1="412" y1="286" x2="412" y2="762" stroke="#3A3933" stroke-width="1"/>
+  <text x="412" y="790" fill="#9A9789" font-size="18" text-anchor="middle">$1.00</text>
+  <line x1="508" y1="286" x2="508" y2="762" stroke="#3A3933" stroke-width="1"/>
+  <text x="508" y="790" fill="#9A9789" font-size="18" text-anchor="middle">$1.50</text>
+  <line x1="604" y1="286" x2="604" y2="762" stroke="#3A3933" stroke-width="1"/>
+  <text x="604" y="790" fill="#9A9789" font-size="18" text-anchor="middle">$2.00</text>
+  <line x1="700" y1="286" x2="700" y2="762" stroke="#3A3933" stroke-width="1"/>
+  <text x="700" y="790" fill="#9A9789" font-size="18" text-anchor="middle">$2.50</text>
+
+  <!-- Row 1: Low -->
+  <text x="204" y="328" fill="#F4F1EA" font-size="24" font-weight="700" text-anchor="end">Low</text>
+  <text x="204" y="354" fill="#22D3A0" font-size="18" font-weight="600" text-anchor="end">49.6% pass</text>
+  <text x="204" y="376" fill="#9A9789" font-size="17" text-anchor="end">$0.81 / pass</text>
+  <rect x="220" y="304" width="84.5" height="24" rx="4" fill="#22D3A0"/>
+  <text x="316" y="323" fill="#F4F1EA" font-size="19" font-weight="600">$0.44</text>
+  <rect x="220" y="336" width="71.0" height="24" rx="4" fill="#FF6B2C"/>
+  <text x="303" y="355" fill="#F4F1EA" font-size="19" font-weight="600">$0.37</text>
+  <text x="220" y="384" fill="#9A9789" font-size="17">Avg $0.40 · 6.7k reasoning tok (46% of output)</text>
+
+  <!-- Row 2: Medium -->
+  <text x="204" y="446" fill="#F4F1EA" font-size="24" font-weight="700" text-anchor="end">Medium</text>
+  <text x="204" y="472" fill="#22D3A0" font-size="18" font-weight="600" text-anchor="end">53.3% pass</text>
+  <text x="204" y="494" fill="#9A9789" font-size="17" text-anchor="end">$1.08 / pass</text>
+  <rect x="220" y="422" width="115.2" height="24" rx="4" fill="#22D3A0"/>
+  <text x="347" y="441" fill="#F4F1EA" font-size="19" font-weight="600">$0.60</text>
+  <rect x="220" y="454" width="105.6" height="24" rx="4" fill="#FF6B2C"/>
+  <text x="338" y="473" fill="#F4F1EA" font-size="19" font-weight="600">$0.55</text>
+  <text x="220" y="502" fill="#9A9789" font-size="17">Avg $0.58 · 12.1k reasoning tok (57% of output)</text>
+
+  <!-- Row 3: High -->
+  <text x="204" y="564" fill="#F4F1EA" font-size="24" font-weight="700" text-anchor="end">High</text>
+  <text x="204" y="590" fill="#22D3A0" font-size="18" font-weight="600" text-anchor="end">54.3% pass</text>
+  <text x="204" y="612" fill="#9A9789" font-size="17" text-anchor="end">$1.62 / pass</text>
+  <rect x="220" y="540" width="167.0" height="24" rx="4" fill="#22D3A0"/>
+  <text x="399" y="559" fill="#F4F1EA" font-size="19" font-weight="600">$0.87</text>
+  <rect x="220" y="572" width="172.8" height="24" rx="4" fill="#FF6B2C"/>
+  <text x="405" y="591" fill="#F4F1EA" font-size="19" font-weight="600">$0.90</text>
+  <text x="220" y="620" fill="#9A9789" font-size="17">Avg $0.88 · 21.7k reasoning tok (66% of output)</text>
+
+  <!-- Row 4: XHigh -->
+  <text x="204" y="682" fill="#F4F1EA" font-size="24" font-weight="700" text-anchor="end">XHigh</text>
+  <text x="204" y="708" fill="#22D3A0" font-size="18" font-weight="600" text-anchor="end">56.3% pass</text>
+  <text x="204" y="730" fill="#FF6B2C" font-size="17" font-weight="600" text-anchor="end">$3.01 / pass</text>
+  <rect x="220" y="658" width="247.7" height="24" rx="4" fill="#22D3A0"/>
+  <text x="480" y="677" fill="#F4F1EA" font-size="19" font-weight="700">$1.29</text>
+  <rect x="220" y="690" width="424.3" height="24" rx="4" fill="#FF6B2C"/>
+  <text x="656" y="709" fill="#FF6B2C" font-size="20" font-weight="700">$2.21</text>
+  <text x="220" y="738" fill="#C9C3B3" font-size="17" font-weight="600">Avg $1.69 · 58.5k reasoning tok (82% of output, 8.8x low)</text>
+
+  <!-- RIGHT PANEL: Domain pass rate (Low vs XHigh) -->
+  <text x="836" y="226" fill="#FF6B2C" font-size="19" font-weight="700" letter-spacing="1">RIGHT: DOMAIN PASS RATE (LOW $0.40 VS. XHIGH $1.69)</text>
+  <circle cx="846" cy="253" r="8" fill="#C9C3B3"/>
+  <text x="864" y="259" fill="#F4F1EA" font-size="19">Low effort ($0.40)</text>
+  <circle cx="1076" cy="253" r="8" fill="#22D3A0"/>
+  <text x="1094" y="259" fill="#F4F1EA" font-size="19">XHigh effort ($1.69)</text>
+
+  <!-- Right grid: x=980 (0%) to x=1420 (80%), 5.5px per % -->
+  <line x1="980" y1="286" x2="980" y2="762" stroke="#9A9789" stroke-width="2"/>
+  <text x="980" y="790" fill="#9A9789" font-size="18" text-anchor="middle">0%</text>
+  <line x1="1090" y1="286" x2="1090" y2="762" stroke="#3A3933" stroke-width="1"/>
+  <text x="1090" y="790" fill="#9A9789" font-size="18" text-anchor="middle">20%</text>
+  <line x1="1200" y1="286" x2="1200" y2="762" stroke="#3A3933" stroke-width="1"/>
+  <text x="1200" y="790" fill="#9A9789" font-size="18" text-anchor="middle">40%</text>
+  <line x1="1310" y1="286" x2="1310" y2="762" stroke="#3A3933" stroke-width="1"/>
+  <text x="1310" y="790" fill="#9A9789" font-size="18" text-anchor="middle">60%</text>
+  <line x1="1420" y1="286" x2="1420" y2="762" stroke="#3A3933" stroke-width="1"/>
+  <text x="1420" y="790" fill="#9A9789" font-size="18" text-anchor="middle">80%</text>
+
+  <!-- Domain 1: Operations (68.0% -> 68.0%, +0.0 pts) -->
+  <text x="962" y="336" fill="#F4F1EA" font-size="22" font-weight="600" text-anchor="end">Operations</text>
+  <text x="962" y="360" fill="#22D3A0" font-size="16" text-anchor="end">peaks at low</text>
+  <line x1="980" y1="334" x2="1354.0" y2="334" stroke="#3A3933" stroke-width="4"/>
+  <circle cx="1354.0" cy="334" r="11" fill="#C9C3B3"/>
+  <circle cx="1354.0" cy="334" r="6" fill="#22D3A0"/>
+  <text x="1376" y="341" fill="#F4F1EA" font-size="20" font-weight="700">68.0% (+0.0)</text>
+
+  <!-- Domain 2: Marketing (55.0% -> 68.0%, +13.0 pts) -->
+  <text x="962" y="414" fill="#F4F1EA" font-size="22" font-weight="600" text-anchor="end">Marketing</text>
+  <text x="962" y="438" fill="#9A9789" font-size="16" text-anchor="end">biggest lift</text>
+  <line x1="980" y1="412" x2="1282.5" y2="412" stroke="#3A3933" stroke-width="4"/>
+  <line x1="1282.5" y1="412" x2="1354.0" y2="412" stroke="#22D3A0" stroke-width="8"/>
+  <circle cx="1282.5" cy="412" r="9" fill="#C9C3B3"/>
+  <circle cx="1354.0" cy="412" r="10" fill="#22D3A0"/>
+  <text x="1282.5" y="393" fill="#C9C3B3" font-size="17" text-anchor="middle">55.0%</text>
+  <text x="1376" y="419" fill="#22D3A0" font-size="20" font-weight="700">68.0% (+13.0)</text>
+
+  <!-- Domain 3: Finance (57.5% -> 65.0%, +7.5 pts; hits 65% at medium) -->
+  <text x="962" y="492" fill="#F4F1EA" font-size="22" font-weight="600" text-anchor="end">Finance</text>
+  <text x="962" y="516" fill="#9A9789" font-size="16" text-anchor="end">hits 65% at med</text>
+  <line x1="980" y1="490" x2="1296.3" y2="490" stroke="#3A3933" stroke-width="4"/>
+  <line x1="1296.3" y1="490" x2="1337.5" y2="490" stroke="#22D3A0" stroke-width="8"/>
+  <circle cx="1296.3" cy="490" r="9" fill="#C9C3B3"/>
+  <circle cx="1337.5" cy="490" r="10" fill="#22D3A0"/>
+  <text x="1296.3" y="471" fill="#C9C3B3" font-size="17" text-anchor="middle">57.5%</text>
+  <text x="1360" y="497" fill="#F4F1EA" font-size="20" font-weight="700">65.0% (+7.5)</text>
+
+  <!-- Domain 4: Sales (47.9% -> 59.0%, +11.1 pts) -->
+  <text x="962" y="570" fill="#F4F1EA" font-size="22" font-weight="600" text-anchor="end">Sales</text>
+  <text x="962" y="594" fill="#9A9789" font-size="16" text-anchor="end">leads field</text>
+  <line x1="980" y1="568" x2="1243.5" y2="568" stroke="#3A3933" stroke-width="4"/>
+  <line x1="1243.5" y1="568" x2="1304.5" y2="568" stroke="#22D3A0" stroke-width="8"/>
+  <circle cx="1243.5" cy="568" r="9" fill="#C9C3B3"/>
+  <circle cx="1304.5" cy="568" r="10" fill="#22D3A0"/>
+  <text x="1243.5" y="549" fill="#C9C3B3" font-size="17" text-anchor="middle">47.9%</text>
+  <text x="1326" y="575" fill="#22D3A0" font-size="20" font-weight="700">59.0% (+11.1)</text>
+
+  <!-- Domain 5: Support (37.0% -> 45.0%, +8.0 pts) -->
+  <text x="962" y="648" fill="#F4F1EA" font-size="22" font-weight="600" text-anchor="end">Support</text>
+  <text x="962" y="672" fill="#9A9789" font-size="16" text-anchor="end">under half pass</text>
+  <line x1="980" y1="646" x2="1183.5" y2="646" stroke="#3A3933" stroke-width="4"/>
+  <line x1="1183.5" y1="646" x2="1227.5" y2="646" stroke="#22D3A0" stroke-width="8"/>
+  <circle cx="1183.5" cy="646" r="9" fill="#C9C3B3"/>
+  <circle cx="1227.5" cy="646" r="10" fill="#22D3A0"/>
+  <text x="1183.5" y="627" fill="#C9C3B3" font-size="17" text-anchor="middle">37.0%</text>
+  <text x="1249" y="653" fill="#F4F1EA" font-size="20" font-weight="700">45.0% (+8.0)</text>
+
+  <!-- Domain 6: HR (34.2% -> 35.0%, +0.8 pts; 37.5% at high) -->
+  <text x="962" y="726" fill="#F4F1EA" font-size="22" font-weight="600" text-anchor="end">HR</text>
+  <text x="962" y="750" fill="#FF6B2C" font-size="16" text-anchor="end">human required</text>
+  <line x1="980" y1="724" x2="1168.1" y2="724" stroke="#3A3933" stroke-width="4"/>
+  <line x1="1168.1" y1="724" x2="1172.5" y2="724" stroke="#FF6B2C" stroke-width="8"/>
+  <circle cx="1168.1" cy="724" r="9" fill="#C9C3B3"/>
+  <circle cx="1172.5" cy="724" r="9" fill="#FF6B2C"/>
+  <text x="1168.1" y="705" fill="#C9C3B3" font-size="17" text-anchor="middle">34.2%</text>
+  <text x="1194" y="731" fill="#FF6B2C" font-size="20" font-weight="700">35.0% (+0.8; 37.5% at high)</text>
+
+  <!-- Footer -->
+  <text x="80" y="852" fill="#9A9789" font-size="18">Source: Zapier AutomationBench 1.0.6 (Nov 17 to 18, 2026). List-price estimates ($3/$15 per 1M, $0.15 cached input, 81.3% to 88.5% cache share).</text>
+  <text x="80" y="878" fill="#6E6B61" font-size="18">Spend per pass divides all task spend (including failures) by passes. Operations dips to 65.0% at high before returning to 68.0% at xhigh.</text>
+</svg>

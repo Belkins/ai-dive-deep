@@ -1,0 +1,154 @@
+---
+number: 59
+slug: "59-gemini-4-neon"
+title: "Gemini 4 Neon for Real Work"
+subtitle: "Where the $3/$15 workhorse beats bigger models, where xhigh burns money, and how Neon plans for Hydrogen."
+tldr: "Gemini 4 Neon ($3/$15 per million tokens, $0.15 implicit cache, 1M unified context) beats its bigger sibling Carbon on Artificial Analysis v5.0.2 (61.5 against 60.1) while cutting task cost and time. It leads Zapier AutomationBench (56.3%), pairs with Hydrogen inside Antigravity Orchestrator, and catches messy enterprise data quirks in Box evaluations, but defaulting to xhigh multiplies reasoning tokens 8.8x and makes failed runs cost $2.21 against $1.29 for passes. Route by domain, build the harness first, and treat private ground truth as the moat when model weights converge."
+seoDescription: "Gemini 4 Neon field guide: $3/$15 pricing, AA v5.0.2 scores, five operator workflows, the xhigh spend trap, Orchestrator, and private-data economics."
+keyConcepts: ["Effort dial", "Prompt caching", "Orchestrator", "Harness multiplier", "Cost per passed task", "Data Gold Rush"]
+readingMinutes: 14
+draft: false
+---
+
+import Callout from '@/components/Callout.astro';
+import PullQuote from '@/components/PullQuote.astro';
+import ScreenshotPlaceholder from '@/components/ScreenshotPlaceholder.astro';
+import GlossaryTerm from '@/components/GlossaryTooltip.astro';
+
+Google shipped Gemini 4 Neon on 18 November 2026 as the middle model in its Gemini 4 family, between Hydrogen and Carbon. Within a week, independent boards showed it outscoring Carbon on composite intelligence while running faster and costing less per finished task. That flip is the story of late 2026: the default workhorse now carries flagship judgment, which turns model selection from a sticker-price question into a question of effort dials, harnesses, and which domains still fail unattended.
+
+<Callout type="note" title="Evidence status: 2026-12-02">
+Sources checked on 2026-12-02: Google's launch post, the DeepMind Gemini 4 Neon model card, the Google Antigravity blog, Artificial Analysis Intelligence Index v5.0.2 and Neon release note, the official LMArena Hugging Face dataset, Zapier's AutomationBench 1.0.6 report, Box's Complex Work Eval write-up, and GitLab's Duo engineering benchmark. Every benchmark score and cost-per-task figure belongs to the named publisher or evaluator, not our own production metering. The operator routing rules and workflows below are original, proposed, and **unrun** in our own API billing ledger: no personal tier placement or first-party benchmark verdict is claimed.
+</Callout>
+
+## Where Neon sits in the late-2026 lineup
+
+The API model ID is `gemini-4-neon`, adapted from Gemini 4 Carbon and released on 18 November 2026 (Google's fourth Gemini 4 release in seven weeks). It carries a **1,048,576-token** unified <GlossaryTerm term="Context window">context window</GlossaryTerm> shared across input, tool outputs, internal reasoning, and final response, with **64K** default synchronous output (up to **1M** tokens via background long decode). It accepts text, images, audio, and video, returns text, and exposes four <GlossaryTerm term="Effort dial">effort</GlossaryTerm> levels: `low`, `medium`, `high` (default), and `xhigh`. Its <GlossaryTerm term="Knowledge cutoff">knowledge cutoff</GlossaryTerm> is **March 2026**. [Launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/), [DeepMind model card](https://deepmind.google/models/model-cards/gemini-4-neon/).
+
+Pricing is **$3.00 per million input tokens**, **$15.00 per million output tokens** (including thinking tokens), and **$0.15 per million cached input tokens** (a 95% discount via implicit caching only). There is no free API tier. Access ships through the paid Gemini API in Google AI Studio and Android Studio, Vertex AI and Gemini for business, Google Antigravity (desktop, CLI, and IDE extensions for Pro, Ultra, and enterprise plans), the consumer Gemini app (where Neon replaced Argon in the picker and now powers Tasks in Gemini), GitLab Duo, Box AI, Cursor, and Zapier.
+
+Two December calendar cliffs make Neon immediately practical if you already run Google models:
+
+- **`gemini-4-argon` deprecates on 15 December 2026.** It disappears from AI Studio and API calls auto-route to `gemini-4-carbon` at Carbon's standard `$4/$20` rate (Carbon's `$2/$10` introductory pricing ended on 30 November). Any pipeline pinned to Argon should test `gemini-4-neon` before the auto-route silently raises its invoice. See [Chapter 35](/chapters/35-codex-and-cc/) for the AI Studio migration note.
+- **`gemini-3.8-flash` doubles on 1 January 2027** from `$0.75/$3.75` to `$1.50/$7.50`, matching **Gemini 4 Hydrogen** (released 12 November 2026, free API tier included, `159.0 tok/s`, and `8.5%` AA-Omniscience hallucination).
+
+Here is where Neon lands on **Artificial Analysis Intelligence Index v5.0.2** (captured 2026-12-02, aligned to the decimal with [/tier-list/](/tier-list/)) alongside the late-2026 field:
+
+| Model (AA v5.0.2 setting) | API $/1M In / Out | AA v5.0.2 | USD / Index Task | Speed (tok/s) | Key independent position |
+| --- | --- | ---: | ---: | ---: | --- |
+| <GlossaryTerm term="Fable 5.2">Claude Fable 5.2</GlossaryTerm> (`Max`, Default Fallback) | $8 / $40 | **64.8** | $26.539 | 109.4 | #1 AA v5.0.2, #1 Arena Code (1822), #1 Arena Agent (27.44%, p50 $9.15) |
+| GPT-6.2 Astra (`Max`) | $8 / $40 (up to 272K) | **62.2** | **$3.998** | 38.9 | #2 AA v5.0.2; 6.6x cheaper per task than Fable 5.2 at identical sticker |
+| **Gemini 4 Neon (`Xhigh`)** | **$3 / $15** | **61.5** | **$6.445** | **96.5** | **#3 AA v5.0.2, #1 Zapier AutomationBench (56.3%), #3 Arena Text (1512) & Agent (18.29%, p50 $2.48)** |
+| Gemini 4 Carbon (`High`, max tier) | $4 / $20 | **60.1** | $7.756 | 57.6 | #1 Arena Text (1527), #1 AA TB 4.1 (66.2%); slower, no `xhigh` |
+| <GlossaryTerm term="Opus 5.5">Claude Opus 5.5</GlossaryTerm> (`Max`, Default Fallback) | $4 / $20 | **59.1** | $10.036 | 114.6 | #2 Arena Code (1820) & Agent (19.12%, p50 $5.79); default in Claude Code |
+| GPT-6.2 Sol (`Max`) | $2 / $10 (up to 272K) | **57.3** | **$1.014** | 64.2 | #1 workhorse cost floor on AA v5.0.2 |
+| Gemini 4 Hydrogen (`Xhigh`) | $1.50 / $7.50 | **54.1** | $3.160 | **159.0** | Fast executor; lowest AA-Omniscience hallucination (8.5%) |
+
+Read three things off that table before touching a prompt. First, sticker price no longer predicts your bill: GPT-6.2 Astra costs `$3.998` per AA task at `$8/$40` while Fable 5.2 costs `$26.539` at the exact same token rate. Second, Neon (`61.5`) edges past its larger parent Carbon (`60.1`) while running ~68% faster on AA's speed meter (`96.5` against `57.6 tok/s`, roughly `~110 tok/s` at launch) and ~17% cheaper per index task (`$6.445` against `$7.756`, and less than half Carbon's task cost at `high` effort). Third, on the official LMArena Agent board (Net Improvement Score, not Elo), Neon at `high` posts **18.29% ± 2.50%** at a median **$2.48 per task**, statistically overlapping Opus 5.5 (`max`, **19.12% ± 2.07%**) at **43% of Opus 5.5's `$5.79` median cost** and **27% of Fable 5.2's `$9.15`**. [Artificial Analysis release note](https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain), [tier-list reference](/tier-list/).
+
+## Five operator workflows where Neon earns its keep
+
+Benchmarks only matter when they map onto work an operator actually runs. Across vendor evaluations and independent enterprise benchmarks, five concrete workflows stand out.
+
+### 1. Two-tier Orchestrator (Neon plans, Hydrogen executes) and `/swarm`
+
+In [Chapter 58](/chapters/58-conductor-never-codes/), the central lesson of running two product builds at once was to separate the conductor from the builders: the lead session planned, delegated, and recovered from failures while specialist agents wrote edits and ran checks. Google Antigravity turns that pattern into a single toggle called **Orchestrator**, pairing **Gemini 4 Neon as the planner** with **Gemini 4 Hydrogen as the executor** inside one session. [Antigravity Neon blog](https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/).
+
+Neon reads the repository, maps cross-file dependencies, and builds the step plan. Hydrogen executes high-frequency work (routine diffs, package bumps, builds, test runs) at half the token rate (`$1.50/$7.50`) and `159.0 tok/s`. When a test fails or Hydrogen hits friction, control hands back to Neon automatically to inspect state, repair the plan, and resume. For larger parallel builds across isolated <GlossaryTerm term="Worktree">worktrees</GlossaryTerm>, Antigravity's `/swarm` command uses Neon to coordinate parallel workers and verifiers, echoing the blueprint in [the Swarm Build Playbook](/swarm-build-playbook/).
+
+<ScreenshotPlaceholder
+  id="59-gemini-4-neon-2"
+  caption="Two-tier Orchestrator loop, the 3.0x SWE-sweep harness lift, and Coding Agent cost per task"
+  note="Top: Google Antigravity Orchestrator pairing Gemini 4 Neon (planner) with Gemini 4 Hydrogen (executor). Bottom-left: DeepMind Model Card SWE-sweep scores (12.8% mini-SWE against 39.0% Antigravity on identical Neon weights). Bottom-right: Artificial Analysis Nov 18 Coding Agent Index cost per task ($6.86 Neon against $12.61 Opus 5.5 and $15.47 Fable 5.2)."
+  ratio="16/9"
+/>
+
+### 2. Multi-file merge-ready coding (where the harness beats the weights)
+
+Neon is tuned for multi-step repository work: carrying a configuration flag from backend through UI, chasing a bug across packages, or landing a refactor with tests green. On Artificial Analysis's Coding Agent Index (reported in AA's 18 November launch note), Neon (`xhigh`) inside Antigravity CLI scored **59** (`58.6` in Google's blog) at **$6.86 per task**, level with Claude Code running Opus 5.5 (`max`, **58**, **$12.61**) and Fable 5.2 (`xhigh`, **58**, **$15.47**), cutting per-task coding spend by 46% to 56%. On GitLab's software engineering benchmark (25 November 2026), Neon on the Duo Agent Platform completed **100%** of tasks with a merge request and passed all benchmark tests on **76.7%**. On CursorBench 4.1 it scored **65.4%** against Opus 5.5's **58.1%**, and on Arena's Agent Arena Index it ranked **#2 on steerability**, adapting cleanly when an engineer corrects course mid-session. [GitLab benchmark](https://about.gitlab.com/blog/gemini-4-neon-on-gitlab/), [DeepMind model card](https://deepmind.google/models/model-cards/gemini-4-neon/).
+
+The sharpest operational finding sits on the SWE-sweep row of DeepMind's own model card:
+
+| Harness on SWE-sweep | Gemini 4 Neon | Claude Opus 5.5 | GPT-6.2 Sol |
+| --- | ---: | ---: | ---: |
+| Mini-SWE (bare harness) | 12.8% | 3.6% | 11.6% |
+| Provider harness (Antigravity for Neon) | **39.0%** | 10.1% | 8.3% |
+
+The exact same Neon weights jump **3.0x** when you swap a bare wrapper for a harness with clean tool wiring, context compaction, and test loops. Terminal-Bench 4.1 confirms the same lesson from the opposite direction: on AA's standardized harness, Neon scores **65.2%** behind Carbon (`66.2%`), while on `tbench.ai` with each vendor's native CLI, Opus 5.5 and Fable 5.2 on Claude Code lead at `65.8%` ahead of Neon on Antigravity CLI (`61.2%`). Before blaming a model for failed coding runs, fix the harness.
+
+<PullQuote>Same weights, 12.8% to 39.0%. Fix the harness before you swap the model.</PullQuote>
+
+### 3. Messy multimodal data rooms (the Box "hidden quirk" playbook)
+
+Most enterprise files are not clean JSON. They are mixed folders of PDFs, Excel workbooks, decks, and screenshots with one buried anomaly that flips the conclusion. Neon's **95.2% F1 on GraphWalks (256k to 1M context)** against Opus 5.5's **66.8%** and GPT-6.2 Sol's **80.1%**, paired with **#1** rankings on the Legal Research Bench, Tax Agent Bench, and AA-Briefcase Presentation Quality (`1771 Elo`), makes long data rooms its clearest non-coding advantage.
+
+Box's 18 November Complex Work Eval tested end-to-end multi-document agents across twelve industries and recorded **84%** for Gemini 4 Neon against **79%** for Gemini 4 Hydrogen. Five industry lifts and two edge cases show what that five-point gap actually looks like in practice ([Box AI blog](https://blog.box.com/gemini-4-neon-major-step-enterprise-work)):
+
+- **Energy trading logs (84% to 97%):** Timestamps were stored a fraction of a second before each hour so they displayed an hour early. Hydrogen summed the displayed times and shifted volume across days; Neon normalized timestamps to the true hour before totaling.
+- **Financial services (84% to 87%):** A lending-segment comparison omitted cost of capital. Instead of fabricating a rate or stalling, Neon worked out that the missing constant shifted both segments equally and completed the ranking on that basis.
+- **Technology credit underwriting (78% to 84%):** A lender's name appeared on a payout line while true loan disbursements arrived as inbound transfers. Neon read the bank-statement pattern, separated the payout from an active loan, and passed the check.
+- **Life sciences (70% to 78%) and healthcare (81% to 87%):** In drug-target ranking, Neon read a protein-interaction network embedded strictly as an image inside a Word document node by node to identify hub proteins; in clinical-trial reporting, it preserved all three adherence-risk tiers where Hydrogen merged two.
+- **Late amendments and external governing law:** In a school procurement review, a correction letter dated after the report anchor lowered one student onto the exact non-passing boundary and flipped the recommendation; Hydrogen ignored it by date while Neon carried it through. In a wine-supply contract dispute, Neon brought in federal jurisdiction and reliance-damages rules missing from the attached bundle and flagged which points came from outside the files.
+
+**Proposed operator pattern (unrun):** Load a full due-diligence or quarterly review folder into one 1M-token Neon session and explicitly prompt it to surface four classes of traps before drafting: timestamp or unit skews, missing variables that may or may not change a ranking, diagrams embedded inside docs, and amendments dated after the anchor document.
+
+### 4. Cross-app business operations automation (47 apps, routed by domain)
+
+Zapier's AutomationBench 1.0.6 boots a simulated company across **47 connected apps** (CRM, inbox, spreadsheets, support queue, traps like stale rows and near-duplicate names), sends one trigger message with no human in the loop, and grades the final database state deterministically across **657 tasks**. Neon took **#1 overall at 56.3%** (`370/657`) at `xhigh`, beating Carbon (`53.9%`), GPT-6.2 Astra (`52.4%`), and Fable 5.2 (`51.4%`), and reached **54.3%** at `high` for `$0.88/task`, beating Carbon's best (`$1.94`) for **55% less**. On Google's consumer side, Tasks in Gemini now runs asynchronous multi-step chores on Neon, such as auditing billing spikes across PDFs or cross-checking receipts for refund negotiations. [Zapier AutomationBench report](https://zapier.com/benchmarks/gemini-neon-4-report).
+
+The domain breakdown inside Zapier's data is the real operator guide:
+
+| Business domain | Low ($0.40) | Medium ($0.58) | High ($0.88) | XHigh ($1.69) | Routing rule (proposed, unrun) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Operations (100 tasks) | **68.0%** | 68.0% | 65.0% | 68.0% | Run at `low`; paying 4.2x for `xhigh` buys zero gain |
+| Finance (120 tasks) | 57.5% | **65.0%** | 64.2% | 65.0% | Stop at `medium`; higher tiers add spend without lift |
+| Marketing (100 tasks) | 55.0% | 59.0% | 64.0% | **68.0%** | Worth escalating (`+13.0` pts from `low` to `xhigh`) |
+| Sales (117 tasks) | 47.9% | 52.1% | 53.8% | **59.0%** | Start `medium`, escalate ambiguous multi-app deals (`+11.1` pts) |
+| Support (100 tasks) | 37.0% | 41.0% | 43.0% | 45.0% | Keep human review; more than half still fail unattended |
+| HR (120 tasks) | 34.2% | 35.8% | **37.5%** | 35.0% | Keep human-in-the-loop; trails GPT-6.2 Astra by 5.8 pts |
+
+Consider the weekly math on a hypothetical 500-task Operations workflow (illustrative arithmetic from Zapier's list-price estimates, not measured production billing): running every task on Neon `xhigh` (`$1.69`) or Carbon (`$1.94`) comes to `$845` to `$970` a week; routing Operations to Neon `low` (`$0.40`) lands at `$200` a week with the identical **68.0%** pass rate, reserving higher effort strictly for failed assertions.
+
+### 5. Cyber defense loops and zero-asset rapid prototyping
+
+Two specialist workflows benefit directly from Neon's combination of speed, steerability, and 1M-token coherence:
+
+- **Find, validate, and patch security loops:** On DeepMind's published cyber benchmarks, Neon hits **76%** on AutoBaxBench Hard (secure code generation, ahead of Carbon across all tiers), **90.5%** on SEC-bench Pro (vulnerability finding at roughly half the cost per challenge), **51.3%** (`51.26%`) on WebExploitBench v1.2 (pentesting at half rival cost), and **70.7%** on CWE-Bench v2 (root-cause patching, `+3.4%` over Carbon), while matching Carbon on ExploitGym at half the tokens. Equally important for agents that read untrusted repos and web pages: with real-time safeguards enabled at `xhigh`, Neon recorded a **0.0% attack success rate** on Gray Swan's indirect <GlossaryTerm term="Prompt injection">prompt injection</GlossaryTerm> benchmark, alongside **0.0%** cheating on Terminal-Bench 4.0 and **99.2%** on Google's agent honesty eval. (Full offensive-validation tooling ships to vetted defenders through Google's Fairwind Program.)
+- **Zero-asset computational prototyping:** Google's launch showcase and 24 November builders post highlight extreme long-horizon builds: a Neon `/swarm` turning one image into a **100,000-cell Google Sheet** driven by **500,000+ live native formulas** with zero Apps Script or embedded images; a **10,200-line WebGL2 freeride ski simulator** with 120 Hz physics over Mont Blanc terrain; an interactive 3D reconstruction of Alan Turing's 1936 study with a working Universal Turing Machine; and community WebGL shaders built in minutes. Treat these not as parlor tricks, but as evidence that Neon holds multi-file mathematical and visual invariants together across long decode runs. [5 Neon builders](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-neon-builders/).
+
+## Failure modes, spend traps, and when not to use Neon
+
+Every effort dial hides a failure mode, and Neon's numbers expose five traps you should plan around before switching a pipeline.
+
+<ScreenshotPlaceholder
+  id="59-gemini-4-neon-1"
+  caption="Zapier AutomationBench 1.0.6: passed vs. failed task cost by effort and domain pass-rate lift"
+  note="Left: Neon average cost per task, passed task cost, failed task cost, spend per pass (all spend divided by passes), and mean reasoning tokens across 657 tasks. Right: domain pass rate from low ($0.40) to xhigh ($1.69). Source: Zapier AutomationBench report, Nov 17 to 18, 2026."
+  ratio="16/9"
+/>
+
+1. **The `xhigh` spend trap: failures drive the bill.** Across Zapier's 657 tasks, moving from `low` to `xhigh` raises passes by 13% (`326` to `370`), while average cost per task climbs **320%** (`$0.40` to `$1.69`) and spend per *passed* task climbs **3.7x** (`$0.81` to `$3.01`). Reasoning tokens expand **8.8x** (`6.7k` to `58.5k`, accounting for **82%** of all output tokens billed at `$15/M`). Worse, at `xhigh`, a **failed task costs `$2.21`** against **`$1.29` for a passing task**. When an agent gets stuck on `xhigh`, it burns maximum thinking budget spinning in circles.
+2. **More effort can actively hurt accuracy.** Just as [Chapter 54](/chapters/54-claude-opus-5-5/) documented for Opus 5.5, Neon exhibits non-monotonic overthinking on primary boards: on Artificial Analysis's `GDP.pdf`, Neon scores **33.4%** at `high` and drops to **28.0%** at `xhigh`; on ARC Prize's verified ARC-AGI-2 runs, Neon peaks at **`low`/`medium` (`93.75%`, `$0.32` to `$0.55`)** and drops at `high` (`90.83%`, `$0.87`); on Zapier Operations, `high` (`65.0%`) dips below `low` (`68.0%`). Escalate on failures rather than setting `xhigh` globally.
+3. **Implicit-only <GlossaryTerm term="Prompt caching">prompt caching</GlossaryTerm> and a shared 1M pool.** Neon's `$0.15/M` cache read rate (95% off) works through implicit prefix caching only: explicit cache objects are unsupported. Zapier achieved **81.3% to 88.5%** cached input share by keeping system instructions and tool definitions stable at the top of the prompt. Putting dynamic timestamps or session IDs at the top breaks the cache silently. Because inputs, tool responses, thinking tokens, and outputs all draw from one 1M-token pool, noisy uncompacted tool logs eat straight into reasoning headroom.
+4. **March 2026 knowledge cutoff and no free API tier.** Nearly nine months of library releases, SDK changes, and API deprecations sit after Neon's March 2026 cutoff. Pair Neon with web grounding, live docs MCP, or local repo code so it does not write against stale interfaces. Because there is no free API tier, put hard spend caps and turn limits on unattended loops before running them; complex `xhigh` runs also average ~24.5 minutes on AA v5.0.2 (`1,467s`), so keep `xhigh` off latency-sensitive UX paths.
+5. **Frontier safety boundaries still require gates.** DeepMind's model card carries forward "cannot be ruled out" assessments from Gemini 4 Argon for biological uplift, cybersecurity uplift, and **loss of control (stealth and situational awareness)**, backed by runtime monitors and baseline control mitigations. Never rely on model alignment alone: enforce <GlossaryTerm term="Fail closed">fail-closed</GlossaryTerm> permissions, scoped write paths, and independent verification, following [Chapter 25](/chapters/25-evals-or-hope/) and [Chapter 58](/chapters/58-conductor-never-codes/).
+
+<Callout type="warn" title="Default routing rule to test first (unrun)">
+Start Operations and high-volume structured extraction on Neon `low` (or Hydrogen at `$1.50/$7.50`). Run Finance, data-room triage, and routine engineering at `medium` or `high`, or pair Neon with Hydrogen via Orchestrator. Reserve `xhigh` strictly for retries after a deterministic check fails, or for Marketing and hard STEM problems where your own fixtures measure a lift. Price every trial by total spend divided by accepted outputs, as set out in [Chapter 29](/chapters/29-cost-economics/) and [Chapter 49](/chapters/49-gpt-6-astra/).
+</Callout>
+
+## When the model gets cheap, private data becomes the moat
+
+Step back from the benchmark tables and notice the macro shift underneath them. On 2 December 2026, three labs sit within a few points on independent intelligence indices while per-task costs fall by a third to a half every few weeks (`$6.86` per coding-agent task on Neon, `$0.40` on Zapier Operations, `$3.998` on GPT-6.2 Astra). On the same day, the viral noise on developer feeds was [Fireship's 2 December video](https://youtu.be/_uakNjlJ718) debunking a weekend panic that an unreleased research model had broken RSA (the reality was 541 pages of theoretical lattice math with no practical effect on current encryption).
+
+The far more revealing 53 seconds of that video sat at the end ([4:17 to 5:10](https://youtu.be/_uakNjlJ718?t=257)): a paid sponsorship on a four-million-subscriber developer channel pitching engineers to submit private Git repositories, test suites, pull requests, agent environments, support tickets, A/B tests, and legacy COBOL codebases against six-figure buyer budgets (`$500,000` listed for enterprise COBOL) so AI companies can train on them.
+
+That is the **Data Gold Rush** crossing into the mainstream. Frontier models have already read the public internet, and as Neon's 3x harness jump and Box's messy data rooms demonstrate, the scarce bottleneck is no longer raw model weights. It is private, verified ground truth: real commit histories, test-backed bug fixes, operational archives, and recorded multi-step agent trajectories.
+
+Across 107 public AI data deals tracked from January 2023 to October 2026 on [Rightmark's Deal Tracker](https://rightmark.ai/deal-tracker/) (representing a $1.2B public-market floor across 24 priced licenses and sales, with only 28 of 107 public deals naming a dollar figure), live-access agreements now lead training-only licenses 37 to 21 since January 2025. Rightmark's Q4 2026 [Price Index](https://rightmark.ai/price-index/) (50 prices from 36 sources, CC BY 4.0) puts standing-rate private code repositories at $150 to $1,500 per sale (Medium confidence, with full git history often carrying more than half the price), task-grade repositories with passing tests at $10,000 to $100,000+ per repository (Low confidence), real-code training tasks at $200 to $2,000 per task (Medium confidence, Epoch AI January 2026), and recorded AI agent trajectories at $5 to $100 per run (Low confidence). Every Price Index figure is an indicative estimate, not an offer.
+
+<Callout type="tip" title="Audit locally before you squash history">
+Every Neon <GlossaryTerm term="Swarm">swarm</GlossaryTerm>, Orchestrator build, and test-gated repository you run leaves behind structured engineering history that teams used to delete. Before you squash commit logs or archive an old codebase, check what you hold without handing source code to a third party: [Repo Check](https://rightmark.ai/repo-check/) (version 2.5.1, released 1 December 2026, checksummed, not signed yet) and the local zero-egress stdio server (`@rightmark/local-custody-mcp`) value a repository on your own machine and never upload a line of code. Every appraisal is an indicative range with a confidence label, not an offer. Read the full Data Gold Rush breakdown in [Research Notes](/research-notes/#the-data-gold-rush-what-ai-labs-pay-for-private-data) and see how the build system started in [Chapter 58](/chapters/58-conductor-never-codes/); a dedicated Data Gold Rush chapter is next on the roadmap.
+</Callout>
+
+Before changing your default model, check the dated [tier-list reference](/tier-list/) for current independent scores and define one inspectable task with the [workflow planner](/workflow-planner/). Pick the cheapest effort level that clears your <GlossaryTerm term="Eval">eval</GlossaryTerm>, fix the harness first, and keep the histories your agents produce clean.
