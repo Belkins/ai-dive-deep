@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#0E0F11"/>
+
+  <!-- Header -->
+  <text x="80" y="76" fill="#F4F1EA" font-size="46" font-weight="700">The three-horizon post-AI crypto playbook</text>
+  <text x="80" y="120" fill="#9A9789" font-size="23">Ship zero-downtime hybrid confidentiality first, inventory 256-bit ECC second, and migrate PKI authentication third.</text>
+
+  <!-- LANE 1: TODAY -->
+  <rect x="80" y="164" width="1440" height="202" rx="12" fill="#16171B" stroke="#22D3A0" stroke-width="2"/>
+  <path d="M81,176 Q81,165 92,165 H100 V365 H92 Q81,365 81,354 Z" fill="#22D3A0"/>
+
+  <!-- Lane 1 Left label -->
+  <text x="122" y="210" fill="#22D3A0" font-size="16" font-weight="700" letter-spacing="1">PHASE 1</text>
+  <text x="122" y="252" fill="#F4F1EA" font-size="34" font-weight="700">Today</text>
+  <text x="122" y="288" fill="#C9C3B3" font-size="19" font-weight="600">30 to 60 minutes</text>
+  <text x="122" y="318" fill="#9A9789" font-size="16">Highest leverage</text>
+  <text x="122" y="342" fill="#9A9789" font-size="16">Free · zero downtime</text>
+
+  <!-- Lane 1 2x2 action grid -->
+  <rect x="356" y="184" width="386" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="374" y="212" fill="#F4F1EA" font-size="18" font-weight="700">1. Verify live TLS endpoints</text>
+  <text x="374" y="240" fill="#22D3A0" font-size="15">openssl s_client -groups X25519MLKEM768</text>
+
+  <rect x="758" y="184" width="394" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="776" y="212" fill="#F4F1EA" font-size="18" font-weight="700">2. Fix edge &amp; IaC defaults</text>
+  <text x="776" y="240" fill="#C9C3B3" font-size="15">AWS ALB PQ-2025-09 · NGINX 3.5+ · Caddy</text>
+
+  <rect x="356" y="272" width="386" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="374" y="300" fill="#F4F1EA" font-size="18" font-weight="700">3. Upgrade OpenSSH to 10.6+</text>
+  <text x="374" y="328" fill="#C9C3B3" font-size="15">mlkem768x25519-sha256 + mldsa44-ed25519</text>
+
+  <rect x="758" y="272" width="394" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="776" y="300" fill="#F4F1EA" font-size="18" font-weight="700">4. Harden WireGuard tunnels</text>
+  <text x="776" y="328" fill="#C9C3B3" font-size="15">wg genpsk -&gt; 256-bit PresharedKey (ChaCha20)</text>
+
+  <!-- Lane 1 Outcome -->
+  <rect x="1174" y="184" width="322" height="162" rx="8" fill="#111C1A" stroke="#22D3A0" stroke-width="1"/>
+  <text x="1194" y="216" fill="#22D3A0" font-size="15" font-weight="700" letter-spacing="1">RISK RETIRED</text>
+  <text x="1194" y="248" fill="#F4F1EA" font-size="19" font-weight="700">Closes HNDL exposure</text>
+  <text x="1194" y="278" fill="#C9C3B3" font-size="16">Stops passive capture of bare</text>
+  <text x="1194" y="302" fill="#C9C3B3" font-size="16">X25519 / P-256 TLS, SSH,</text>
+  <text x="1194" y="326" fill="#C9C3B3" font-size="16">and VPN sessions today.</text>
+
+  <!-- LANE 2: THIS WEEK -->
+  <rect x="80" y="388" width="1440" height="202" rx="12" fill="#16171B" stroke="#C9C3B3" stroke-width="2"/>
+  <path d="M81,400 Q81,389 92,389 H100 V589 H92 Q81,589 81,578 Z" fill="#C9C3B3"/>
+
+  <!-- Lane 2 Left label -->
+  <text x="122" y="434" fill="#C9C3B3" font-size="16" font-weight="700" letter-spacing="1">PHASE 2</text>
+  <text x="122" y="476" fill="#F4F1EA" font-size="34" font-weight="700">This week</text>
+  <text x="122" y="512" fill="#C9C3B3" font-size="19" font-weight="600">1-page CBOM</text>
+  <text x="122" y="542" fill="#9A9789" font-size="16">Inventory 6 surfaces</text>
+  <text x="122" y="566" fill="#9A9789" font-size="16">Stop silent bleeding</text>
+
+  <!-- Lane 2 2x2 action grid -->
+  <rect x="356" y="408" width="386" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="374" y="436" fill="#F4F1EA" font-size="18" font-weight="700">1. Hunt 256-bit ECC &amp; pairings</text>
+  <text x="374" y="464" fill="#C9C3B3" font-size="15">P-256 (ES256) · X25519 · Ed25519 · BLS12-381</text>
+
+  <rect x="758" y="408" width="394" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="776" y="436" fill="#F4F1EA" font-size="18" font-weight="700">2. Map Auth, KMS &amp; mTLS</text>
+  <text x="776" y="464" fill="#C9C3B3" font-size="15">OIDC/JWT signers · KMS/Vault · CI deploy keys</text>
+
+  <rect x="356" y="496" width="386" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="374" y="524" fill="#F4F1EA" font-size="18" font-weight="700">3. Flag code &amp; firmware roots</text>
+  <text x="374" y="552" fill="#C9C3B3" font-size="15">Cosign/Sigstore · app signing · bootloaders</text>
+
+  <rect x="758" y="496" width="394" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="776" y="524" fill="#F4F1EA" font-size="18" font-weight="700">4. 5-to-15-year shelf-life audit</text>
+  <text x="776" y="552" fill="#C9C3B3" font-size="15">Rank HNDL exposure; delete expired archives</text>
+
+  <!-- Lane 2 Outcome -->
+  <rect x="1174" y="408" width="322" height="162" rx="8" fill="#1B1B1E" stroke="#6E6B61" stroke-width="1"/>
+  <text x="1194" y="440" fill="#C9C3B3" font-size="15" font-weight="700" letter-spacing="1">RISK RETIRED</text>
+  <text x="1194" y="472" fill="#F4F1EA" font-size="19" font-weight="700">Eliminates blind spots</text>
+  <text x="1194" y="502" fill="#C9C3B3" font-size="16">Replaces guesswork with a</text>
+  <text x="1194" y="526" fill="#C9C3B3" font-size="16">ranked list of every key,</text>
+  <text x="1194" y="550" fill="#C9C3B3" font-size="16">tunnel, and cert to rotate.</text>
+
+  <!-- LANE 3: THIS QUARTER -->
+  <rect x="80" y="612" width="1440" height="202" rx="12" fill="#16171B" stroke="#FF6B2C" stroke-width="2"/>
+  <path d="M81,624 Q81,613 92,613 H100 V813 H92 Q81,813 81,802 Z" fill="#FF6B2C"/>
+
+  <!-- Lane 3 Left label -->
+  <text x="122" y="658" fill="#FF6B2C" font-size="16" font-weight="700" letter-spacing="1">PHASE 3</text>
+  <text x="122" y="700" fill="#F4F1EA" font-size="34" font-weight="700">This quarter</text>
+  <text x="122" y="736" fill="#C9C3B3" font-size="19" font-weight="600">Crypto-agility</text>
+  <text x="122" y="766" fill="#9A9789" font-size="16">Auth &amp; PKI overhaul</text>
+  <text x="122" y="790" fill="#9A9789" font-size="16">Vendor roadmaps</text>
+
+  <!-- Lane 3 2x2 action grid -->
+  <rect x="356" y="632" width="386" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="374" y="660" fill="#F4F1EA" font-size="18" font-weight="700">1. Move private PKI to ML-DSA</text>
+  <text x="374" y="688" fill="#C9C3B3" font-size="15">FIPS 204 (or NSA stopgaps: RSA 3072 / P-384)</text>
+
+  <rect x="758" y="632" width="394" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="776" y="660" fill="#F4F1EA" font-size="18" font-weight="700">2. Automate WebPKI rotation</text>
+  <text x="776" y="688" fill="#C9C3B3" font-size="15">Zero-ticket ACME ready for Merkle Tree Certs</text>
+
+  <rect x="356" y="720" width="386" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="374" y="748" fill="#F4F1EA" font-size="18" font-weight="700">3. Lock hardware/firmware roots</text>
+  <text x="374" y="776" fill="#C9C3B3" font-size="15">SLH-DSA (FIPS 205) / ML-DSA before shipping</text>
+
+  <rect x="758" y="720" width="394" height="74" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="776" y="748" fill="#F4F1EA" font-size="18" font-weight="700">4. Run 4-question vendor audit</text>
+  <text x="776" y="776" fill="#C9C3B3" font-size="15">Hybrid KEX · JWT alg · FIPS date · API rotation</text>
+
+  <!-- Lane 3 Outcome -->
+  <rect x="1174" y="632" width="322" height="162" rx="8" fill="#211612" stroke="#FF6B2C" stroke-width="1"/>
+  <text x="1194" y="664" fill="#FF6B2C" font-size="15" font-weight="700" letter-spacing="1">RISK RETIRED</text>
+  <text x="1194" y="696" fill="#F4F1EA" font-size="19" font-weight="700">Durable crypto-agility</text>
+  <text x="1194" y="726" fill="#C9C3B3" font-size="16">Turns the next algorithm</text>
+  <text x="1194" y="750" fill="#C9C3B3" font-size="16">break into a routine deploy</text>
+  <text x="1194" y="774" fill="#C9C3B3" font-size="16">instead of a weekend panic.</text>
+
+  <!-- Footer -->
+  <text x="80" y="854" fill="#9A9789" font-size="17">Sources: NSA "Immediate Actions to Push Toward Post-Quantum" (Dec 2, 2026), RFC 10024, OpenSSH 10.6, AWS ALB PQ policy docs, WireGuard list.</text>
+  <text x="80" y="878" fill="#6E6B61" font-size="17">CNSA 2.0 acquisition mandate starts Jan 1, 2027. NIST finalized schedule deprecates RSA and Ed25519 after 2030 and bans RSA after 2035.</text>
+</svg>

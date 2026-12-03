@@ -1,0 +1,198 @@
+---
+number: 62
+slug: "62-post-ai-cryptography"
+title: "Post-AI Cryptography"
+subtitle: "Why the NSA flagged 256-bit curves, why Sunday's Ed25519 swap backfired, and the 60-minute fix."
+tldr: "On December 2 and 3, 2026, the NSA and eight major cloud and AI companies urged an immediate move to post-quantum cryptography after frontier AI lab disclosures. Reading the NSA's algorithm inventory reveals the weekend X panic aimed at the wrong target: 256-bit elliptic curves (P-256, X25519, Ed25519) are flagged while RFC 10024 hybrid ML-KEM is blessed and RSA 3072 / P-384 serve as interim stopgaps. Turn on X25519MLKEM768, OpenSSH 10.6 hybrids, and WireGuard 256-bit PSKs today, build a 1-page CBOM this week, and ship crypto-agility this quarter."
+seoDescription: "NSA Dec 2026 post-quantum advisory decoded: why P-256 and Ed25519 are flagged, plus the 60-minute X25519MLKEM768, OpenSSH 10.6, and WireGuard runbook."
+keyConcepts: ["Post-quantum hybrid", "X25519MLKEM768", "256-bit ECC inversion", "CBOM", "CNSA 2.0", "Crypto-agility"]
+readingMinutes: 13
+draft: false
+---
+
+import Callout from '@/components/Callout.astro';
+import PullQuote from '@/components/PullQuote.astro';
+import ScreenshotPlaceholder from '@/components/ScreenshotPlaceholder.astro';
+import GlossaryTerm from '@/components/GlossaryTooltip.astro';
+
+Over 72 hours from 30 November to 3 December 2026, the internet ran a textbook experiment in panicking over the wrong math, then getting hit by the real signal hours later.
+
+On Sunday, viral checklists on X told engineers to panic-rotate RSA SSH keys onto Ed25519. On Monday, Anthropic published 541 pages of theoretical lattice math that breaks nothing deployed today. On Tuesday morning, Fireship debunked the RSA panic for millions of developers.
+
+Then on Tuesday afternoon, the [NSA issued an urgent advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) ("Immediate Actions to Push Toward Post-Quantum") telling National Security System owners, operators, and vendors to immediately accelerate their transition to post-quantum cryptography after frontier AI companies responsibly disclosed recent discoveries to the U.S. government. By Wednesday, eight of the companies running the modern internet (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle) issued a rare joint statement backing the transition.
+
+Cloudflare CEO Matthew Prince put it bluntly on X, collected by [Simon Willison](https://simonwillison.net/2026/Dec/3/matthew-prince) on 3 December:
+
+> "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it's a big deal. No, we can't give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards."
+
+In a follow-up, he summed up the posture in one line: "this is no longer a drill."
+
+<Callout type="note" title="Evidence status: 2026-12-03">
+Sources checked on 2026-12-03: the NSA press release and advisory text (quoted via Filippo Valsorda and press coverage, as direct automated fetches to `nsa.gov` return HTTP 403), the ONCD/NSA/CISA joint statement, Filippo Valsorda's analysis (`words.filippo.io/nsa-advisory`), Jason A. Donenfeld's WireGuard mailing-list notice, Simon Willison's verbatim quote of Matthew Prince, Anthropic's 30 November lattice papers and CIRG assessment, OpenSSH 10.6 release documentation, AWS ALB post-quantum policy docs, OpenSSL 3.5 / NGINX / Caddy specs, and IACR ePrint 2026/2913. Notice the boundary: the 256-bit elliptic-curve conclusion is practicing-cryptographer inference from the NSA's explicit algorithm-inventory exclusions because the underlying lab disclosures are unpublished. Every migration checklist below is proposed and **unrun** against your production fleet: verify staging before rotating live keys.
+</Callout>
+
+Two things are true at the same time. The joint ONCD, NSA, and CISA public statement explicitly clarified that recent AI advances do **not** present an "immediate and widespread threat" to everyday commercial encryption today. Your bank account is not draining tonight, and you should not panic-buy "quantum-proof" vendor boxes.
+
+At the same time, treating NIST's 2030 deprecation calendar as comfortable headroom is over. This chapter is the concrete operator playbook: what happened in those 72 hours, why the weekend X checklist had the math backwards, and the exact commands to run today, this week, and this quarter.
+
+## What actually happened in 72 hours (and the `P-256` / `Ed25519` inversion)
+
+Two separate cryptography stories collided between 30 November and 2 December. Conflating them is how teams spend a week fixing the wrong layer.
+
+**Event 1 (30 November): Anthropic's 541-page lattice papers, theoretical and non-urgent.** After a Scott Aaronson blog comment sparked weekend rumors that a frontier lab had factored RSA, Anthropic released four papers totaling 541 pages plus formally verified Lean 4 proofs, autonomously discovered by an unreleased internal Claude research model (lead paper: *Galactic quasi-polynomial quantum algorithms for integral and module lattices*). Both Anthropic and the 21-cryptographer Cryptography Incident Review Group (CIRG) confirmed the result is strictly theoretical: running it on NIST's smallest deployed parameters would take far past `2^1000` quantum operations, with zero practical impact on RSA, ML-KEM, or ML-DSA today. Fireship's [2 December video](https://youtu.be/_uakNjlJ718) (`0:00` to `4:15`) covered that half cleanly and noted that NIST's finalized late-October 2026 schedule already plans to deprecate both RSA and Ed25519 after 2030 and ban RSA after 2035.
+
+**Event 2 (2 to 3 December): The NSA advisory, and the tell buried in its algorithm list.** Hours after Fireship uploaded, the NSA released its immediate transition advisory alongside ONCD and CISA, noting that frontier AI companies had responsibly disclosed recent discoveries impacting the security of some cryptographic systems currently in use.
+
+Cryptographer [Filippo Valsorda](https://words.filippo.io/nsa-advisory) read the fine print of the NSA's inventory instructions and spotted a striking inversion of Sunday's survival checklist. The NSA instructed operators to urgently inventory algorithms not approved in CNSA 1.0 or CNSA 2.0:
+
+> "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography"
+
+Read what that sentence targets and what it spares:
+
+1. **It singles out 256-bit elliptic curves.** Excluding `P-256`, explicitly naming `EdDSA` (`Ed25519` is the only EdDSA curve in NIST specs), and calling out pairing-based cryptography (which typically relies on ~256-bit prime subgroup orders, including `BLS12-381`, whose subgroup order is 255 bits) all point at the same family: **256-bit elliptic curves (`P-256`, `Curve25519` / `X25519` / `Ed25519`)**. Valsorda's inference is that a disclosed classical, AI-assisted mathematical breakthrough likely weakened or eroded the safety margin on 256-bit ECC much sooner than expected.
+2. **It spares RSA 3072 and P-384 as interim stopgaps.** Where full post-quantum PKI cannot ship overnight, the NSA explicitly tells teams to verify `RSA 3072` (or `RSA 2048` for legacy) or `P-384` as the base size for roots.
+3. **It keeps full confidence in ML-KEM and ML-DSA, and blesses hybrids.** Reversing years of resisting hybrid deployments in favor of pure CNSA 2.0 (`ML-KEM-1024`, `ML-DSA-87`), the NSA explicitly pointed operators to **IETF RFC 10024 hybrid key exchange (`X25519MLKEM768`)** so organizations can close confidentiality exposure right now.
+
+Engineers who blindly followed Sunday's X threads and migrated SSH keys off RSA onto bare `Ed25519` moved directly into the exact 256-bit elliptic curve family the NSA told practitioners to inventory and leave 48 hours later.
+
+<ScreenshotPlaceholder
+  id="62-post-ai-cryptography-1"
+  caption="The 72-hour cryptography inversion: viral weekend checklists against the Dec 2 NSA advisory"
+  note="Top: timeline from Anthropic's 30 Nov theoretical lattice papers to the 2 Dec NSA advisory and 3 Dec 8-company joint statement. Bottom: side-by-side contrast between the weekend RSA-to-Ed25519 panic move and the verified NSA, Valsorda, Donenfeld, and NIST posture."
+  ratio="16/9"
+/>
+
+<Callout type="tip" title="Filter out overnight SHA-256 noise too">
+A separate academic preprint circulated on 3 December ([IACR ePrint 2026/2913](https://ia.cr/2026/2913) by Omer Goldzweig), reporting the first collision for **38-step** SHA-256 from the standard IV (using 52,300 vCPU-hours plus 53 GPU-hours). Full production SHA-256 runs **64 steps**. Do not conflate reduced-round hash research with the NSA's 256-bit elliptic curve advisory. Symmetric primitives like AES-256 and full SHA-256 are not the target here.
+</Callout>
+
+## Why waiting until 2030 is broken math
+
+Strip away social-media hype and four operational realities explain why starting this week is standard engineering hygiene rather than panic:
+
+1. **Harvest Now, Decrypt Later (HNDL) is retroactive.** An adversary recording bare `X25519` or `P-256` TLS and VPN sessions today does not need an affordable break today. They only need one inside the confidentiality shelf life of your data (M&A deals, customer PII, health or financial records, proprietary source code). Every day hybrid key exchange stays off at your edge adds another day of retroactively readable traffic.
+2. **Unreleased frontier models move faster than enterprise PKI cycles.** As Dwarkesh Patel argued on [2 December](https://www.dwarkesh.com/p/no-internal-external-gap), frontier labs are running internal models that already sit ahead of public releases (see also [Chapter 61](/chapters/61-sticker-price-lies/) on why public benchmarks lag real frontier capability). Internal systems are now producing 541-page formal proofs and real cryptanalytic findings in weeks, while enterprise certificate authorities, HSM fleets, and embedded firmware take 18 to 36 months to turn over.
+3. **The compliance cliff is 29 days away.** Starting **1 January 2027**, CNSA 2.0 becomes required for new acquisitions of National Security Systems. If you sell B2B software into defense, finance, healthcare, or Fortune 500 procurement, government cryptographic mandates reliably land inside vendor security questionnaires within two quarters.
+4. **The highest-leverage fix is free and zero-downtime.** Turning on hybrid `X25519MLKEM768` at your edge does not break legacy browsers or require a six-figure enterprise PQC appliance. Modern clients negotiate the hybrid automatically while older clients fall back cleanly. The most common bug today is not missing software: it is silent legacy defaults hiding inside Infrastructure as Code.
+
+<PullQuote>Do not bet your security stack on one math assumption when unreleased models move faster than PKI cycles.</PullQuote>
+
+## The operator runbook: today, this week, and this quarter
+
+Split the work into three horizons. Do not let a multi-month PKI project block the 30-minute confidentiality fixes you can ship before lunch.
+
+<ScreenshotPlaceholder
+  id="62-post-ai-cryptography-2"
+  caption="The three-horizon post-AI crypto playbook: Today, This Week, and This Quarter"
+  note="Phase 1 closes HNDL confidentiality exposure across TLS, OpenSSH 10.6, and WireGuard in under an hour. Phase 2 builds a 1-page CBOM hunting 256-bit ECC and pairing dependencies. Phase 3 migrates private PKI, WebPKI automation, firmware roots, and vendor posture."
+  ratio="16/9"
+/>
+
+### Phase 1: Today (30 to 60 minutes, highest leverage, zero downtime)
+
+#### 1. Verify your live TLS endpoints first
+Never assume your CDN or cloud load balancer negotiates hybrid post-quantum key exchange. Check from a terminal running **OpenSSL 3.5 or newer** (or inspect Chrome DevTools under the Security tab, which shows the active key exchange group for any HTTPS connection):
+
+```bash
+# Check organic TLS 1.3 negotiation
+openssl s_client -connect yourdomain.com:443 -servername yourdomain.com -brief < /dev/null
+
+# Force RFC 10024 hybrid ML-KEM to prove server support without silent fallback
+openssl s_client -connect yourdomain.com:443 -servername yourdomain.com \
+  -tls1_3 -groups X25519MLKEM768 -brief < /dev/null
+```
+
+Look for `Negotiated TLS1.3 group: X25519MLKEM768`. If the second command fails with a handshake error, your edge is still serving classical-only key exchange.
+
+#### 2. Enable `X25519MLKEM768` across your edge and reverse proxies
+- **Cloudflare:** Enabled by default on TLS 1.3 edge zones, with Automatic Key Exchange handling origin connections. Verify live share under `HTTP Traffic Analytics -> TLS Key Exchange groups`.
+- **AWS ALB / NLB and CloudFront (watch the IaC trap):** CloudFront supports `X25519MLKEM768` and `SecP256r1MLKEM768` on TLS 1.3 viewer connections. On AWS ALB, the web console defaults new HTTPS listeners to **`ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`** (FIPS variant: `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`). The trap: **AWS CLI, CloudFormation, CDK, and Terraform still default to legacy non-PQ `ELBSecurityPolicy-2016-08`** unless you explicitly set `SslPolicy`. Audit every IaC listener today and pin the `PQ-2025-09` policy.
+- **Google Cloud (GCP):** External HTTPS / Cloud Load Balancing and Google Front Ends negotiate hybrid ML-KEM automatically on TLS 1.3 client-to-edge traffic; verify custom SSL policies do not restrict TLS 1.3.
+- **NGINX (requires OpenSSL 3.5+):** Omitting `ssl_ecdh_curve` on OpenSSL 3.5+ already prioritizes `X25519MLKEM768` by default. If older hardening templates hardcode classical curves, they actively block hybrid PQC. Put `X25519MLKEM768` first, and always test with `nginx -t` before reload because passing unknown group names to OpenSSL `<3.5` triggers a fatal `NGX_LOG_EMERG` startup abort:
+
+```nginx
+ssl_protocols TLSv1.3;
+ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;
+```
+
+- **Caddy (v2.10+ on Go 1.24+):** Go 1.24 enabled `X25519MLKEM768` natively in `crypto/tls`, so modern Caddy negotiates it out of the box unless your `Caddyfile` overrides `curves`:
+
+```caddyfile
+yourdomain.com {
+    tls {
+        protocols tls1.3
+        curves x25519mlkem768 x25519
+    }
+}
+```
+
+Remember that client-to-edge is only half the hop. If your load balancer terminates TLS and opens a second HTTPS connection to an origin proxy, verify both hops.
+
+#### 3. Upgrade OpenSSH to 10.6+ (and stop bare RSA-to-Ed25519 swaps)
+OpenSSH 10.0 made hybrid key exchange (`mlkem768x25519-sha256`) default, and **OpenSSH 10.6** (released October 2026) enabled hybrid post-quantum host and user signatures (`ssh-mldsa44-ed25519`) out of the box.
+
+First check what key exchange your active SSH sessions negotiate:
+
+```bash
+ssh -vvv user@your-host 2>&1 | grep -i "kex: algorithm"
+# Look for: kex: algorithm: mlkem768x25519-sha256
+```
+
+Once both client and server run OpenSSH 10.6+, generate hybrid authentication keys instead of bare Ed25519:
+
+```bash
+ssh-keygen -t mldsa44-ed25519 -a 100 -C "ops-bastion-2026"
+```
+
+<Callout type="warn" title="OpenSSH 10.6 breaking change on experimental keys">
+Experimental post-quantum keys generated under OpenSSH 10.4 or 10.5 carried an `@openssh.com` vendor suffix. OpenSSH 10.6 dropped that suffix and formalized `ssh-mldsa44-ed25519`. Any earlier experimental keys are incompatible and must be deleted and regenerated before restarting `sshd`.
+</Callout>
+
+#### 4. Harden WireGuard VPN tunnels today (before WireGuard v2)
+Hours after the NSA advisory on 2 December (21:05 UTC), WireGuard creator [Jason A. Donenfeld](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html) confirmed he has started investigating **WireGuard v2** to move past X25519 ECC, while highlighting an immediate mitigation built into WireGuard right now: the **256-bit pre-shared key (`PresharedKey`)**.
+
+When you generate a 256-bit PSK and exchange it offline (outside the vulnerable tunnel), WireGuard's confidentiality reduces to breaking symmetric 256-bit ChaCha20 rather than any asymmetric curve:
+
+```bash
+# Generate one unique 256-bit pre-shared key per peer pair
+wg genpsk
+```
+
+Add `PresharedKey = <generated-key>` to the matching `[Peer]` sections on both ends. Where offline distribution is impractical across large fleets, Donenfeld notes you can run a post-quantum key exchange (such as ML-KEM) inside an established WireGuard tunnel and feed the derived secret into the `PresharedKey` slot.
+
+### Phase 2: This week (inventory and stop the bleeding)
+
+You cannot rotate what you cannot see. This week's deliverable is a 1-page **Cryptographic Bill of Materials (CBOM)** tracking every asymmetric primitive across your repos and cloud accounts.
+
+1. **Hunt 256-bit ECC and legacy primitives across six surfaces:**
+   - **Edge and internal service mesh (mTLS):** Hardcoded `prime256v1` / `secp256r1` (`P-256`), `X25519`, or TLS 1.2 security policies.
+   - **Auth and JWT signing keys:** OIDC/JWT signers using `ES256` (`P-256`) or `EdDSA` (`Ed25519`), JWKS rotation TTLs, and whether your IdP supports `RS256` (`RSA 3072`), `ES384` (`P-384`), or upcoming `ML-DSA`.
+   - **Cloud KMS and HSMs:** Asymmetric keys in AWS KMS, GCP Cloud KMS, or Vault (`ECC_NIST_P256`, `RSA_2048`, `ED25519`).
+   - **SSH fleets and CI deploy keys:** Bastions, GitHub/GitLab deploy keys, and developer laptops still below OpenSSH 10.0.
+   - **Code, container, and firmware signing:** Cosign/Sigstore keys, mobile signing certs, package registries, and device bootloaders.
+   - **Pairing-based cryptography:** Any Web3, zero-knowledge, or threshold-signing library using `BLS12-381` (255-bit prime subgroup order).
+2. **Run a 5-to-15-year data-retention audit:** For every database, backup bucket, and API tunnel, ask whether decrypting today's ciphertext in 2029 would still cause harm. Protect Tier 1 assets (customer PII, M&A/legal data rooms, health or financial records, proprietary source code, internal secrets) first, and delete expired sensitive archives you have no legal reason to keep. Good data hygiene pays twice: it cuts HNDL surface area today and keeps clean boundaries for [Chapter 60's data-custody rules](/chapters/60-data-gold-rush/).
+
+### Phase 3: This quarter (crypto-agility and authentication migration)
+
+Confidentiality (key exchange) is mostly configuration. Authentication (certificates, PKI, code signing) is harder because, as Valsorda wrote, "auth is secure only once you don't have any vulnerable anchors."
+
+1. **Align your roadmap with NIST FIPS 203, 204, 205 and NSA stopgaps:**
+   - **FIPS 203 (`ML-KEM`):** Key encapsulation (confidentiality). Deploy now via RFC 10024 `X25519MLKEM768` hybrids.
+   - **FIPS 204 (`ML-DSA`):** Primary post-quantum digital signatures. Target for internal/private PKIs, code signing, and OpenSSH 10.6 (`ssh-mldsa44-ed25519`).
+   - **FIPS 205 (`SLH-DSA`):** Stateless hash-based signatures, slower and larger, useful as a math-independent fallback for long-lived root CAs and firmware roots.
+   - **NSA interim stopgap (`RSA 3072` or `P-384`):** Where your HSM, internal CA, or IdP cannot issue `ML-DSA` yet, follow the NSA guidance rather than staying on bare `P-256` or `Ed25519`: stage `RSA 3072` or `P-384` as the bridge.
+2. **Automate WebPKI rotation and lock hardware roots early:** Public web certificates trail key exchange because raw `ML-DSA` certificate chains bloat TLS handshakes; Certificate Authorities like Let's Encrypt are developing compact post-quantum WebPKI designs such as Merkle Tree Certificates (MTCs). Make sure every TLS certificate rotates cleanly via automated ACME without manual tickets so you can switch chains the week CAs and browsers flip. If you ship hardware, IoT devices, or appliances, follow the NSA's sharpest priority: ship quantum-resistant firmware signatures and hardware roots of trust now, because you cannot easily re-flash silicon in the field.
+3. **Put four questions in writing to every critical vendor** (cloud, managed database, IdP/SSO, VPN, KMS/HSM):
+   - Do your public API and dashboard endpoints negotiate `X25519MLKEM768` (RFC 10024) on TLS 1.3 today?
+   - Which asymmetric algorithms secure your OIDC/JWT signing, webhook signatures, and internal mTLS (`P-256` / `Ed25519` vs. `P-384` / `RSA 3072` / `ML-DSA`)?
+   - What is your target quarter for FIPS 203 (`ML-KEM`) and FIPS 204 (`ML-DSA`), and is CNSA 2.0 on your 2027 roadmap?
+   - Can we rotate root keys, webhook secrets, and certificates via API with zero downtime if an algorithm deprecation accelerates?
+
+## The operator rule: build for rotation, not one math assumption
+
+Treat cryptography the same way [Chapter 9](/chapters/09-dont-get-owned/) treats <GlossaryTerm term="Permissions">permissions</GlossaryTerm> and <GlossaryTerm term="Sandbox">sandboxes</GlossaryTerm>: assume any single defense can lose its margin faster than planned, and design systems that <GlossaryTerm term="Fail closed">fail closed</GlossaryTerm> and rotate cleanly.
+
+Verify your edge with `openssl s_client` today. Flip every AWS ALB IaC listener, NGINX proxy, and OpenSSH bastion onto RFC 10024 and OpenSSH 10.6 hybrids. Lock down WireGuard with a 256-bit PSK. Map your 256-bit ECC exposure this week so the next mathematical breakthrough discovered by an unreleased frontier model is a routine config rollout instead of a weekend fire drill.
+
+For the full primary-sourced timeline and links, see the [3 December Post-Quantum Research Note](/research-notes/#signal-vs-panic-anthropic-s-541-page-lattice-papers-the-nsa-advisory-and-post-quantum-hygiene), [Chapter 9](/chapters/09-dont-get-owned/), and [Chapter 61](/chapters/61-sticker-price-lies/).

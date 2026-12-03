@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#0E0F11"/>
+
+  <!-- Header -->
+  <text x="80" y="76" fill="#F4F1EA" font-size="46" font-weight="700">The 72-hour cryptography inversion</text>
+  <text x="80" y="120" fill="#9A9789" font-size="23">What viral weekend checklists told engineers to do vs. what the Dec 2 NSA advisory and NIST standards actually require.</text>
+
+  <!-- Timeline strip -->
+  <rect x="80" y="150" width="444" height="84" rx="10" fill="#16171B" stroke="#3A3933" stroke-width="1.5"/>
+  <text x="102" y="178" fill="#C9C3B3" font-size="15" font-weight="700" letter-spacing="1">NOV 30 · ANTHROPIC LATTICE PAPERS</text>
+  <text x="102" y="204" fill="#F4F1EA" font-size="18" font-weight="600">4 papers (541 pp) + Lean 4 proofs</text>
+  <text x="102" y="225" fill="#9A9789" font-size="15">Galactic &gt;2^1000 ops · zero live break today</text>
+
+  <line x1="526" y1="192" x2="564" y2="192" stroke="#6E6B61" stroke-width="2.5"/>
+  <polygon points="574,192 562,185 562,199" fill="#6E6B61"/>
+
+  <rect x="576" y="150" width="444" height="84" rx="10" fill="#16171B" stroke="#FF6B2C" stroke-width="1.5"/>
+  <text x="598" y="178" fill="#FF6B2C" font-size="15" font-weight="700" letter-spacing="1">DEC 2 AM · WEEKEND PANIC + FIRESHIP</text>
+  <text x="598" y="204" fill="#F4F1EA" font-size="18" font-weight="600">RSA rumor debunked on YouTube</text>
+  <text x="598" y="225" fill="#9A9789" font-size="15">Viral X checklists urged swapping RSA to Ed25519</text>
+
+  <line x1="1022" y1="192" x2="1060" y2="192" stroke="#22D3A0" stroke-width="2.5"/>
+  <polygon points="1070,192 1058,185 1058,199" fill="#22D3A0"/>
+
+  <rect x="1072" y="150" width="448" height="84" rx="10" fill="#16171B" stroke="#22D3A0" stroke-width="1.5"/>
+  <text x="1094" y="178" fill="#22D3A0" font-size="15" font-weight="700" letter-spacing="1">DEC 2 PM / DEC 3 · NSA + 8 TECH GIANTS</text>
+  <text x="1094" y="204" fill="#F4F1EA" font-size="18" font-weight="600">Immediate PQC transition advisory</text>
+  <text x="1094" y="225" fill="#9A9789" font-size="15">Flags 256-bit ECC; blesses RFC 10024 hybrids</text>
+
+  <!-- LEFT COLUMN: WRONG MOVE -->
+  <rect x="80" y="264" width="696" height="546" rx="12" fill="#16171B" stroke="#FF6B2C" stroke-width="2"/>
+  <path d="M81,274 Q81,265 90,265 H766 Q775,265 775,274 V276 H81 Z" fill="#FF6B2C"/>
+  <text x="108" y="314" fill="#FF6B2C" font-size="18" font-weight="700" letter-spacing="1">WRONG MOVE · VIRAL WEEKEND CHECKLIST</text>
+
+  <!-- Left Row 1 -->
+  <rect x="104" y="336" width="648" height="102" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="124" y="366" fill="#9A9789" font-size="15" font-weight="700" letter-spacing="0.8">SSH &amp; AUTH KEYS</text>
+  <text x="124" y="396" fill="#F4F1EA" font-size="21" font-weight="700">Panic-rotate RSA keys to bare Ed25519</text>
+  <text x="124" y="424" fill="#FF6B2C" font-size="16">Backfires: NSA inventory explicitly calls out EdDSA (Ed25519)</text>
+
+  <!-- Left Row 2 -->
+  <rect x="104" y="452" width="648" height="102" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="124" y="482" fill="#9A9789" font-size="15" font-weight="700" letter-spacing="0.8">TLS &amp; EDGE TRANSPORT</text>
+  <text x="124" y="512" fill="#F4F1EA" font-size="21" font-weight="700">Leave bare X25519 or P-256 IaC defaults</text>
+  <text x="124" y="540" fill="#FF6B2C" font-size="16">Exposed to Harvest Now, Decrypt Later + 256-bit ECC margin loss</text>
+
+  <!-- Left Row 3 -->
+  <rect x="104" y="568" width="648" height="102" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="124" y="598" fill="#9A9789" font-size="15" font-weight="700" letter-spacing="0.8">ACADEMIC NOISE FILTERING</text>
+  <text x="124" y="628" fill="#F4F1EA" font-size="21" font-weight="700">Treat 541-pp lattice math or 38-step SHA-256 as live</text>
+  <text x="124" y="656" fill="#9A9789" font-size="16">Both are non-practical today (production SHA-256 runs 64 steps)</text>
+
+  <!-- Left Row 4 -->
+  <rect x="104" y="684" width="648" height="102" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="124" y="714" fill="#9A9789" font-size="15" font-weight="700" letter-spacing="0.8">TIMELINE &amp; PROCUREMENT</text>
+  <text x="124" y="744" fill="#F4F1EA" font-size="21" font-weight="700">Wait for 2030 or buy "quantum-proof" boxes</text>
+  <text x="124" y="772" fill="#9A9789" font-size="16">CNSA 2.0 acquisition cliff starts Jan 1, 2027 (29 days away)</text>
+
+  <!-- RIGHT COLUMN: RIGHT MOVE -->
+  <rect x="824" y="264" width="696" height="546" rx="12" fill="#16171B" stroke="#22D3A0" stroke-width="2"/>
+  <path d="M825,274 Q825,265 834,265 H1510 Q1519,265 1519,274 V276 H825 Z" fill="#22D3A0"/>
+  <text x="852" y="314" fill="#22D3A0" font-size="18" font-weight="700" letter-spacing="1">RIGHT MOVE · DEC 2 TO 3 NSA + VALSORDA + NIST</text>
+
+  <!-- Right Row 1 -->
+  <rect x="848" y="336" width="648" height="102" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="868" y="366" fill="#22D3A0" font-size="15" font-weight="700" letter-spacing="0.8">SSH &amp; AUTH KEYS</text>
+  <text x="868" y="396" fill="#F4F1EA" font-size="21" font-weight="700">OpenSSH 10.6: ssh-mldsa44-ed25519</text>
+  <text x="868" y="424" fill="#C9C3B3" font-size="16">Or NSA interim stopgaps: RSA 3072 / P-384 (not bare P-256)</text>
+
+  <!-- Right Row 2 -->
+  <rect x="848" y="452" width="648" height="102" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="868" y="482" fill="#22D3A0" font-size="15" font-weight="700" letter-spacing="0.8">TLS &amp; EDGE TRANSPORT</text>
+  <text x="868" y="512" fill="#F4F1EA" font-size="21" font-weight="700">Ship RFC 10024 hybrid X25519MLKEM768</text>
+  <text x="868" y="540" fill="#C9C3B3" font-size="16">NSA blessed hybrids; live on Cloudflare, AWS PQ-2025-09, GCP</text>
+
+  <!-- Right Row 3 -->
+  <rect x="848" y="568" width="648" height="102" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="868" y="598" fill="#22D3A0" font-size="15" font-weight="700" letter-spacing="0.8">VPN TUNNELS (WIREGUARD)</text>
+  <text x="868" y="628" fill="#F4F1EA" font-size="21" font-weight="700">Enable 256-bit PresharedKey (wg genpsk) now</text>
+  <text x="868" y="656" fill="#C9C3B3" font-size="16">Reduces confidentiality to symmetric ChaCha20 until WG v2</text>
+
+  <!-- Right Row 4 -->
+  <rect x="848" y="684" width="648" height="102" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="868" y="714" fill="#22D3A0" font-size="15" font-weight="700" letter-spacing="0.8">STANDARDIZATION &amp; AGILITY</text>
+  <text x="868" y="744" fill="#F4F1EA" font-size="21" font-weight="700">NIST FIPS 203 (ML-KEM) &amp; FIPS 204 (ML-DSA)</text>
+  <text x="868" y="772" fill="#C9C3B3" font-size="16">Automate ACME rotation; lock firmware roots of trust first</text>
+
+  <!-- Footer -->
+  <text x="80" y="852" fill="#9A9789" font-size="17">Sources: NSA Advisory &amp; ONCD/CISA Joint Statement (Dec 2, 2026), Filippo Valsorda (words.filippo.io/nsa-advisory), Jason Donenfeld (WireGuard list), NIST.</text>
+  <text x="80" y="878" fill="#6E6B61" font-size="17">256-bit ECC implication reflects cryptographer reading of NSA's algorithm-inventory exclusions; underlying frontier AI lab disclosures remain unpublished.</text>
+</svg>
