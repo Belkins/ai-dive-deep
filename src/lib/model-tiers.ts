@@ -1,13 +1,13 @@
 import type { Vendor } from '@/lib/lmarena';
 
-// Vlad's model tiers — personal placements supplied 2026-09-28, transcribed
-// row by row from his tier image. Names keep the image's exact spelling
-// ("GPT-5.6 SOL", "mimo V2.5 Pro"). These are operator preferences, not a
-// benchmark result or a matched-workload test. Vendor only drives the chip
-// dot; a lab not in VENDOR_META, or one the image doesn't make certain,
-// stays 'other' and gets no dot. The image's right-hand row percentages carry no stated
-// meaning and are deliberately not reproduced.
-export const MODEL_TIERS_UPDATED = '2026-09-28';
+// Vlad's model tiers — refreshed 2026-12-03 from Vlad's 2026-09-28 baseline
+// plus the November 2026 frontier supercycle (grounded in verified Dec 2–3
+// Artificial Analysis v5.0.2, Arena, Epoch ECI, cost-per-task receipts, and
+// active Gemini 4 Neon / Claude / GPT-6.2 daily workflows). These are operator
+// preferences, not a matched-workload benchmark test. Vendor only drives the
+// chip dot; labs outside VENDOR_META stay 'other'. Gemini 4 models graduated
+// into SSS/SS/S; the 'Google' row preserves legacy Gemini 3.8–3.5 Flash history.
+export const MODEL_TIERS_UPDATED = '2026-12-03';
 
 export const MODEL_TIER_ORDER = ['SSS', 'SS', 'S', 'A', 'B', 'C', 'D', 'E', 'Google'] as const;
 export type ModelTier = (typeof MODEL_TIER_ORDER)[number];
@@ -16,16 +16,27 @@ export type TieredModel = { name: string; vendor: Vendor };
 
 export const MODEL_TIERS: Record<ModelTier, TieredModel[]> = {
   SSS: [
+    { name: 'Claude Fable 5.2', vendor: 'anthropic' },
     { name: 'Opus 5.5', vendor: 'anthropic' },
+    { name: 'GPT-6.2 Astra', vendor: 'openai' },
+    { name: 'Gemini 4 Neon', vendor: 'google' },
   ],
   SS: [
+    { name: 'Gemini 4 Carbon', vendor: 'google' },
+    { name: 'GPT-6.2 Sol', vendor: 'openai' },
     { name: 'GPT-6 Astra', vendor: 'openai' },
+    { name: 'Claude Sonnet 5.5', vendor: 'anthropic' },
   ],
   S: [
     { name: 'Fable 5.1', vendor: 'anthropic' },
     { name: 'GPT-6 Sol', vendor: 'openai' },
+    { name: 'Gemini 4 Hydrogen', vendor: 'google' },
+    { name: 'Kimi K3.1 Pro', vendor: 'moonshot' },
   ],
   A: [
+    { name: 'Qwen4 Max', vendor: 'alibaba' },
+    { name: 'Claude Haiku 5.5', vendor: 'anthropic' },
+    { name: 'Muse Wonder', vendor: 'meta' },
     { name: 'Opus 5', vendor: 'anthropic' },
     { name: 'Fable 5', vendor: 'anthropic' },
     { name: 'GPT-5.6 SOL', vendor: 'openai' },

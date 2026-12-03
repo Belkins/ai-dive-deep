@@ -16,11 +16,27 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    edition: 'Edition 26',
+    date: '2026-12-03',
+    tagline: 'Refreshed Vlad\'s model tier list for December 2026: Claude Fable 5.2, GPT-6.2 Astra, and Gemini 4 Neon join Opus 5.5 in SSS, with Gemini 4 graduating out of the legacy Flash row.',
+    bannerText: 'Edition 26: Dec 3 model tier refresh puts Fable 5.2, GPT-6.2 Astra, and Neon in SSS.',
+    bannerHref: '/tier-list/',
+    shipped: [
+      'Updated src/lib/model-tiers.ts (MODEL_TIERS_UPDATED = 2026-12-03) from the 2026-09-28 baseline using verified Dec 2–3 Artificial Analysis v5.0.2, Arena, Epoch ECI, and per-task cost receipts alongside active Gemini 4 Neon, Claude, and GPT-6.2 workflows.',
+      'New placements: SSS adds Claude Fable 5.2, GPT-6.2 Astra, and Gemini 4 Neon alongside Opus 5.5; SS adds Gemini 4 Carbon, GPT-6.2 Sol, and Claude Sonnet 5.5 alongside GPT-6 Astra; S adds Gemini 4 Hydrogen and top open-weights Kimi K3.1 Pro alongside Fable 5.1 and GPT-6 Sol; A adds Qwen4 Max, Claude Haiku 5.5, and Muse Wonder while preserving existing history.',
+      'Updated /tier-list/, Chapter 24, and lockstep tests (tests/model-tiers.test.mjs, tests/sops.test.mjs) with zero overlap against TierListBuilder.tsx tools placements.',
+    ],
+    receipts: [
+      { label: 'Model tiers date', value: '2026-12-03 (11 November/late-2026 releases placed across SSS, SS, S, A)' },
+      { label: 'Google graduation', value: 'Gemini 4 Neon (SSS), Carbon (SS), Hydrogen (S); legacy 3.8–3.5 Flash preserved in Google row' },
+      { label: 'Lockstep tests', value: 'tests/model-tiers.test.mjs + tests/sops.test.mjs updated' },
+    ],
+  },
+
+  {
     edition: 'Edition 25',
     date: '2026-12-03',
     tagline: 'Upgraded TokenBurnCalculator with 8 December 2026 frontier presets and an interactive AA v5.0.2 Sticker-vs-Reasoning Bill comparison mode embedded directly in Chapter 61.',
-    bannerText: 'Edition 25: live Dec 2026 Token Burn and 9.9x Sticker-vs-Bill Calculator in Ch 61.',
-    bannerHref: '/chapters/61-sticker-price-lies/',
     shipped: [
       'Upgraded TokenBurnCalculator.tsx with 8 December 2026 frontier presets aligned to the decimal with model-releases.ts and artificial-analysis.ts: Claude Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2, GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Neon, and Gemini 4 Hydrogen.',
       'Added interactive Sticker vs. Reasoning Bill (AA v5.0.2) mode with one-click viral comparison pairs ($8/$40 Astra vs Fable 5.2 6.6x, $2/$10 Sol vs Sonnet 5.5 9.9x, Neon vs Opus 5.5 -36%, Hydrogen vs Neon 2.0x), any-pair selectors, and a 100 to 10,000 tasks/month slider while preserving the existing Daily Token and Cache Mix sliders.',

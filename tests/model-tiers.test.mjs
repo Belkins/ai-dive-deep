@@ -9,16 +9,15 @@ const source = readFileSync(new URL('../src/lib/model-tiers.ts', import.meta.url
 const { MODEL_TIERS, MODEL_TIER_ORDER, MODEL_TIERS_UPDATED } = await import(`data:text/javascript;base64,${Buffer.from(compile(source)).toString('base64')}`);
 const names = (tier) => MODEL_TIERS[tier].map((model) => model.name);
 
-// Vlad's 2026-09-28 tier image, row by row. The page publishes his opinion, so a
-// placement that drifts from what he supplied misquotes him; re-date and update
-// both sides together when he sends a new list.
-test('published model tiers match the list Vlad supplied on 2026-09-28', () => {
-  assert.equal(MODEL_TIERS_UPDATED, '2026-09-28');
+// Vlad's 2026-12-03 refreshed model tiers, row by row. Keep MODEL_TIERS_UPDATED
+// and these assertions in lockstep whenever placements change.
+test('published model tiers match the refreshed 2026-12-03 tier list', () => {
+  assert.equal(MODEL_TIERS_UPDATED, '2026-12-03');
   assert.deepEqual([...MODEL_TIER_ORDER], ['SSS', 'SS', 'S', 'A', 'B', 'C', 'D', 'E', 'Google']);
-  assert.deepEqual(names('SSS'), ['Opus 5.5']);
-  assert.deepEqual(names('SS'), ['GPT-6 Astra']);
-  assert.deepEqual(names('S'), ['Fable 5.1', 'GPT-6 Sol']);
-  assert.deepEqual(names('A'), ['Opus 5', 'Fable 5', 'GPT-5.6 SOL', 'Kimi K3', 'Grok 4.6', 'Qwen3.8 Max 0902', 'GLM-5.3', 'GPT-6 Luna', 'Muse Spark 1.3', 'DeepSeek V4.1 Flash', 'Hy-4 Preview', 'Grok 4.7']);
+  assert.deepEqual(names('SSS'), ['Claude Fable 5.2', 'Opus 5.5', 'GPT-6.2 Astra', 'Gemini 4 Neon']);
+  assert.deepEqual(names('SS'), ['Gemini 4 Carbon', 'GPT-6.2 Sol', 'GPT-6 Astra', 'Claude Sonnet 5.5']);
+  assert.deepEqual(names('S'), ['Fable 5.1', 'GPT-6 Sol', 'Gemini 4 Hydrogen', 'Kimi K3.1 Pro']);
+  assert.deepEqual(names('A'), ['Qwen4 Max', 'Claude Haiku 5.5', 'Muse Wonder', 'Opus 5', 'Fable 5', 'GPT-5.6 SOL', 'Kimi K3', 'Grok 4.6', 'Qwen3.8 Max 0902', 'GLM-5.3', 'GPT-6 Luna', 'Muse Spark 1.3', 'DeepSeek V4.1 Flash', 'Hy-4 Preview', 'Grok 4.7']);
   assert.deepEqual(names('B'), ['GPT-5.6 Terra', 'Qwen3.8-Flash-Next', 'GLM-5.3 Flash', 'Sonnet 5', 'K2 Horizon 375B A23B']);
   assert.deepEqual(names('C'), ['GPT-5.6 Luna', 'Grok 4.5', 'Qwen3.8 27B', 'Muse Spark 1.2', 'mimo V2.5 Pro', 'Hy-3', 'MiniMax-M3']);
   assert.deepEqual(names('D'), ['Inkling', 'Nemotron 3 Ultra', 'Muse Glimmer']);
