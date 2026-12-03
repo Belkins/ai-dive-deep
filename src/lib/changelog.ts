@@ -16,11 +16,27 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    edition: 'Edition 25',
+    date: '2026-12-03',
+    tagline: 'Upgraded TokenBurnCalculator with 8 December 2026 frontier presets and an interactive AA v5.0.2 Sticker-vs-Reasoning Bill comparison mode embedded directly in Chapter 61.',
+    bannerText: 'Edition 25: live Dec 2026 Token Burn and 9.9x Sticker-vs-Bill Calculator in Ch 61.',
+    bannerHref: '/chapters/61-sticker-price-lies/',
+    shipped: [
+      'Upgraded TokenBurnCalculator.tsx with 8 December 2026 frontier presets aligned to the decimal with model-releases.ts and artificial-analysis.ts: Claude Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2, GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Neon, and Gemini 4 Hydrogen.',
+      'Added interactive Sticker vs. Reasoning Bill (AA v5.0.2) mode with one-click viral comparison pairs ($8/$40 Astra vs Fable 5.2 6.6x, $2/$10 Sol vs Sonnet 5.5 9.9x, Neon vs Opus 5.5 -36%, Hydrogen vs Neon 2.0x), any-pair selectors, and a 100 to 10,000 tasks/month slider while preserving the existing Daily Token and Cache Mix sliders.',
+      'Embedded the live interactive calculator directly inside Chapter 61 (Sticker Price Lies) right below Part 1\'s per-task cost table, backed by 5 new automated unit and SSR regression tests in tests/token-burn-calculator.test.mjs.',
+    ],
+    receipts: [
+      { label: 'Calculator presets', value: '8 Dec 2026 frontier models aligned to model-releases.ts + AA v5.0.2' },
+      { label: 'Automated tests', value: '457 tests (5 new TokenBurnCalculator math + SSR checks)' },
+      { label: 'Embedded surfaces', value: 'Ch 29 (Cost Economics) + Ch 61 (Sticker Price Lies)' },
+    ],
+  },
+
+  {
     edition: 'Edition 24',
     date: '2026-12-03',
     tagline: 'Chapter 63 on OpenAI Dots in Practice: the 16-point Atlas operating system, local Codex orchestration, Slack draft handoffs, voice loops, and five official OpenAI gotchas.',
-    bannerText: 'Ch 63 OpenAI Dots in Practice: my 16-point Atlas setup, Codex bridge, and five gotchas.',
-    bannerHref: '/chapters/63-openai-dots-atlas/',
     shipped: [
       'Chapter 63: OpenAI Dots in Practice. Covers the December 2, 2026 expansion of OpenAI Dots to $20/mo ChatGPT Plus and across the EEA, UK, and Switzerland, and lays out the 16 daily practices behind Vlad\'s Atlas setup.',
       'Daily operating rhythm: 9:00 AM weekday work and 6:00 PM daily personal traffic-light briefings, self-refreshing living to-do memory, Auto-review Custom Rules, and anti-slop style calibration from sent mail and outgoing Slack.',
