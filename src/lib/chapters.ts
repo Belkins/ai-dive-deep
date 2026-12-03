@@ -66,6 +66,8 @@ export const CHAPTERS: ChapterMeta[] = [
   { number: 57, slug: '57-claude-code-mods', title: 'Claude Code Mods', subtitle: 'Six Built and Tested in 32 Minutes, and the Guard That Blocked Its Author' },
   { number: 58, slug: '58-conductor-never-codes', title: 'The Conductor Never Codes', subtitle: 'Two Products, Five Sessions at Once and the Homepage I Sent Back' },
   { number: 59, slug: '59-gemini-4-neon', title: 'Gemini 4 Neon for Real Work', subtitle: 'Where the $3/$15 workhorse beats bigger models, where xhigh burns money, and how Neon plans for Hydrogen.' },
+  { number: 60, slug: '60-data-gold-rush', title: 'The Data Gold Rush', subtitle: 'AI labs have read the public internet. Now they pay for private work history, and most archives fail diligence.' },
+  { number: 61, slug: '61-sticker-price-lies', title: 'Sticker Price Lies', subtitle: 'Same API sticker, 9.9x different bills, 3x harness swings, and where max effort lowers accuracy.' },
 ];
 
 // Narrative parts — the journey shape. Different from SECTIONS (which is by topic).
@@ -106,14 +108,14 @@ export const PARTS: { key: PartKey; label: string; tagline: string; intro: strin
     label: 'Part V — The Building Site',
     tagline: 'From Saturday idea to deployed URL with receipts.',
     intro: "Six stages: ideation → foundation → creation → polishing → security → deploy. Plus cron, headless, vibe coding, evals, the bill. This is the part that turns reading into shipping.",
-    slugs: ['31-stages', '07-cron', '18-headless-ci', '19-build-products', '23-vibe-coding', '25-evals-or-hope', '29-cost-economics', '30-sdk-direct', '38-run-until-done', '41-send-the-link', '45-app-store-no-swift', '46-designing-with-ai', '47-measurement-layer', '48-traffic-graph-that-lies', '52-what-agents-cant-see', '53-first-real-caller', '58-conductor-never-codes'],
+    slugs: ['31-stages', '07-cron', '18-headless-ci', '19-build-products', '23-vibe-coding', '25-evals-or-hope', '29-cost-economics', '61-sticker-price-lies', '30-sdk-direct', '38-run-until-done', '41-send-the-link', '45-app-store-no-swift', '46-designing-with-ai', '47-measurement-layer', '48-traffic-graph-that-lies', '52-what-agents-cant-see', '53-first-real-caller', '58-conductor-never-codes'],
   },
   {
     key: 'VI',
     label: 'Part VI — The Frontier and the Tier',
     tagline: 'Agents that talk, write, browse, and the honest tier list.',
     intro: 'Voice, browser, persona, archetype agents. Two-agent infrastructure. Frameworks beyond Claude Code. Team adoption when twelve people need to use it. Failure stories with dollar amounts. The tier list, ranked without diplomatic phrasing. Plus the community skill ecosystem — what to steal and what to publish.',
-    slugs: ['10-wild-stuff', '27-voice-agents', '32-archetypes-rick', '33-browser-agents', '34-write-on-behalf', '35-codex-and-cc', '42-codex-on-a-loop', '43-codex-saviour', '36-frameworks-beyond', '39-skills-you-should-steal', '26-team-adoption', '28-failure-receipts', '24-tier-list', '49-gpt-6-astra', '50-claude-fable-5-1', '51-jev-system-one', '54-claude-opus-5-5', '55-claude-sonnet-5-5', '59-gemini-4-neon', '56-skill-leaderboard'],
+    slugs: ['10-wild-stuff', '27-voice-agents', '32-archetypes-rick', '33-browser-agents', '34-write-on-behalf', '35-codex-and-cc', '42-codex-on-a-loop', '43-codex-saviour', '36-frameworks-beyond', '39-skills-you-should-steal', '26-team-adoption', '28-failure-receipts', '60-data-gold-rush', '24-tier-list', '49-gpt-6-astra', '50-claude-fable-5-1', '51-jev-system-one', '54-claude-opus-5-5', '55-claude-sonnet-5-5', '59-gemini-4-neon', '56-skill-leaderboard'],
   },
 ];
 
@@ -145,7 +147,7 @@ export const SECTIONS: { key: SectionKey; label: string; description: string; sl
     key: 'security',
     label: 'Security',
     description: "Don't get owned. Permissions. Sandboxes. The 11-minute leak. Real failures with receipts.",
-    slugs: ['09-dont-get-owned', '15-permissions', '28-failure-receipts'],
+    slugs: ['09-dont-get-owned', '15-permissions', '28-failure-receipts', '60-data-gold-rush'],
   },
   {
     key: 'agents',
@@ -157,13 +159,13 @@ export const SECTIONS: { key: SectionKey; label: string; description: string; sl
     key: 'building',
     label: 'Building Products',
     description: "From Saturday idea to deployed URL. Six stages. Cron. Headless. Vibe coding. The bill, demystified.",
-    slugs: ['31-stages', '07-cron', '18-headless-ci', '19-build-products', '23-vibe-coding', '25-evals-or-hope', '29-cost-economics', '30-sdk-direct', '41-send-the-link', '45-app-store-no-swift', '46-designing-with-ai', '47-measurement-layer', '48-traffic-graph-that-lies', '52-what-agents-cant-see', '53-first-real-caller', '58-conductor-never-codes'],
+    slugs: ['31-stages', '07-cron', '18-headless-ci', '19-build-products', '23-vibe-coding', '25-evals-or-hope', '29-cost-economics', '61-sticker-price-lies', '30-sdk-direct', '41-send-the-link', '45-app-store-no-swift', '46-designing-with-ai', '47-measurement-layer', '48-traffic-graph-that-lies', '52-what-agents-cant-see', '53-first-real-caller', '58-conductor-never-codes'],
   },
   {
     key: 'resources',
     label: 'Team + Tier',
     description: "Get twelve people to use this. Rate every tool without diplomatic phrasing.",
-    slugs: ['26-team-adoption', '24-tier-list', '49-gpt-6-astra', '50-claude-fable-5-1', '51-jev-system-one', '54-claude-opus-5-5', '55-claude-sonnet-5-5', '59-gemini-4-neon'],
+    slugs: ['26-team-adoption', '24-tier-list', '49-gpt-6-astra', '50-claude-fable-5-1', '51-jev-system-one', '54-claude-opus-5-5', '55-claude-sonnet-5-5', '59-gemini-4-neon', '60-data-gold-rush', '61-sticker-price-lies'],
   },
 ];
 

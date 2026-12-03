@@ -240,6 +240,72 @@ test('chapter 59 is wired: neighbours, Part VI, Team + Tier and AI Agents, dated
   assert.ok(edition.shipped.some(line => line.startsWith('Chapter 59: Gemini 4 Neon for Real Work.')), 'a shipped line names Chapter 59');
 });
 
+test('chapter 60 is wired: neighbours, Part VI, Security and Team + Tier, dated evidence callout, discovery links, figures, glossary keys, and Edition 22', () => {
+  const slug = '60-data-gold-rush';
+  assert.equal(getNeighbors(slug).prev.slug, '28-failure-receipts');
+  assert.equal(getNeighbors(slug).next.slug, '24-tier-list');
+  const part = PARTS.find(item => item.slugs.includes(slug));
+  assert.equal(part.key, 'VI', 'the chapter hero shows the Part VI pill');
+  assert.ok(SECTIONS.find(section => section.key === 'resources').slugs.includes(slug), 'listed under Team + Tier');
+  assert.ok(SECTIONS.find(section => section.key === 'security').slugs.includes(slug), 'listed under Security');
+  const content = read(`src/content/chapters/${slug}.mdx`);
+  assert.match(content.split('---')[1], /^title: "The Data Gold Rush"$/m, 'the page <title> comes from the chapter title');
+  assert.match(content, /title="Evidence status: 2026-12-03"/, 'the evidence callout must carry the source check date');
+  assert.doesNotMatch(content, /^\s*- \[[xX]\]/m, 'proposed checklists must not read as completed checks');
+  assert.doesNotMatch(content, /TODO|TBD/);
+  for (const href of ['/chapters/58-conductor-never-codes/', '/chapters/59-gemini-4-neon/', '/chapters/61-sticker-price-lies/', '/research-notes/#the-data-gold-rush-what-ai-labs-pay-for-private-data']) {
+    assert.ok(content.includes(href), `the chapter must link to ${href}`);
+  }
+  for (const file of ['src/pages/index.astro', 'src/pages/tier-list.astro']) {
+    assert.ok(read(file).includes(`/chapters/${slug}/`), `${file} must link to /chapters/${slug}/`);
+  }
+  const ids = [...content.matchAll(new RegExp(`id="(${slug}-\\d+)"`, 'g'))].map(m => m[1]);
+  assert.deepEqual(ids.slice().sort(), [1, 2].map(n => `${slug}-${n}`), 'both figures are placed');
+  for (const id of ids) {
+    assert.ok(id in SCREENSHOTS, `figure id ${id} must have a file in public/screens/`);
+    assert.ok(onDisk(id), `figure file ${SCREENSHOTS[id]} must exist in public/screens/`);
+  }
+  for (const term of [...content.matchAll(/<GlossaryTerm term="([^"]+)"/g)].map(m => m[1])) {
+    assert.ok(term in glossary, `glossary term "${term}" must be a key in glossary.ts`);
+  }
+  const edition = CHANGELOG.find(entry => entry.edition === 'Edition 22');
+  assert.equal(edition?.date, '2026-12-03', 'Edition 22 ships the chapter');
+  assert.ok(edition.shipped.some(line => line.startsWith('Chapter 60: The Data Gold Rush.')), 'a shipped line names Chapter 60');
+});
+
+test('chapter 61 is wired: neighbours, Part V after Chapter 29, Building Products and Team + Tier, dated evidence callout, discovery links, figures, glossary keys, and Edition 22', () => {
+  const slug = '61-sticker-price-lies';
+  assert.equal(getNeighbors(slug).prev.slug, '29-cost-economics');
+  assert.equal(getNeighbors(slug).next.slug, '30-sdk-direct');
+  const part = PARTS.find(item => item.slugs.includes(slug));
+  assert.equal(part.key, 'V', 'the chapter hero shows the Part V pill');
+  assert.ok(SECTIONS.find(section => section.key === 'building').slugs.includes(slug), 'listed under Building Products');
+  assert.ok(SECTIONS.find(section => section.key === 'resources').slugs.includes(slug), 'listed under Team + Tier');
+  const content = read(`src/content/chapters/${slug}.mdx`);
+  assert.match(content.split('---')[1], /^title: "Sticker Price Lies"$/m, 'the page <title> comes from the chapter title');
+  assert.match(content, /title="Evidence status: 2026-12-03"/, 'the evidence callout must carry the source check date');
+  assert.doesNotMatch(content, /^\s*- \[[xX]\]/m, 'proposed checklists must not read as completed checks');
+  assert.doesNotMatch(content, /TODO|TBD/);
+  for (const href of ['/chapters/29-cost-economics/', '/chapters/60-data-gold-rush/', '/tier-list/', '/workflow-planner/']) {
+    assert.ok(content.includes(href), `the chapter must link to ${href}`);
+  }
+  for (const file of ['src/pages/index.astro', 'src/pages/tier-list.astro']) {
+    assert.ok(read(file).includes(`/chapters/${slug}/`), `${file} must link to /chapters/${slug}/`);
+  }
+  const ids = [...content.matchAll(new RegExp(`id="(${slug}-\\d+)"`, 'g'))].map(m => m[1]);
+  assert.deepEqual(ids.slice().sort(), [1, 2].map(n => `${slug}-${n}`), 'both figures are placed');
+  for (const id of ids) {
+    assert.ok(id in SCREENSHOTS, `figure id ${id} must have a file in public/screens/`);
+    assert.ok(onDisk(id), `figure file ${SCREENSHOTS[id]} must exist in public/screens/`);
+  }
+  for (const term of [...content.matchAll(/<GlossaryTerm term="([^"]+)"/g)].map(m => m[1])) {
+    assert.ok(term in glossary, `glossary term "${term}" must be a key in glossary.ts`);
+  }
+  const edition = CHANGELOG.find(entry => entry.edition === 'Edition 22');
+  assert.equal(edition?.date, '2026-12-03', 'Edition 22 ships the chapter');
+  assert.ok(edition.shipped.some(line => line.startsWith('Chapter 61: Sticker Price Lies.')), 'a shipped line names Chapter 61');
+});
+
 test('the Claude Code mods reference page keeps its search fields and its ways in', () => {
   const page = read('src/pages/claude-code-mods.astro');
   // These two strings make the page the landing for the query; check-seo only checks length.

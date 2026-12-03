@@ -47,9 +47,11 @@ const edWhen = new Date(ed.date + 'T00:00:00Z').toLocaleDateString('en-US', { mo
   </section>
 
   <section class="container-wide pt-4 pb-8">
-    <h2 class="font-display text-2xl m-0 mb-3">New model field guides</h2>
-    <p class="text-sm mb-4" style="color: rgb(var(--muted))">Published evidence, practical trial recipes, and the checks that come before a model switch.</p>
+    <h2 class="font-display text-2xl m-0 mb-3">New model field guides &amp; briefs</h2>
+    <p class="text-sm mb-4" style="color: rgb(var(--muted))">Published evidence, cost-per-task receipts, security hygiene, and the checks that come before a model switch.</p>
     <ul class="grid gap-3 sm:grid-cols-2 list-none p-0 m-0">
+      <li><a href={`${base}/chapters/61-sticker-price-lies/`} class="block card no-underline h-full hover:border-flame" style="color: rgb(var(--fg))"><TileEyebrow added="2026-12-03" category="Chapter 61" /><h3 class="font-display text-xl m-0">Sticker Price Lies</h3><p class="text-sm mt-2 mb-0" style="color: rgb(var(--muted))">Why identical $8/$40 and $2/$10 API rates produce 6.6x to 9.9x different bills, why harnesses move scores 3x, and where max effort lowers accuracy.</p></a></li>
+      <li><a href={`${base}/research-notes/#signal-vs-panic-anthropic-s-541-page-lattice-papers-the-nsa-advisory-and-post-quantum-hygiene`} class="block card no-underline h-full hover:border-flame" style="color: rgb(var(--fg))"><TileEyebrow added="2026-12-03" category="Research note" /><h3 class="font-display text-xl m-0">Post-Quantum: Signal vs Panic</h3><p class="text-sm mt-2 mb-0" style="color: rgb(var(--muted))">Separating Anthropic's 541-page lattice papers from the Dec 2 NSA advisory on 256-bit curves, RFC 10024 hybrid TLS, and WireGuard hygiene.</p></a></li>
       <li class="sm:col-span-2"><a href={`${base}/chapters/59-gemini-4-neon/`} class="block card no-underline h-full hover:border-flame" style="color: rgb(var(--fg))"><TileEyebrow added="2026-12-02" category="Chapter 59" /><h3 class="font-display text-xl m-0">Gemini 4 Neon for Real Work</h3><p class="text-sm mt-2 mb-0" style="color: rgb(var(--muted))">Where the $3/$15 workhorse beats bigger models, where xhigh burns money, and how Neon plans for Hydrogen.</p></a></li>
       <li><a href={`${base}/chapters/54-claude-opus-5-5/`} class="block card no-underline h-full hover:border-flame" style="color: rgb(var(--fg))"><h3 class="font-display text-xl m-0">Claude Opus 5.5</h3><p class="text-sm mt-2 mb-0" style="color: rgb(var(--muted))">The effort dial, early stops, and a week of receipts.</p></a></li>
       <li><a href={`${base}/chapters/55-claude-sonnet-5-5/`} class="block card no-underline h-full hover:border-flame" style="color: rgb(var(--fg))"><h3 class="font-display text-xl m-0">Claude Sonnet 5.5</h3><p class="text-sm mt-2 mb-0" style="color: rgb(var(--muted))">Same-task receipts, and when the cheaper model is enough.</p></a></li>
@@ -60,11 +62,12 @@ const edWhen = new Date(ed.date + 'T00:00:00Z').toLocaleDateString('en-US', { mo
 
   <section class="container-wide pt-2 pb-8" aria-labelledby="data-gold-rush-heading">
     <div class="card">
-      <TileEyebrow added="2026-12-02" category="Research note" />
+      <TileEyebrow added="2026-12-03" category="Chapter 60 + Research note" />
       <h2 id="data-gold-rush-heading" class="font-display text-2xl m-0">The Data Gold Rush: what AI labs pay for private data</h2>
-      <p class="text-sm mt-3 mb-0" style="color: rgb(var(--muted))">AI labs have read the public internet. Now they pay for what is private: clean git histories, verifiable eval sets, agent trajectories, and operational records. Read the December 2026 note covering 50 Q4 Price Index benchmarks (indicative ranges, not offers) and 107 public licensing deals ($1.2B public-market floor across 24 priced licenses and sales, with live-access deals leading training-only 37 to 21 since January 2025).</p>
+      <p class="text-sm mt-3 mb-0" style="color: rgb(var(--muted))">AI labs have read the public internet. Now they pay for what is private: clean git histories, verifiable eval sets, agent trajectories, and operational records. Read Chapter 60 and the December 2026 research note covering 50 Q4 Price Index benchmarks (indicative ranges, not offers), 107 public licensing deals ($1.2B public-market floor across 24 priced licenses and sales, with live-access deals leading training-only 37 to 21 since January 2025), and zero-egress local custody.</p>
       <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        <a href={`${base}/research-notes/#the-data-gold-rush-what-ai-labs-pay-for-private-data`} class="link-inline font-medium">Read the Data Gold Rush note →</a>
+        <a href={`${base}/chapters/60-data-gold-rush/`} class="link-inline font-medium">Read Chapter 60: The Data Gold Rush →</a>
+        <a href={`${base}/research-notes/#the-data-gold-rush-what-ai-labs-pay-for-private-data`} class="link-inline">Read the Data Gold Rush note →</a>
         <a href="https://rightmark.ai/" target="_blank" rel="noopener noreferrer" class="link-inline">Explore Rightmark (standalone data licensing) ↗</a>
         <a href="https://rightmark.ai/repo-check/" target="_blank" rel="noopener noreferrer" class="link-inline">Run Repo Check locally ↗</a>
       </div>

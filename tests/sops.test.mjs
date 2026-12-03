@@ -174,11 +174,11 @@ test('preset URLs allow only one exact known ID and reject unknown, duplicated, 
   assert.throws(() => workflow.workflowPresetHref('unknown'), /Unknown workflow preset/);
 });
 
-test('Edition 21 owns the only banner, Edition 20.2 stays recorded, and home, nav, llms.txt and Chapter 11 link to the library', () => {
+test('Edition 22 owns the only banner, Edition 20.2 stays recorded, and home, nav, llms.txt and Chapter 11 link to the library', () => {
   const { CHANGELOG } = loadTs(new URL('../src/lib/changelog.ts', import.meta.url));
-  assert.equal(CHANGELOG[0].edition, 'Edition 21');
-  assert.equal(CHANGELOG[0].date, '2026-12-02');
-  assert.equal(CHANGELOG[0].bannerHref, '/chapters/59-gemini-4-neon/');
+  assert.equal(CHANGELOG[0].edition, 'Edition 22');
+  assert.equal(CHANGELOG[0].date, '2026-12-03');
+  assert.equal(CHANGELOG[0].bannerHref, '/chapters/61-sticker-price-lies/');
   const sopEdition = CHANGELOG.find(entry => entry.edition === 'Edition 20.2');
   assert.equal(sopEdition?.date, '2026-11-09');
   assert.equal(CHANGELOG.filter(entry => entry.bannerText || entry.bannerHref).length, 1);

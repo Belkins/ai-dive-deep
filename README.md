@@ -4,11 +4,11 @@
 
 ### A field manual
 
-**A 59-chapter operator field manual where every artifact is live, clickable, and forwardable — and the repo runs the discipline the book teaches.**
+**A 61-chapter operator field manual where every artifact is live, clickable, and forwardable — and the repo runs the discipline the book teaches.**
 
 ### → [**Read it: dive.vladyslavpodoliako.com**](https://dive.vladyslavpodoliako.com) ←
 
-[![Edition](https://img.shields.io/badge/edition-21-FF6B2C?style=flat-square)](https://dive.vladyslavpodoliako.com/changelog/) &nbsp;
+[![Edition](https://img.shields.io/badge/edition-22-FF6B2C?style=flat-square)](https://dive.vladyslavpodoliako.com/changelog/) &nbsp;
 [![Live](https://img.shields.io/badge/site-live-22D3A0?style=flat-square)](https://dive.vladyslavpodoliako.com) &nbsp;
 [![License: code MIT, content CC BY-NC-SA 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--NC--SA-71717A?style=flat-square)](#license)
 
@@ -39,7 +39,7 @@ The repo is how it's built. The site is what it IS.
 
 | Surface | What's there | Live link |
 |---|---|---|
-| **All 59 chapters** | The whole book, MDX-rendered, with TL;DRs, glossary tooltips, and the receipts behind every claim | [`/sections`](https://dive.vladyslavpodoliako.com/sections/) |
+| **All 61 chapters** | The whole book, MDX-rendered, with TL;DRs, glossary tooltips, and the receipts behind every claim | [`/sections`](https://dive.vladyslavpodoliako.com/sections/) |
 | **Radar** | A self-updating index of what's moving through the AI ecosystem, ranked by lead time — recomputed hourly by a cron pipeline, receipts on every row | [`/radar`](https://dive.vladyslavpodoliako.com/radar/) |
 | **Agent workflow** | The queue that feeds the swarm: boards, issue discipline, three slash commands, six path-routed review agents — the system this very repo runs on | [`/agent-workflow`](https://dive.vladyslavpodoliako.com/agent-workflow/) |
 | **Fleet paint** | Six agents, six identical black windows — statusline, OSC escape codes, and a watcher that colors every terminal by project | [`/terminal-setup`](https://dive.vladyslavpodoliako.com/terminal-setup/) |
@@ -52,7 +52,7 @@ The repo is how it's built. The site is what it IS.
 | **Cheat sheet** | Slash commands, settings keys, hook JSON shape, permission syntax, model routing — printable | [`/cheat-sheet`](https://dive.vladyslavpodoliako.com/cheat-sheet/) |
 | **Glossary** | 108 terms, A–Z, linked inline throughout the chapters | [`/glossary`](https://dive.vladyslavpodoliako.com/glossary/) |
 | **Resources** | Copy-paste templates: CLAUDE.md skeletons, .mcp.json, hooks, SKILL.md, subagent .md, reusable prompts | [`/resources`](https://dive.vladyslavpodoliako.com/resources/) |
-| **Research notes** | 14 dated external signals that shift what an operator does Monday — sourced, signal-vs-receipt discipline | [`/research-notes`](https://dive.vladyslavpodoliako.com/research-notes/) |
+| **Research notes** | 15 dated external signals that shift what an operator does Monday — sourced, signal-vs-receipt discipline | [`/research-notes`](https://dive.vladyslavpodoliako.com/research-notes/) |
 
 Press **⌘K** anywhere on the site — search every chapter, page, section
 anchor, glossary term, and research note from one box. The changelog drives a
@@ -89,12 +89,12 @@ operating discipline the chapters describe:
 
 ## What's in this repo (the receipts)
 
-- **59 chapters** in `src/content/chapters/*.mdx`
+- **61 chapters** in `src/content/chapters/*.mdx`
 - **32 React/Astro widgets** in `src/widgets/` (Arena leaderboard, AA economics panel, sortable tier list, command palette, token-burn calculator, swarm visualizer, tokenizer lab, …)
 - **50+ standalone pages** in `src/pages/` — the surfaces above plus the journey, day zero, questions, showcase, vault starter, weekend builds, swarms, and more
-- **108 glossary terms** in `src/lib/glossary.ts` · **14 dated research notes** in `src/lib/research-notes.ts`
+- **108 glossary terms** in `src/lib/glossary.ts` · **15 dated research notes** in `src/lib/research-notes.ts`
 - **4 embedded interactive artifacts** in `public/artifacts/` — single-file, self-contained, sandboxed-iframe-embedded
-- **50 shipped editions** in `src/lib/changelog.ts`, each with receipts
+- **51 shipped editions** in `src/lib/changelog.ts`, each with receipts
 
 ---
 

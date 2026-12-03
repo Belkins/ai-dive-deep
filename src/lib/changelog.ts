@@ -16,11 +16,28 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    edition: 'Edition 22',
+    date: '2026-12-03',
+    tagline: 'Chapter 60 on The Data Gold Rush, Chapter 61 on Sticker Price Lies and the overthinking curve, four new editorial SVG charts, and the December 3 post-quantum research note.',
+    bannerText: 'Ch 61 Sticker Price Lies, Ch 60 The Data Gold Rush, and Dec 3 Post-Quantum Hygiene.',
+    bannerHref: '/chapters/61-sticker-price-lies/',
+    shipped: [
+      'Chapter 60: The Data Gold Rush. 107 public AI data deals (28 priced, $1.2B third-party public-market floor across 24 licenses and sales, 37-to-21 live-access flip since January 2025), Q4 2026 Rightmark Price Index (50 indicative ranges across 36 sources, not offers), Repo Check v2.5.1 and Rightmark MCP zero-egress custody, five archive disqualifiers, five engineering habits that pay twice, and two editorial SVG charts.',
+      'Chapter 61: Sticker Price Lies. 6.6x ($8/$40) and 9.9x ($2/$10) task-cost dispersion at identical API sticker rates on Artificial Analysis v5.0.2, four December and January pricing cliffs (gemini-4-argon deprecation, gemini-3.8-flash 2x hike, Haiku 5.5 >100K, GPT-6.2 >272K), 3.0x SWE-sweep and Terminal-Bench 4.1 / ARC-AGI-3 harness multipliers, overthinking accuracy drops on four frontier models plus Goodhart Labs HoneyBench v0.2, and two editorial SVG charts.',
+      'Post-Quantum / NSA Advisory research note (2026-12-03): separating Anthropic\'s 541-page galactic lattice papers from the December 2 NSA/ONCD/CISA advisory on 256-bit elliptic curves, IETF RFC 10024 hybrid key exchange (X25519MLKEM768), and WireGuard v2 pre-shared key hygiene.',
+      'Front-door discovery wiring across the homepage, /tier-list/, Command Palette synonyms, llms.txt, OG cards, and chapter navigation (61 chapters, 15 research notes, 139 visual figures).',
+    ],
+    receipts: [
+      { label: 'Chapters', value: '61 (added Ch 60: The Data Gold Rush and Ch 61: Sticker Price Lies)' },
+      { label: 'New editorial figures', value: '4 SVG charts (1600x900 dark editorial)' },
+      { label: 'Research notes', value: '15 (added 2026-12-03 Post-Quantum and NSA Advisory note)' },
+    ],
+  },
+
+  {
     edition: 'Edition 21',
     date: '2026-12-02',
     tagline: 'Chapter 59 on Gemini 4 Neon, December 2026 model and benchmark refresh across AA v5.0.2, Arena and Onyx, plus The Data Gold Rush research note and Rightmark updates.',
-    bannerText: 'Chapter 59: Gemini 4 Neon for Real Work, Dec 2026 benchmarks, and the Data Gold Rush.',
-    bannerHref: '/chapters/59-gemini-4-neon/',
     shipped: [
       'Chapter 59: Gemini 4 Neon for Real Work. $3/$15 pricing, $0.15 implicit caching, five operator workflows (two-tier Orchestrator with Hydrogen, multi-file coding, Box multimodal data rooms, 47-app Zapier automation, cyber defense), the xhigh spend trap, two SVG figures, and the bridge into private-data economics.',
       'December 2026 model and benchmark refresh: updated model release notes for Gemini 4 Neon, Carbon and Hydrogen plus GPT-6.2 Astra and Sol alongside the Claude 5.2 and 5.5 lineup; Artificial Analysis upgraded to Intelligence Index v5.0.2 (10-row selection); Arena refreshed across ten Elo boards plus the Agent board from the official Hugging Face dataset; Onyx open-weights bench updated to October 13, 2026.',
