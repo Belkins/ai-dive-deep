@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#0E0F11"/>
+
+  <!-- Header -->
+  <text x="80" y="80" fill="#F4F1EA" font-size="48" font-weight="700">The live-access flip in AI data deals</text>
+  <text x="80" y="126" fill="#9A9789" font-size="24">Rightmark Public Deal Tracker: 107 public AI data deals from Jan 2023 to Oct 2026.</text>
+  <text x="80" y="158" fill="#9A9789" font-size="24">Since Jan 2025, live-access deals outnumber training-only licenses 37 to 21.</text>
+
+  <!-- Vertical divider -->
+  <line x1="815" y1="200" x2="815" y2="808" stroke="#3A3933" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Live-Access Flip grouped vertical bar chart -->
+  <text x="80" y="226" fill="#22D3A0" font-size="19" font-weight="700" letter-spacing="1">LEFT: DEAL SCOPE SHIFT (TRAINING-ONLY VS. LIVE ACCESS)</text>
+
+  <!-- Legend -->
+  <rect x="80" y="246" width="18" height="18" rx="3" fill="#22D3A0"/>
+  <text x="108" y="261" fill="#F4F1EA" font-size="18">Live access (ongoing feeds, APIs)</text>
+  <rect x="424" y="246" width="18" height="18" rx="3" fill="#FF6B2C"/>
+  <text x="452" y="261" fill="#F4F1EA" font-size="18">Training-only (static corpus)</text>
+
+  <!-- Y-Axis & Gridlines: y=664 (0) to y=344 (40), 8px per deal -->
+  <line x1="140" y1="344" x2="770" y2="344" stroke="#3A3933" stroke-width="1"/>
+  <text x="124" y="350" fill="#9A9789" font-size="18" text-anchor="end">40</text>
+  <line x1="140" y1="424" x2="770" y2="424" stroke="#3A3933" stroke-width="1"/>
+  <text x="124" y="430" fill="#9A9789" font-size="18" text-anchor="end">30</text>
+  <line x1="140" y1="504" x2="770" y2="504" stroke="#3A3933" stroke-width="1"/>
+  <text x="124" y="510" fill="#9A9789" font-size="18" text-anchor="end">20</text>
+  <line x1="140" y1="584" x2="770" y2="584" stroke="#3A3933" stroke-width="1"/>
+  <text x="124" y="590" fill="#9A9789" font-size="18" text-anchor="end">10</text>
+  <line x1="140" y1="664" x2="770" y2="664" stroke="#9A9789" stroke-width="2"/>
+  <text x="124" y="670" fill="#9A9789" font-size="18" text-anchor="end">0</text>
+
+  <!-- Group 1: 2023 to 2024 (Live access 9, Training-only 18) -->
+  <!-- Live access: 9 * 8 = 72px, y = 592 -->
+  <rect x="196" y="592" width="104" height="72" rx="6" fill="#22D3A0"/>
+  <text x="248" y="576" fill="#22D3A0" font-size="26" font-weight="700" text-anchor="middle">9</text>
+  <text x="248" y="636" fill="#0E0F11" font-size="18" font-weight="700" text-anchor="middle">33%</text>
+
+  <!-- Training-only: 18 * 8 = 144px, y = 520 -->
+  <rect x="316" y="520" width="104" height="144" rx="6" fill="#FF6B2C"/>
+  <text x="368" y="504" fill="#FF6B2C" font-size="26" font-weight="700" text-anchor="middle">18</text>
+  <text x="368" y="598" fill="#0E0F11" font-size="18" font-weight="700" text-anchor="middle">67%</text>
+
+  <text x="308" y="704" fill="#F4F1EA" font-size="22" font-weight="700" text-anchor="middle">2023 to 2024</text>
+  <text x="308" y="732" fill="#FF6B2C" font-size="18" font-weight="600" text-anchor="middle">Training-only led 2 to 1</text>
+
+  <!-- Group 2: Jan 2025 to Oct 2026 (Live access 37, Training-only 21) -->
+  <!-- Live access: 37 * 8 = 296px, y = 368 -->
+  <rect x="492" y="368" width="104" height="296" rx="6" fill="#22D3A0"/>
+  <text x="544" y="352" fill="#22D3A0" font-size="28" font-weight="700" text-anchor="middle">37</text>
+  <text x="544" y="524" fill="#0E0F11" font-size="20" font-weight="700" text-anchor="middle">64%</text>
+
+  <!-- Training-only: 21 * 8 = 168px, y = 496 -->
+  <rect x="612" y="496" width="104" height="168" rx="6" fill="#FF6B2C"/>
+  <text x="664" y="480" fill="#F4F1EA" font-size="26" font-weight="700" text-anchor="middle">21</text>
+  <text x="664" y="586" fill="#0E0F11" font-size="18" font-weight="700" text-anchor="middle">36%</text>
+
+  <text x="604" y="704" fill="#F4F1EA" font-size="22" font-weight="700" text-anchor="middle">Jan 2025 to Oct 2026</text>
+  <text x="604" y="732" fill="#22D3A0" font-size="18" font-weight="600" text-anchor="middle">Live access leads 37 to 21</text>
+
+  <text x="140" y="782" fill="#9A9789" font-size="17">Remaining 22 deals in the 107-deal tracker are acquisitions or undisclosed scopes.</text>
+
+  <!-- RIGHT PANEL: Public-Market Ledger & Q4 2026 Unit Ranges -->
+  <text x="856" y="226" fill="#FF6B2C" font-size="19" font-weight="700" letter-spacing="1">RIGHT: PUBLIC LEDGER &amp; Q4 2026 PRICE INDEX</text>
+
+  <!-- Card 1: $1.2B Public-Market Floor -->
+  <rect x="856" y="250" width="664" height="148" rx="12" fill="#16171B" stroke="#22D3A0" stroke-width="2"/>
+  <path d="M857,260 Q857,251 866,251 H1510 Q1519,251 1519,260 V261 H857 Z" fill="#22D3A0"/>
+  <text x="882" y="288" fill="#22D3A0" font-size="16" font-weight="700" letter-spacing="1">PUBLIC-MARKET FLOOR (THIRD-PARTY DEALS)</text>
+  <text x="882" y="336" fill="#F4F1EA" font-size="40" font-weight="700">$1.2B</text>
+  <text x="1008" y="332" fill="#C9C3B3" font-size="20" font-weight="600">across 24 priced licenses and sales</text>
+  <text x="882" y="366" fill="#9A9789" font-size="17">Third-party public market volume, never Rightmark volume.</text>
+  <text x="882" y="388" fill="#6E6B61" font-size="16">$47.4B acquisitions tracked separately; pending Spirit bid excluded.</text>
+
+  <!-- Card 2: Price Transparency Gap -->
+  <rect x="856" y="418" width="664" height="136" rx="12" fill="#16171B" stroke="#FF6B2C" stroke-width="2"/>
+  <path d="M857,428 Q857,419 866,419 H1510 Q1519,419 1519,428 V429 H857 Z" fill="#FF6B2C"/>
+  <text x="882" y="456" fill="#FF6B2C" font-size="16" font-weight="700" letter-spacing="1">PRICE TRANSPARENCY REALITY</text>
+  <text x="882" y="502" fill="#F4F1EA" font-size="38" font-weight="700">28 of 107</text>
+  <text x="1076" y="498" fill="#C9C3B3" font-size="20" font-weight="600">public deals name a dollar price</text>
+  <text x="882" y="534" fill="#9A9789" font-size="17">79 deals hide price. Honest valuation uses ranges + confidence labels.</text>
+
+  <!-- Card 3: Q4 2026 Price Index -->
+  <rect x="856" y="574" width="664" height="218" rx="12" fill="#16171B" stroke="#3A3933" stroke-width="2"/>
+  <path d="M857,584 Q857,575 866,575 H1510 Q1519,575 1519,584 V585 H857 Z" fill="#C9C3B3"/>
+  <text x="882" y="612" fill="#C9C3B3" font-size="16" font-weight="700" letter-spacing="1">Q4 2026 PRICE INDEX (50 PRICES, 36 SOURCES, CC BY 4.0)</text>
+
+  <text x="882" y="650" fill="#F4F1EA" font-size="19">Standing-rate private repo</text>
+  <text x="1494" y="650" fill="#22D3A0" font-size="19" font-weight="700" text-anchor="end">$150 to $1,500 (Med)</text>
+
+  <line x1="882" y1="664" x2="1494" y2="664" stroke="#282825" stroke-width="1"/>
+  <text x="882" y="690" fill="#F4F1EA" font-size="19">Task-grade repo (passing tests)</text>
+  <text x="1494" y="690" fill="#22D3A0" font-size="19" font-weight="700" text-anchor="end">$10,000 to $100,000+ (Low)</text>
+
+  <line x1="882" y1="704" x2="1494" y2="704" stroke="#282825" stroke-width="1"/>
+  <text x="882" y="730" fill="#F4F1EA" font-size="19">AI agent runs and trajectories</text>
+  <text x="1494" y="730" fill="#22D3A0" font-size="19" font-weight="700" text-anchor="end">$5 to $100 / run (Low)</text>
+
+  <line x1="882" y1="744" x2="1494" y2="744" stroke="#282825" stroke-width="1"/>
+  <text x="882" y="770" fill="#F4F1EA" font-size="19">Operating company (30+ staff)</text>
+  <text x="1494" y="770" fill="#F4F1EA" font-size="19" font-weight="700" text-anchor="end">$185,000 to $1M+ (Med)</text>
+
+  <!-- Footer -->
+  <text x="80" y="852" fill="#9A9789" font-size="18">Sources: rightmark.ai/deal-tracker/ and rightmark.ai/price-index/ (updated 26 Oct 2026, checked 3 Dec 2026).</text>
+  <text x="80" y="878" fill="#6E6B61" font-size="18">Every Price Index row is an indicative estimate, not an offer. 166 anonymized lots across 12 categories listed on rightmark.ai/private-sale/.</text>
+</svg>

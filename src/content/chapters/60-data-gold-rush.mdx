@@ -1,0 +1,139 @@
+---
+number: 60
+slug: "60-data-gold-rush"
+title: "The Data Gold Rush"
+subtitle: "AI labs have read the public internet. Now they pay for private work history, and most archives fail diligence."
+tldr: "Public web text is tapped out, so frontier AI labs are licensing private commit histories, passing test suites, operational archives, and live agent trajectories. Across 107 public AI data deals tracked through October 2026 (28 priced, establishing a $1.2B third-party public-market floor), live-access deals now lead training-only licenses 37 to 21 since January 2025. Most raw archives still fail diligence on rights, secrets, or squashed history, which makes zero-egress local appraisal and clean engineering hygiene the real operator move."
+seoDescription: "The Data Gold Rush: 107 public AI data deals, the 37-to-21 live-access flip, Q4 2026 unit prices, zero-egress local appraisal, and five habits that pay twice."
+keyConcepts: ["Data licensing", "Data provenance", "Zero-egress local custody", "Live-access flip", "Unit pricing", "Repo Check"]
+readingMinutes: 13
+draft: false
+---
+
+import Callout from '@/components/Callout.astro';
+import PullQuote from '@/components/PullQuote.astro';
+import ScreenshotPlaceholder from '@/components/ScreenshotPlaceholder.astro';
+import GlossaryTerm from '@/components/GlossaryTooltip.astro';
+
+Frontier models have already absorbed the public internet, and late-2026 benchmarks show three labs clustering within a few points of each other while per-task inference prices keep dropping. When model weights converge, the scarce input moves downstream into private work history: the git commits, bug-fix diffs, regression tests, support threads, operational archives, and multi-step agent runs that companies routinely squash or delete.
+
+That shift has a simple name: **the Data Gold Rush**. Like every gold rush, the headlines are noisy, most raw dirt is worthless, and the operators who come out ahead are the ones who inspect the ledger, verify rights and technical structure, and refuse to hand over their source code just to hear a rough quote.
+
+<Callout type="note" title="Evidence status: 2026-12-03">
+Verified live public sources checked on 2026-12-02 and 2026-12-03: Rightmark's Q4 2026 Price Index (updated 26 October 2026), Public Deal Tracker (updated 26 October 2026), Repo Check v2.5.1 (released 1 December 2026), Rightmark MCP documentation (updated 1 December 2026), Private Sale aggregate category counts, Wanted board, Data Concierge, Scout Terms v2 (14 October 2026), Vlad's 4 November 2026 *The Next Web* essay, the 1 December Show HN public AI data deals database (`zarlent.com/data-sales-database`), Fireship's 2 December developer broadcast (`4:17 to 5:10`, commercial sponsor kept anonymized), and current Radar custody tools (`Rowel`, `AgentKit`). Every Price Index figure is an indicative estimate with a confidence label, not an offer. The engineering hygiene checklist at the end is proposed and **unrun** as a licensing audit on your own codebase.
+</Callout>
+
+## The 48-hour mainstream inflection
+
+For most of 2026, private AI data licensing sounded like an insider niche reserved for legacy publishers signing quiet deals with frontier labs. Over one 48-hour stretch at the start of December 2026, three independent public signals showed the category crossing directly into everyday engineering feeds.
+
+First, on 4 November 2026, Vlad published *"AI's next gold rush is the work your company almost deleted"* in *The Next Web*, laying out why labs are moving past finished marketing copy toward the messy process trail behind real work: drafts, commit logs, ticket resolutions, and archives. Second, on 1 December 2026, a community-built [Public Database of AI Training Data Deals](https://zarlent.com/data-sales-database) hit the top of Hacker News, cataloguing disclosed AI content and dataset transactions for public inspection.
+
+Third, on 2 December 2026, [Fireship's four-million-subscriber developer channel](https://youtu.be/_uakNjlJ718?t=257) (`4:17 to 5:10`) ran a paid sponsorship for a commercial codebase marketplace pitching working engineers to submit private Git repositories, test suites, pull requests, agent environments, support tickets, A/B tests, and legacy COBOL codebases against six-figure enterprise bounties (`$500,000` listed for enterprise COBOL).
+
+On the exact same day's developer feed, engineers were debating the opposite pole of the same problem: [posts about surrendering all personal privacy to autonomous agents](https://dthree.github.io/posts/surrendered-my-privacy) sitting beside new local-first security releases like [Rowel](https://github.com/fwdai/rowel) (an on-device secrets manager with no account and no server) and [AgentKit](https://github.com/Zivora-Logic-Ventures/agentkit-cli) (Linux-namespace sandboxing for agents). That tension defines the market in December 2026: demand for private engineering history is mainstream, while blind upload models are colliding directly with operator security discipline.
+
+<PullQuote>AI labs have read the public internet. Now they pay for what is private, and most raw archives fail diligence before price even comes up.</PullQuote>
+
+## What the public ledger actually shows
+
+Before trusting any claim about what private data is worth, inspect the public <GlossaryTerm term="Receipt">receipts</GlossaryTerm>. Rightmark's [Public Deal Tracker](https://rightmark.ai/deal-tracker/) (updated 26 October 2026) records **107 public AI data deals** announced between January 2023 and October 2026.
+
+Three facts jump straight off that ledger:
+
+1. **Most public deals hide their price.** Only **28 of the 107 tracked public deals** disclose a dollar figure; 79 do not. That opacity is why any single-number quote floating around social media has no real comparable behind it. Honest valuation in this market works in ranges with explicit confidence levels and named sources.
+2. **The `$1.2B` figure is a third-party public-market floor.** Across the **24 priced public licenses and sales** in the tracker, disclosed third-party commitments total **`$1.2B`** (never Rightmark's own volume). Acquisitions (`$47.4B`) are separated so buyouts do not inflate licensing totals, and pending bids such as the Spirit Airlines bankruptcy auction are excluded until closed.
+3. **Live access has overtaken static training dumps.** Between 2023 and 2024, one-time training-only licenses outnumbered live-access deals **18 to 9**. Since January 2025, that ratio flipped cleanly: **live-access deals lead training-only licenses 37 to 21**. Frontier buyers increasingly want fresh operational feeds, grounded retrieval, and runnable verification environments rather than stale static exports.
+
+<ScreenshotPlaceholder
+  id="60-data-gold-rush-1"
+  caption="The 37-to-21 live-access flip and public-market ledger across 107 AI data deals"
+  note="Left: Rightmark Public Deal Tracker scope breakdown comparing 2023 to 2024 (9 live-access vs 18 training-only) against Jan 2025 to Oct 2026 (37 live-access vs 21 training-only). Right: public-market floor ($1.2B across 24 priced third-party licenses/sales, acquisitions separate), price transparency gap (28 of 107 priced), and Q4 2026 Price Index indicative ranges."
+  ratio="16/9"
+/>
+
+Three independent ecosystem signals explain why that shift is accelerating. First, [Real-SWE](https://withspecific.com/benchmarks/real-swe) (September 2026) showed why public coding benchmarks saturate quickly while real enterprise repositories expose how models actually behave under messy production constraints. Second, emerging per-row data platforms like [PublicRows](https://publicrows.com/) (November 2026) reflect growing infrastructure for granular, metered dataset access. Third, OpenAI's [Combatting Adversarial Distillation](https://openai.com/index/combatting-adversarial-distillation) (20 November 2026) underscores how aggressively frontier labs defend proprietary signal once synthetic generation becomes cheap.
+
+## Priced per unit, not per gigabyte
+
+One mistake sinks almost every first conversation about <GlossaryTerm term="Data licensing">data licensing</GlossaryTerm>: assuming volume equals value. As Vlad's bylined guides on [data valuation](https://rightmark.ai/data-valuation/) and [data monetization](https://rightmark.ai/data-monetization/) set out, AI developers do not pay by the gigabyte. They price each asset class by its own unit and move the price on three levers:
+
+- **Scarcity:** Rare domain records, legacy stacks (COBOL, Fortran, RPG), specialized CAD simulations, or narrow clinical workflows command multiples over generic web-adjacent code.
+- **Structure (history, labels, links):** A zipped folder of final files is weak signal. Full git commit history, linked issue discussions, failing-to-passing test diffs, and verifiable outcomes turn a static archive into training and evaluation fuel.
+- **Clean rights and <GlossaryTerm term="Data provenance">data provenance</GlossaryTerm>:** Clear title, verified human origin, documented consents, and zero commingled client NDAs decide whether a legal team can even sign the license. As Vlad wrote in [Provenance](https://www.vladsnewsletter.com/p/provenance) and [The Anti-Content Premium](https://www.vladsnewsletter.com/p/the-anti-content-premium), when copies become free, verified origin becomes the product category ordinary companies pay for.
+
+Rightmark's **Q4 2026 [Price Index](https://rightmark.ai/price-index/)** (updated 26 October 2026, published under CC BY 4.0 with CSV export) compiles **50 indicative prices from 36 sources** across seven data families: Code (6), Company data (3), Audio (7), Video and images (10), Health (4), Documents (14), and Robotics (6). Here are the nine rows most relevant to software teams and operators:
+
+| Data asset | Indicative range and unit | Confidence | Source and date |
+| --- | --- | --- | --- |
+| Standing-rate private code repo | `$150 to $1,500` per repo per sale (large repos up to about `$10,000`; git history often carries over half the price) | Medium | Rightmark summary of public code licensing programs, Q3 2026 |
+| Task-grade repo (builds, passing tests, bug-fix history) | `$10,000 to $100,000+` per repo | Low | Rightmark estimate, Q3 2026 |
+| Training task built from real code | `$200 to $2,000` per task | Medium | Epoch AI, Jan 2026 |
+| AI agent runs and trajectories (prompts, tool calls, diffs, outcomes) | `$5 to $100` per run | Low | Rightmark estimate, Q4 2026 |
+| Labeled datasets and evaluation items | `$20 to $1,000` per thousand items | Low | Rightmark estimate, Q4 2026 |
+| Operating company archive (30+ staff, English records) | `$185,000 to $1M+` per company (30 to 99 staff typically `$185k to $720k`) | Medium | Rightmark summary of public company data programs, 2026 |
+| Shut-down startup archive (code and workspace) | `$10,000 to $100,000` per company | Medium | Gizmodo, Apr 2026 |
+| Parametric CAD with design history and simulations | `$5 to $75` per file, per license | Low | Rightmark estimate, Q4 2026 |
+| Complete shipped game | `$10,000 to $50,000` non-exclusive; `$40,000 to $200,000` 24-month exclusive | Low | Rightmark estimate, Q4 2026 |
+
+*Boundary note: Every row above is an **indicative estimate, not an offer**. Actual deal pricing depends on rights clearance, data structure, redaction scope, and live buyer demand, and code licensing typically runs about 4 to 10 months from submission to first payment.*
+
+Read the top four rows together and notice the operator spread. A bare private repository with thin history sits in the `$150 to $1,500` standing-rate band. A repository that actually builds cleanly, runs green tests, and preserves real bug-fix diffs jumps into the `$10,000 to $100,000+` task-grade band (Low confidence because public per-repo comparables are scarce, yet aligned with Epoch AI's `$200 to $2,000` per real-code training task). Even the multi-step runs your coding agents generate every week now carry a dedicated Q4 category: `$5 to $100` per trajectory.
+
+## Zero-egress local custody: appraise without handing over the keys
+
+The sharpest architectural split in the emerging private-data market is simple: **does appraisal require uploading your repository to someone else's server?**
+
+Handing a third-party estimator OAuth access to private GitHub repositories before any offer exists violates basic security hygiene. You expose proprietary architecture, commit logs, and potential stray secrets to an external platform just to learn whether anyone wants to bid.
+
+<GlossaryTerm term="Zero-egress local custody">Zero-egress local custody</GlossaryTerm> flips that trust model. Instead of sending files out, the inspection code runs locally on owner hardware and emits only bounded structural counts:
+
+- **[Repo Check v2.5.1](https://rightmark.ai/repo-check/)** (released 1 December 2026; 294 KB across 5 files, standard-library Python plus a Claude skill): runs completely offline on the owner's machine, inspects local git metadata, outputs a numbers-only `share.json`, and never transmits source code or credentials. When a repository contains `>=20%` legacy or rare languages such as COBOL, Fortran, or RPG, Repo Check explicitly flags it for case-by-case review rather than guessing an automated band. Keep the engineering caveat explicit too: Repo Check v2.5.1 is **checksummed, not signed yet**, so inspect the source and verify the published SHA-256 before running it.
+- **[Rightmark MCP](https://rightmark.ai/connect-ai/)** (updated 1 December 2026; one-click install in the [Claude Connectors Directory](https://claude.ai/directory/rightmark) and the Official MCP Registry under `ai.rightmark/mcp`): separates remote catalog discovery from local file access across two distinct <GlossaryTerm term="MCP">MCP</GlossaryTerm> surfaces, echoing the isolation rules in [Chapter 12](/chapters/12-connectors-mcp/).
+  1. **Remote Streamable HTTP (`https://mcp.rightmark.ai/mcp`):** exposes 44 tools (6 public no-login tools for Price Index and catalog lookups), 23 `rightmark://` resources, 12 prompts, and 6 SEP-1865 MCP Apps across Claude, ChatGPT, Codex, Cursor, VS Code, Windsurf, and Antigravity. Authenticated sessions use OAuth 2.1 (PKCE S256), and any binding action stops at a mandatory browser human-in-the-loop gate (`rightmark.ai/mcp/approve/`) so an agent can never silently commit an owner to terms.
+  2. **Local <GlossaryTerm term="stdio">stdio</GlossaryTerm> custody (`@rightmark/local-custody-mcp`):** wraps Repo Check 2.5.1 and Clean Room 0.2.0 locally so raw repositories, company archives, and scrubbing steps stay inside the owner's perimeter.
+
+<ScreenshotPlaceholder
+  id="60-data-gold-rush-2"
+  caption="Zero-egress local custody: separating local stdio inspection from remote MCP catalog and browser approval"
+  note="Left zone (owner hardware): private repos and archives inspected by Repo Check v2.5.1 and @rightmark/local-custody-mcp, emitting only numbers-only share.json. Center: zero-egress boundary blocking raw code and credentials. Right zone (mcp.rightmark.ai/mcp): 44 Streamable HTTP tools, OAuth 2.1, and mandatory browser HITL approval at rightmark.ai/mcp/approve/."
+  ratio="16/9"
+/>
+
+This is the same <GlossaryTerm term="Fail closed">fail-closed</GlossaryTerm> architecture operators apply to production coding agents: never grant read-and-upload scope when a local summary achieves the exact same goal.
+
+## The leasing-agent model, and why most archives are worth $0 today
+
+Licensing private data is closer to leasing a building than liquidating an asset. Under Rightmark's published standalone terms (live 2 December 2026), owners retain ownership of their data and pay nothing upfront. Buyers cover extraction, scrubbing, and transfer costs. On a non-exclusive license, the buyer pays Rightmark's 25% commission on top of the owner's price so the owner keeps their price in full; on an exclusive deal or one built to a buyer's order, the 25% commission comes out of the price and the owner keeps 75%. Nothing moves until the owner explicitly approves the buyer, the price, and the commission before signing.
+
+As of December 2026, those standalone public surfaces cover **166 anonymized lots across 12 categories** on [Private Sale](https://rightmark.ai/private-sale/) (owners are named only after an owner-approved introduction), **11 open requests** on the [Wanted board](https://rightmark.ai/wanted/) (no buyer named, none is an offer), owner-side licensing representation via [Data Concierge](https://rightmark.ai/data-concierge/), **159 blog and Market Notes articles** ([rightmark.ai/blog/](https://rightmark.ai/blog/)), and finalized [Scout Terms v2](https://rightmark.ai/scouts/terms/) (14 October 2026, paying 15% to 30% of Rightmark's own income across four tiers, quarterly, never out of an owner's payout).
+
+Health records follow an even stricter boundary: patient records, medical imaging, and veterinary records stay with the owner, are described to buyers by counts only, are de-identified on site by the owner before any licensed delivery, and are never stored or hosted by Rightmark.
+
+Even with clean mechanics, **most corporate and indie archives are worth `$0` to a buyer today**. Five recurring disqualifiers kill deals long before contract review:
+
+1. **Squashed or missing git history.** Teams that squash-merge every branch erase the exact reasoning trail (failed attempts, debugging steps, test fixes) that carries more than half of a repository's standing-rate value.
+2. **Broken builds and missing tests.** Code that does not compile or lacks deterministic verification cannot be converted into runnable evaluation or training tasks.
+3. **Commingled client IP and NDAs.** Agency repositories, vendor forks, or archives containing third-party licensed material without clear carve-outs fail legal title checks immediately.
+4. **Unredacted secrets and PII in commit history.** Hardcoded API keys, customer emails, or production database dumps buried three years back in git history turn a repository from an asset into a compliance liability.
+5. **Workplace surveillance overreach.** As Vlad warned in his 4 November *The Next Web* essay, companies must never turn daily work into employee recording studios just to manufacture training exhaust. Data licensing is a byproduct of clean engineering and operational records, never a reason to surveil staff.
+
+<Callout type="warn" title="Do not manufacture exhaust">
+If you change how your team works solely to farm training data, you damage trust and produce synthetic junk. Build clean engineering records because they make your own software and agents better; licensing optionality is the second-order payoff, not the primary job.
+</Callout>
+
+## Five engineering habits that pay twice
+
+Every habit that raises the quality of your internal AI workflows in [Chapter 25](/chapters/25-evals-or-hope/) and [Chapter 59](/chapters/59-gemini-4-neon/) is the exact same habit that protects future licensing optionality. Treat the five items below as a proposed, unrun operational audit for your own repos:
+
+- [ ] **Stop squashing away real bug-fix commits.** Preserve clean commit sequences showing what broke, how it was diagnosed, and which regression test locked the fix in place.
+- [ ] **Keep builds reproducible and <GlossaryTerm term="Eval">evals</GlossaryTerm> green.** Pin lockfiles, document one-command test setup, and keep deterministic checks passing so every repo stays verifiable.
+- [ ] **Isolate first-party IP from client and third-party work.** Separate proprietary modules from NDA-bound client deliverables and maintain clear <GlossaryTerm term="Data provenance">provenance</GlossaryTerm> records from day one.
+- [ ] **Enforce continuous secrets and PII hygiene.** Run pre-commit secret scanners and local <GlossaryTerm term="Sandbox">sandboxed</GlossaryTerm> <GlossaryTerm term="Permissions">permissions</GlossaryTerm> so credentials never enter git history in the first place.
+- [ ] **Retain structured evaluation fixtures and agent trajectories.** When your coding agents solve hard tasks inside reproducible harnesses, archive the clean run logs alongside the passing diffs instead of letting ephemeral sessions vanish.
+
+<Callout type="tip" title="Run the local check before you archive or squash">
+Before you archive an old codebase or rewrite git history, inspect what you hold without uploading source code: run [Repo Check v2.5.1](https://rightmark.ai/repo-check/) (checksummed, not signed yet) or connect the local zero-egress stdio server (`@rightmark/local-custody-mcp`) documented at [Rightmark MCP](https://rightmark.ai/connect-ai/). Every output is an indicative range with a confidence label, not an offer.
+</Callout>
+
+If you want the build-system story behind how Rightmark's initial platform was constructed by agent swarms, read [Chapter 58](/chapters/58-conductor-never-codes/). For the model-cost side of why inference is commoditizing while private ground truth appreciates, pair [Chapter 59](/chapters/59-gemini-4-neon/) with [Chapter 61](/chapters/61-sticker-price-lies/), and keep [Research Notes](/research-notes/#the-data-gold-rush-what-ai-labs-pay-for-private-data) bookmarked for ongoing Data Gold Rush market updates.
