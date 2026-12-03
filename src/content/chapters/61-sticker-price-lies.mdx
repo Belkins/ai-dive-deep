@@ -14,6 +14,7 @@ import Callout from '@/components/Callout.astro';
 import PullQuote from '@/components/PullQuote.astro';
 import ScreenshotPlaceholder from '@/components/ScreenshotPlaceholder.astro';
 import GlossaryTerm from '@/components/GlossaryTooltip.astro';
+import TokenBurnCalculator from '@/widgets/TokenBurnCalculator.tsx';
 
 In [Chapter 29](/chapters/29-cost-economics/), the shock was discovering that a 38-line edit broke <GlossaryTerm term="Prompt caching">prompt caching</GlossaryTerm> and nearly quadrupled a weekly invoice with zero workload change. By December 2026, a larger billing illusion sits on the front page of every model vendor's pricing table.
 
@@ -44,6 +45,8 @@ Look at four head-to-head tiers captured on **[Artificial Analysis Intelligence 
 | **$0.10 / $0.50** (identical) | <GlossaryTerm term="Haiku 5.5">Claude Haiku 5.5</GlossaryTerm> (`Max`) | **36.5** | — | **$0.411** | — | 249.5 | **3.0x bill** |
 
 *(Methodological note: AA estimates a 95% confidence interval below ±1% on the composite Index, though individual sub-benchmarks are wider. Claude Fable 5.2, Opus 5.5, and Sonnet 5.5 are measured with Default Fallback as served. Whole-Index run costs and weighted per-task costs use different denominators and are listed separately so the two cannot be conflated; public `/models` fields not verified for Muse Ember and Haiku 5.5 stay `—`, never estimated. At the `$0.10/$0.50` floor, `GPT-6 Luna (Max)` also logs AA `27.9` at `$0.152/task`, `75,296` output tokens/task, and `140.9 tok/s`.)*
+
+<TokenBurnCalculator client:visible />
 
 Four receipts jump straight off that table:
 
