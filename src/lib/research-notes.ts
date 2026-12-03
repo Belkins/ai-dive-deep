@@ -17,6 +17,50 @@ export type ResearchNote = {
 
 export const RESEARCH_NOTES: ResearchNote[] = [
   {
+    slug: 'lattice-crypto-signal-vs-panic',
+    title: "Signal vs Panic: Anthropic's 541-Page Lattice Papers, the NSA Advisory, and Post-Quantum Hygiene",
+    source: 'NSA Immediate Transition to PQC Advisory + ONCD/NSA/CISA Joint Statement (2 Dec 2026) · Filippo Valsorda (words.filippo.io/nsa-advisory) · Jason A. Donenfeld (WireGuard list) · Anthropic Nov 30 Lattice Papers + CIRG · Fireship (youtu.be/_uakNjlJ718)',
+    date: '2026-12-03',
+    kind: 'security',
+    tagline: 'The viral weekend RSA panic aimed at the wrong target. Anthropic released theoretical lattice math; hours later, the NSA advisory pointed between the lines at 256-bit elliptic curves and told operators to ship ML-KEM hybrids now.',
+    takeaway: [
+      "Over 72 hours from 30 November to 2 December 2026, two separate cryptography stories collided and inverted the internet's weekend survival checklist. First came the initial panic: a Scott Aaronson blog comment sparked rumors that a frontier lab had secretly factored RSA, sending engineers on X rushing to rotate SSH keys onto Ed25519. On Monday 30 November, Anthropic published four papers totaling 541 pages plus formally verified Lean 4 proofs, autonomously discovered by an unreleased internal Claude research model (lead paper: Galactic quasi-polynomial quantum algorithms for integral and module lattices). Both Anthropic and the 21-cryptographer Cryptography Incident Review Group (CIRG) confirmed the algorithm is purely theoretical, requiring galactic compute (far past 2^1000 quantum operations even on NIST's smallest parameter sets) with zero practical impact on deployed ML-KEM, ML-DSA, or RSA today. Fireship's 2 December video (youtu.be/_uakNjlJ718, 0:00 to 4:15) captured that first half of the story and pointed out that NIST's finalized late-October 2026 schedule already plans to deprecate both RSA and Ed25519 after 2030 and ban RSA after 2035.",
+      "Hours after Fireship uploaded, the real signal landed. On 2 December 2026, the NSA issued an urgent advisory urging National Security Systems owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC), paired with a joint ONCD, NSA, and CISA statement noting that frontier AI companies had responsibly disclosed recent discoveries impacting some cryptographic systems currently in use. While the public-facing joint statement reassured general audiences that recent advances do not pose an immediate and widespread threat to commercial encryption, cryptographer Filippo Valsorda (words.filippo.io/nsa-advisory) read the advisory's explicit algorithm-inventory list between the lines: NSA told operators to urgently inventory elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, and pairing-based cryptography, while explicitly permitting RSA 3072 (or 2048 for legacy) and P-384 as interim root stopgaps.",
+      "Valsorda's synthesis turns the weekend checklist upside down. First, excluding P-256 and calling out EdDSA (Ed25519) and ~256-bit pairing curves implies 256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely significantly weaker or closer to classical compromise than previously assumed, meaning anyone who panicked on Sunday and swapped RSA keys for Ed25519 moved directly into the algorithm family NSA flagged to leave. Second, NSA's advisory keeps full confidence in NIST's lattice standards (ML-KEM / FIPS 203 and ML-DSA / FIPS 204), and in a notable policy shift explicitly permits IETF RFC 10024 hybrid key exchange (X25519MLKEM768) so teams can ship PQ confidentiality immediately instead of waiting on pure CNSA 2.0 rollouts. Hours later on 2 December (21:05 UTC), WireGuard creator Jason A. Donenfeld confirmed on the WireGuard mailing list that work on a post-quantum WireGuard v2 is underway, while highlighting two immediate mitigations available in WireGuard today: an offline 256-bit pre-shared key (reducing tunnel security to symmetric 256-bit ChaCha20) or running a PQ key exchange inside an established tunnel and feeding the output into the PSK slot.",
+      "The wider operator lesson connects directly to Dwarkesh Patel's 2 December essay on secret internal models (dwarkesh.com/p/no-internal-external-gap): frontier labs are now producing real cryptanalytic advances with unreleased internal systems faster than enterprise PKI cycles move. Treating post-quantum migration as a 2030 calendar item is over, and betting everything on a single mathematical assumption is a liability. Hybrid encryption plus crypto-agility (being able to swap primitives without rewriting your stack) is the only durable posture.",
+    ],
+    implications: [
+      'Stop following weekend panic checklists telling you to replace RSA with Ed25519. NIST already plans to deprecate both RSA and Ed25519 after 2030 (and ban RSA after 2035), and Filippo Valsorda notes the 2 December NSA inventory list explicitly points away from 256-bit elliptic curves (P-256, X25519, Ed25519) while keeping RSA 3072 and P-384 as interim stopgaps.',
+      'Turn on hybrid post-quantum key exchange (X25519MLKEM768, IETF RFC 10024) across TLS and edge infrastructure immediately to close harvest-now-decrypt-later exposure. Chrome, Cloudflare, Signal, and iMessage already run hybrid ML-KEM plus elliptic curve so an attacker has to break both.',
+      'Inventory asymmetric authentication and PKI dependencies now: plan private PKI upgrades to ML-DSA (FIPS 204, or RSA 3072 / P-384 as NSA-listed stopgaps), upgrade OpenSSH to 10.6 and test hybrid ssh-mldsa44-ed25519 keys per Valsorda, and verify your ACME and firmware-signing pipelines can rotate cleanly.',
+      'If you run WireGuard VPN tunnels for sensitive traffic, enable WireGuard\'s built-in 256-bit pre-shared key (exchanged offline or refreshed via an in-tunnel PQ key exchange into the PSK slot) until WireGuard v2 ships.',
+      'Separate theoretical AI math headlines from operational security bulletins before burning a weekend on re-keying: read primary advisories and practicing cryptographers (Valsorda, Donenfeld, CIRG) before acting on viral social checklists.',
+    ],
+    receipts: [
+      { label: 'Anthropic lattice release (30 Nov 2026)', value: '4 papers (541 pages) + Lean 4 proofs by an unreleased internal Claude model; galactic >2^1000 quantum ops (Anthropic & CIRG: zero practical impact today)' },
+      { label: 'NSA / ONCD / CISA advisory (2 Dec 2026)', value: 'Urges immediate PQC transition after frontier AI responsible disclosures; public joint statement says no immediate and widespread commercial threat' },
+      { label: 'Algorithms NSA flagged to inventory', value: 'Elliptic curves other than P-384/P-521 (excludes P-256), EdDSA (Ed25519), deprecated DH/DSA, pairing-based crypto' },
+      { label: 'NSA interim stopgaps & hybrid shift', value: 'Explicitly permits IETF RFC 10024 hybrid key exchange (X25519MLKEM768) plus RSA 3072 (2048 legacy) or P-384 roots while moving to ML-KEM / ML-DSA' },
+      { label: 'NIST deprecation schedule (late Oct 2026)', value: 'RSA and Ed25519 deprecated after 2030; RSA banned outright after 2035; ML-KEM (FIPS 203) & ML-DSA (FIPS 204) as replacements' },
+      { label: 'WireGuard roadmap & today\'s fix (2 Dec)', value: 'Jason Donenfeld begins WireGuard v2 investigation; recommends 256-bit PSK (offline ChaCha20) or in-tunnel PQ KEM into PSK slot today' },
+      { label: 'Viral explainer & mainstream overlap', value: 'Fireship (youtu.be/_uakNjlJ718, 0:00 to 4:15) debunked the RSA rumor hours before the NSA advisory dropped; 4:17 to 5:10 carried the Data Gold Rush sponsorship signal' },
+      { label: 'Source confidence', value: 'high on primary NSA/ONCD/CISA quotes, Valsorda & Donenfeld posts, NIST schedule, and Anthropic Nov 30 papers; medium on practitioner inference between the lines of the NSA inventory' },
+    ],
+    chapters: [
+      { slug: '09-dont-get-owned', ref: 'Ch 9', why: 'security posture for operator stacks: crypto-agility, hybrid ML-KEM defaults, and verifying primary advisories over viral panic checklists' },
+      { slug: '60-data-gold-rush', ref: 'Ch 60', why: 'the same 2 December Fireship video that debunked the RSA panic closed with mainstream proof of the private-data market, reinforcing why local custody and transport security belong together' },
+      { slug: '61-sticker-price-lies', ref: 'Ch 61', why: 'unreleased internal lab models discovering 541-page proofs and cryptanalytic results underscore why public benchmark leaderboards lag real frontier capability' },
+    ],
+    links: [
+      { label: 'NSA: Immediate Transition to Post-Quantum Cryptography (2 Dec 2026)', href: 'https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation' },
+      { label: 'Filippo Valsorda: What to Make of the NSA Advisory (2 Dec 2026)', href: 'https://words.filippo.io/nsa-advisory' },
+      { label: 'Jason A. Donenfeld: Post Quantum WireGuard & WireGuard v2 (2 Dec 2026)', href: 'https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html' },
+      { label: 'Cloudflare: PQ is still safe (re: Anthropic lattice papers)', href: 'https://blog.cloudflare.com/pq-is-still-safe/' },
+      { label: 'Dwarkesh Patel: Anthropic & OpenAI should release their secret internal models', href: 'https://www.dwarkesh.com/p/no-internal-external-gap' },
+      { label: 'Fireship: Did AI just crack the 49 year old math that secures the internet? (0:00 to 4:15)', href: 'https://youtu.be/_uakNjlJ718' },
+    ],
+  },
+  {
     slug: 'data-gold-rush',
     title: 'The Data Gold Rush: what AI labs pay for private data',
     source: 'Rightmark Price Index Q4 2026 (50 prices, 36 sources, CC BY 4.0) · Rightmark Public Deal Tracker (107 deals, Jan 2023 to Oct 2026) · Vladyslav Podoliako, The Next Web (4 Nov 2026) · Fireship developer-channel sponsorship signal (2 Dec 2026)',
