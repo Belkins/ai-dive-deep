@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#0E0F11"/>
+
+  <!-- Header -->
+  <text x="72" y="46" fill="#FF6B2C" font-size="16" font-weight="700" letter-spacing="1.6">OVERTHINKING REGRESSIONS · HARNESS MULTIPLIER · FAILURE SPEND</text>
+  <text x="72" y="96" fill="#F4F1EA" font-size="44" font-weight="700">The overthinking curve and the 3x harness multiplier</text>
+  <text x="72" y="132" fill="#9A9789" font-size="21">Turning the effort dial up can lower accuracy while multiplying bills. Swapping the harness moves scores up to 3x on identical weights.</text>
+
+  <!-- Vertical divider -->
+  <line x1="800" y1="168" x2="800" y2="824" stroke="#2D2F36" stroke-width="1.5"/>
+
+  <!-- ==================== LEFT PANEL: ARC-AGI-2 OVERTHINKING CURVE ==================== -->
+  <text x="72" y="190" fill="#22D3A0" font-size="18" font-weight="700" letter-spacing="1.2">LEFT: ARC-AGI-2 PEAKS BELOW MAX EFFORT</text>
+  <text x="72" y="216" fill="#9A9789" font-size="17">ARC Prize Semi-Private (verified Dec 2, 2026). Higher effort lowers accuracy on all 4 models.</text>
+
+  <!-- Legend Left -->
+  <circle cx="82" cy="246" r="8" fill="#22D3A0"/>
+  <text x="98" y="252" fill="#F4F1EA" font-size="16" font-weight="600">Peak effort (lower cost)</text>
+  <circle cx="318" cy="246" r="8" fill="#FF6B2C"/>
+  <text x="334" y="252" fill="#F4F1EA" font-size="16" font-weight="600">Higher / max effort (lower score)</text>
+
+  <!-- Left Axis: x=260 (89%) to x=728 (95%), 78px per 1% -->
+  <line x1="260" y1="274" x2="260" y2="664" stroke="#6E6B61" stroke-width="1.5"/>
+  <text x="260" y="690" fill="#9A9789" font-size="16" text-anchor="middle">89%</text>
+  <line x1="338" y1="274" x2="338" y2="664" stroke="#24262C" stroke-width="1"/>
+  <text x="338" y="690" fill="#9A9789" font-size="16" text-anchor="middle">90%</text>
+  <line x1="416" y1="274" x2="416" y2="664" stroke="#24262C" stroke-width="1"/>
+  <text x="416" y="690" fill="#9A9789" font-size="16" text-anchor="middle">91%</text>
+  <line x1="494" y1="274" x2="494" y2="664" stroke="#24262C" stroke-width="1"/>
+  <text x="494" y="690" fill="#9A9789" font-size="16" text-anchor="middle">92%</text>
+  <line x1="572" y1="274" x2="572" y2="664" stroke="#24262C" stroke-width="1"/>
+  <text x="572" y="690" fill="#9A9789" font-size="16" text-anchor="middle">93%</text>
+  <line x1="650" y1="274" x2="650" y2="664" stroke="#24262C" stroke-width="1"/>
+  <text x="650" y="690" fill="#9A9789" font-size="16" text-anchor="middle">94%</text>
+  <line x1="728" y1="274" x2="728" y2="664" stroke="#24262C" stroke-width="1"/>
+  <text x="728" y="690" fill="#9A9789" font-size="16" text-anchor="middle">95%</text>
+
+  <!-- Row 1: Gemini 4 Neon (Peak Low/Med 93.75% x=630.5 -> High 90.83% x=402.7, -2.92 pts) -->
+  <text x="244" y="318" fill="#F4F1EA" font-size="20" font-weight="700" text-anchor="end">Gemini 4 Neon</text>
+  <text x="244" y="340" fill="#FF6B2C" font-size="15" font-weight="600" text-anchor="end">-2.92 pts · 2.7x cost</text>
+  <line x1="402.7" y1="322" x2="630.5" y2="322" stroke="#FF6B2C" stroke-width="6"/>
+  <polygon points="414,322 428,313 428,331" fill="#FF6B2C"/>
+  <circle cx="630.5" cy="322" r="10" fill="#22D3A0"/>
+  <circle cx="402.7" cy="322" r="10" fill="#FF6B2C"/>
+  <text x="630.5" y="302" fill="#22D3A0" font-size="16" font-weight="700" text-anchor="middle">Low/Med 93.75% ($0.32)</text>
+  <text x="402.7" y="356" fill="#FF6B2C" font-size="16" font-weight="700" text-anchor="middle">High 90.83% ($0.87)</text>
+
+  <!-- Row 2: Gemini 4 Carbon (Peak Med 94.17% x=663.3 -> High 92.08% x=500.2, -2.09 pts) -->
+  <text x="244" y="418" fill="#F4F1EA" font-size="20" font-weight="700" text-anchor="end">Gemini 4 Carbon</text>
+  <text x="244" y="440" fill="#FF6B2C" font-size="15" font-weight="600" text-anchor="end">-2.09 pts · 1.8x cost</text>
+  <line x1="500.2" y1="422" x2="663.3" y2="422" stroke="#FF6B2C" stroke-width="6"/>
+  <polygon points="512,422 526,413 526,431" fill="#FF6B2C"/>
+  <circle cx="663.3" cy="422" r="10" fill="#22D3A0"/>
+  <circle cx="500.2" cy="422" r="10" fill="#FF6B2C"/>
+  <text x="663.3" y="402" fill="#22D3A0" font-size="16" font-weight="700" text-anchor="middle">Med 94.17% ($0.38)</text>
+  <text x="500.2" y="456" fill="#FF6B2C" font-size="16" font-weight="700" text-anchor="middle">High 92.08% ($0.68)</text>
+
+  <!-- Row 3: Claude Opus 5.5 (Peak High 93.33% x=597.7 -> Max 91.67% x=468.3, -1.66 pts) -->
+  <text x="244" y="518" fill="#F4F1EA" font-size="20" font-weight="700" text-anchor="end">Claude Opus 5.5</text>
+  <text x="244" y="540" fill="#FF6B2C" font-size="15" font-weight="600" text-anchor="end">-1.66 pts · 4.5x cost</text>
+  <line x1="468.3" y1="522" x2="597.7" y2="522" stroke="#FF6B2C" stroke-width="6"/>
+  <polygon points="480,522 494,513 494,531" fill="#FF6B2C"/>
+  <circle cx="597.7" cy="522" r="10" fill="#22D3A0"/>
+  <circle cx="468.3" cy="522" r="10" fill="#FF6B2C"/>
+  <text x="597.7" y="502" fill="#22D3A0" font-size="16" font-weight="700" text-anchor="middle">High 93.33% ($0.41)</text>
+  <text x="468.3" y="556" fill="#FF6B2C" font-size="16" font-weight="700" text-anchor="middle">Max 91.67% ($1.85)</text>
+
+  <!-- Row 4: Claude Fable 5.2 (Peak XHigh 93.75% x=630.5 -> Max 92.50% x=533.0, -1.25 pts) -->
+  <text x="244" y="618" fill="#F4F1EA" font-size="20" font-weight="700" text-anchor="end">Claude Fable 5.2</text>
+  <text x="244" y="640" fill="#FF6B2C" font-size="15" font-weight="600" text-anchor="end">-1.25 pts · 2.9x cost</text>
+  <line x1="533.0" y1="622" x2="630.5" y2="622" stroke="#FF6B2C" stroke-width="6"/>
+  <polygon points="544,622 558,613 558,631" fill="#FF6B2C"/>
+  <circle cx="630.5" cy="622" r="10" fill="#22D3A0"/>
+  <circle cx="533.0" cy="622" r="10" fill="#FF6B2C"/>
+  <text x="630.5" y="602" fill="#22D3A0" font-size="16" font-weight="700" text-anchor="middle">XHigh 93.75% ($0.98)</text>
+  <text x="533.0" y="656" fill="#FF6B2C" font-size="16" font-weight="700" text-anchor="middle">Max 92.50% ($2.81)</text>
+
+  <!-- Left Bottom Note Card -->
+  <rect x="72" y="714" width="692" height="106" rx="10" fill="#15171B" stroke="#3A3933" stroke-width="1.5"/>
+  <text x="96" y="744" fill="#F5C24A" font-size="15" font-weight="700" letter-spacing="1">SAME OVERTHINKING PATTERN OUTSIDE ARC-AGI-2</text>
+  <text x="96" y="772" fill="#F4F1EA" font-size="16">· Fable 5.2 on ARC-AGI-3 Std: <tspan fill="#22D3A0" font-weight="700">81.17% (XHigh)</tspan> drops to <tspan fill="#FF6B2C" font-weight="700">65.66% (Max)</tspan> (12h cap).</text>
+  <text x="96" y="798" fill="#F4F1EA" font-size="16">· Neon on AA GDP.pdf: <tspan fill="#22D3A0" font-weight="700">33.4% (High)</tspan> drops to <tspan fill="#FF6B2C" font-weight="700">28.0% (XHigh)</tspan>.</text>
+
+  <!-- ==================== TOP-RIGHT PANEL: 3.0x HARNESS MULTIPLIER ==================== -->
+  <rect x="836" y="168" width="692" height="316" rx="12" fill="#15171B" stroke="#2D2F36" stroke-width="1.5"/>
+  <text x="862" y="200" fill="#5B8DEF" font-size="18" font-weight="700" letter-spacing="1.2">TOP RIGHT: IDENTICAL WEIGHTS, DIFFERENT HARNESS</text>
+  <text x="862" y="224" fill="#9A9789" font-size="16">Same model weights jump 3.0x on SWE-sweep and +43.5 pts on ARC-AGI-3.</text>
+
+  <!-- SWE-sweep block (x=1075 = 0%, scale 3.6px/%, 100% = x=1435) -->
+  <text x="862" y="256" fill="#C9C3B3" font-size="15" font-weight="700">Gemini 4 Neon on SWE-sweep (DeepMind Model Card)</text>
+  <text x="1060" y="287" fill="#9A9789" font-size="17" text-anchor="end">Mini-SWE (bare)</text>
+  <rect x="1075" y="268" width="46.1" height="26" rx="4" fill="#6E6B61"/>
+  <text x="1132" y="287" fill="#C9C3B3" font-size="18" font-weight="600">12.8%</text>
+
+  <text x="1060" y="325" fill="#F4F1EA" font-size="17" font-weight="700" text-anchor="end">Antigravity harness</text>
+  <rect x="1075" y="306" width="140.4" height="26" rx="4" fill="#22D3A0"/>
+  <text x="1227" y="325" fill="#22D3A0" font-size="19" font-weight="800">39.0%  (3.0x lift)</text>
+
+  <!-- Divider -->
+  <line x1="862" y1="352" x2="1502" y2="352" stroke="#26282E" stroke-width="1"/>
+
+  <!-- ARC-AGI-3 block -->
+  <text x="862" y="380" fill="#C9C3B3" font-size="15" font-weight="700">GPT-6.2 Astra (XHigh) on ARC-AGI-3 Semi-Private (ARC Prize)</text>
+  <text x="1060" y="411" fill="#9A9789" font-size="17" text-anchor="end">Standard harness</text>
+  <rect x="1075" y="392" width="203.4" height="26" rx="4" fill="#6E6B61"/>
+  <text x="1290" y="411" fill="#C9C3B3" font-size="18" font-weight="600">56.51%</text>
+
+  <text x="1060" y="449" fill="#F4F1EA" font-size="17" font-weight="700" text-anchor="end">Provider adapter</text>
+  <rect x="1075" y="430" width="360.0" height="26" rx="4" fill="#5B8DEF"/>
+  <text x="1445" y="449" fill="#5B8DEF" font-size="18" font-weight="800">100.0%</text>
+
+  <!-- ==================== BOTTOM-RIGHT PANEL: FAILED XHIGH SPEND ==================== -->
+  <rect x="836" y="506" width="692" height="314" rx="12" fill="#15171B" stroke="#2D2F36" stroke-width="1.5"/>
+  <text x="862" y="538" fill="#FF6B2C" font-size="18" font-weight="700" letter-spacing="1.2">BOTTOM RIGHT: FAILED XHIGH RUNS COST 1.7x PASSES</text>
+  <text x="862" y="562" fill="#9A9789" font-size="16">Zapier AutomationBench 1.0.6 (657 tasks, Gemini 4 Neon). Stuck agents burn max budget.</text>
+
+  <!-- Scale x=1040 ($0) to x=1440 ($2.50), 160px/$1 -->
+  <line x1="1040" y1="582" x2="1040" y2="740" stroke="#6E6B61" stroke-width="1.5"/>
+  <line x1="1200" y1="582" x2="1200" y2="740" stroke="#26282E" stroke-width="1"/>
+  <line x1="1360" y1="582" x2="1360" y2="740" stroke="#26282E" stroke-width="1"/>
+
+  <!-- Low pair -->
+  <text x="1024" y="608" fill="#F4F1EA" font-size="17" font-weight="600" text-anchor="end">Low · Passed</text>
+  <rect x="1040" y="590" width="70.4" height="22" rx="4" fill="#22D3A0"/>
+  <text x="1122" y="607" fill="#F4F1EA" font-size="17" font-weight="600">$0.44</text>
+
+  <text x="1024" y="638" fill="#9A9789" font-size="17" text-anchor="end">Low · Failed</text>
+  <rect x="1040" y="620" width="59.2" height="22" rx="4" fill="#C9C3B3"/>
+  <text x="1111" y="637" fill="#C9C3B3" font-size="17">$0.37 (cheaper fail)</text>
+
+  <!-- XHigh pair -->
+  <text x="1024" y="688" fill="#F4F1EA" font-size="17" font-weight="700" text-anchor="end">XHigh · Passed</text>
+  <rect x="1040" y="668" width="206.4" height="26" rx="4" fill="#22D3A0"/>
+  <text x="1258" y="687" fill="#22D3A0" font-size="18" font-weight="700">$1.29</text>
+
+  <text x="1024" y="726" fill="#FF6B2C" font-size="17" font-weight="700" text-anchor="end">XHigh · Failed</text>
+  <rect x="1040" y="706" width="353.6" height="26" rx="4" fill="#FF6B2C"/>
+  <text x="1405" y="725" fill="#FF6B2C" font-size="19" font-weight="800">$2.21</text>
+
+  <!-- Axis ticks -->
+  <text x="1040" y="762" fill="#9A9789" font-size="15" text-anchor="middle">$0.00</text>
+  <text x="1200" y="762" fill="#9A9789" font-size="15" text-anchor="middle">$1.00</text>
+  <text x="1360" y="762" fill="#9A9789" font-size="15" text-anchor="middle">$2.00</text>
+
+  <!-- Bottom summary line -->
+  <rect x="854" y="774" width="656" height="34" rx="6" fill="#1C1919" stroke="#3A3933" stroke-width="1"/>
+  <text x="1182" y="796" fill="#F4F1EA" font-size="13.5" font-weight="600" text-anchor="middle">Low → XHigh: <tspan fill="#22D3A0">+13% passes</tspan> for <tspan fill="#FF6B2C">+320% avg cost</tspan> ($0.40 → $1.69) and <tspan fill="#FF6B2C">8.8x</tspan> reasoning tokens.</text>
+
+  <!-- Footer -->
+  <text x="72" y="866" fill="#9A9789" font-size="16">Sources: ARC Prize Leaderboard (arcprize.org, verified Dec 2, 2026), DeepMind Gemini 4 Neon Model Card, Artificial Analysis, Zapier AutomationBench 1.0.6 (Nov 17 to 18, 2026).</text>
+</svg>

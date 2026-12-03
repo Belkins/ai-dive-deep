@@ -1,0 +1,183 @@
+---
+number: 61
+slug: "61-sticker-price-lies"
+title: "Sticker Price Lies"
+subtitle: "Why identical API prices produce 9.9x different bills, why harnesses move scores 3x, and where max effort lowers accuracy."
+tldr: "Per-million-token API rates no longer predict what an agentic task costs. At identical $8/$40 and $2/$10 sticker prices on Artificial Analysis v5.0.2, task bills diverge 6.6x and 9.9x because output-token burn differs by up to 7.1x; swapping the harness moves identical weights 3.0x on SWE-sweep and +43.5 points on ARC-AGI-3; and turning the effort dial to max actively lowers accuracy on four frontier models while making failed agent runs cost 1.7x more than passes. Price by cost per solved task, fix the harness first, and audit four December/January pricing cliffs before they hit your invoice."
+seoDescription: "Why identical $8/$40 and $2/$10 API rates produce 6.6x to 9.9x different task bills, why harnesses move scores 3x, and where max effort lowers accuracy."
+keyConcepts: ["cost per solved task", "output token burn", "pricing cliffs", "harness multiplier", "overthinking curve", "effort routing"]
+readingMinutes: 15
+draft: false
+---
+
+import Callout from '@/components/Callout.astro';
+import PullQuote from '@/components/PullQuote.astro';
+import ScreenshotPlaceholder from '@/components/ScreenshotPlaceholder.astro';
+import GlossaryTerm from '@/components/GlossaryTooltip.astro';
+
+In [Chapter 29](/chapters/29-cost-economics/), the shock was discovering that a 38-line edit broke <GlossaryTerm term="Prompt caching">prompt caching</GlossaryTerm> and nearly quadrupled a weekly invoice with zero workload change. By December 2026, a larger billing illusion sits on the front page of every model vendor's pricing table.
+
+Two frontier models priced at the **exact same $8 / $40 per million tokens** differ by **6.6x** in actual per-task cost on Artificial Analysis Intelligence Index v5.0.2. Two workhorse models priced at the **exact same $2 / $10 per million tokens** differ by **9.9x** per task, and the cheaper one scores **2.6 points higher**. Meanwhile, putting the exact same model weights inside a stronger <GlossaryTerm term="Agent">agent</GlossaryTerm> harness triples its resolution rate on SWE-sweep and adds **43.5 percentage points** on ARC-AGI-3 while cutting total spend by **62%**. Worse still, cranking the <GlossaryTerm term="Effort dial">effort dial</GlossaryTerm> to `max` actively *lowers* accuracy across four major models on ARC-AGI-2 while turning failed agent runs into **1.7x** more expensive bills than passing runs.
+
+Sticker price per million tokens is now a broken proxy for both unit economics and capability. The real unit of accounting is **total spend divided by accepted outputs**, shaped by four levers most teams ignore: reasoning-token burn, hidden pricing cliffs, harness quality, and the overthinking curve.
+
+<Callout type="note" title="Evidence status: 2026-12-03">
+All benchmark scores, per-task invoices, token volumes, and pricing tiers below were verified on 2026-12-02 and 2026-12-03 from primary sources: Artificial Analysis Intelligence Index v5.0.2 (`artificialanalysis.ai/models`), the official LMArena Hugging Face dataset (`lmarena-ai/leaderboard-dataset`), official API pricing and deprecation docs from Anthropic, OpenAI, and Google AI Studio, the DeepMind Gemini 4 Neon model card, `tbench.ai` (Terminal-Bench 4.1), `arcprize.org` (ARC-AGI-2 and ARC-AGI-3 Semi-Private), Zapier AutomationBench 1.0.6, and Goodhart Labs' 24 November 2026 HoneyBench v0.2 experiment. Every score and cost figure belongs to the named evaluator, not our own production telemetry. The five-step routing checklist at the end is original, proposed, and **unrun** in our own API billing ledger; no personal tier placement or first-party billing claim is made.
+</Callout>
+
+## Part 1: The 6.6x and 9.9x sticker-price illusion
+
+When models answered in one pass of 600 output <GlossaryTerm term="Token">tokens</GlossaryTerm>, comparing `$2/$10` against `$8/$40` told you almost everything about your monthly bill. Reasoning models broke that math completely. Internal thinking chains, self-correction loops, and multi-turn tool calls are all billed at the output rate. Two models with identical per-token pricing can emit **6.7x to 7.1x** different volumes of output tokens on the exact same benchmark suite.
+
+Look at four head-to-head tiers captured on **[Artificial Analysis Intelligence Index v5.0.2](https://artificialanalysis.ai/models)** (`2026-12-02`, aligned to the decimal with [/tier-list/](/tier-list/)):
+
+| Price tier (API $/1M In / Out) | Model (AA v5.0.2 setting) | AA v5.0.2 | Out tok / task | USD / Index task | Whole-Index run | Speed (tok/s) | Invoice ratio |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **$8 / $40** (identical) | GPT-6.2 Astra (`Max`) | 62.2 | 41,029 | **$3.998** | $4,530 | 38.9 | baseline |
+| **$8 / $40** (identical) | <GlossaryTerm term="Fable 5.2">Claude Fable 5.2</GlossaryTerm> (`Max`, Default Fallback) | **64.8** | 273,776 | **$26.539** | $22,191 | 109.4 | **6.6x bill** |
+| **$2 / $10** (identical) | GPT-6.2 Sol (`Max`) | **57.3** | 40,360 | **$1.014** | $1,108 | 64.2 | baseline |
+| **$2 / $10** (identical) | <GlossaryTerm term="Sonnet 5.5">Claude Sonnet 5.5</GlossaryTerm> (`Max`, Default Fallback) | 54.7 | 285,387 | **$10.021** | $7,981 | 151.3 | **9.9x bill** |
+| **$3 / $15** vs **$4 / $20** | Gemini 4 Neon (`Xhigh`) | **61.5** | 141,631 | **$6.445** | $7,788 | 96.5 | **-36% vs Opus** |
+| **$4 / $20** | <GlossaryTerm term="Opus 5.5">Claude Opus 5.5</GlossaryTerm> (`Max`, Default Fallback) | 59.1 | 173,313 | **$10.036** | $8,910 | 114.6 | baseline |
+| **$4 / $20** | Gemini 4 Carbon (`High`, max tier) | 60.1 | 122,768 | **$7.756** | $8,240 | 57.6 | +20% vs Neon |
+| **$0.10 / $0.50** (identical) | Muse Ember (`Max`) | 36.1 | — | **$0.136** | — | 338.2 | baseline |
+| **$0.10 / $0.50** (identical) | <GlossaryTerm term="Haiku 5.5">Claude Haiku 5.5</GlossaryTerm> (`Max`) | **36.5** | — | **$0.411** | — | 249.5 | **3.0x bill** |
+
+*(Methodological note: AA estimates a 95% confidence interval below ±1% on the composite Index, though individual sub-benchmarks are wider. Claude Fable 5.2, Opus 5.5, and Sonnet 5.5 are measured with Default Fallback as served. Whole-Index run costs and weighted per-task costs use different denominators and are listed separately so the two cannot be conflated; public `/models` fields not verified for Muse Ember and Haiku 5.5 stay `—`, never estimated. At the `$0.10/$0.50` floor, `GPT-6 Luna (Max)` also logs AA `27.9` at `$0.152/task`, `75,296` output tokens/task, and `140.9 tok/s`.)*
+
+Four receipts jump straight off that table:
+
+1. **The `$8/$40` flagship chasm (6.6x):** `Claude Fable 5.2 (Max)` takes #1 on AA v5.0.2 (`64.8`) and leads Arena Agent (`27.44% ± 3.00%`), but it burns **273,776 output tokens per task**, costing **$26.539 per AA task** (`$22,191` to run the full Index). `GPT-6.2 Astra (Max)` carries the exact same `$8/$40` sticker price, scores `62.2` (#2 overall, and #1 on Terminal-Bench-Science at `78.1%`), and burns only **41,029 output tokens per task**, landing at **$3.998 per task** (`$4,530` full Index). Same sticker, **6.6x** different invoice, driven by **6.7x** output-token verbosity.
+2. **The `$2/$10` workhorse inversion (9.9x):** `Claude Sonnet 5.5 (Max)` sells for half the per-token rate of `Claude Opus 5.5` (`$2/$10` against `$4/$20`), yet at `max` effort it emits **285,387 output tokens per task** — more than either Opus 5.5 (`173,313`) or Fable 5.2 (`273,776`). Its AA per-task cost lands at **$10.021**, virtually identical to Opus 5.5's **$10.036**, while trailing Opus 5.5 by 4.4 Index points. Right beside it at the exact same `$2/$10` sticker, `GPT-6.2 Sol (Max)` scores **57.3** (+2.6 points above Sonnet 5.5) for **$1.014 per task** (`40,360` output tokens) — a **9.9x** per-task discount.
+3. **The mid-tier upset (`Gemini 4 Neon` against `Opus 5.5` and `Carbon`):** Priced at `$3/$15` (`$0.15` implicit cache read), `Gemini 4 Neon (Xhigh)` scores **61.5** at **$6.445 per task** (`96.5 tok/s`), beating both `Claude Opus 5.5 (Max)` (`59.1`, `$10.036/task` — a **36% lower AA bill** for +2.4 points) and its bigger sibling `Gemini 4 Carbon (High)` (`60.1`, `$7.756/task`, `57.6 tok/s`, which has no `xhigh` tier). Independent agent boards reinforce the same cost gap: on the official **[LMArena Agent](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)** board (`2026-11-22`, Net Improvement Score), Neon (`High`) ranks #3 at **18.29% ± 2.50%** with a median **$2.48/task** (`58,326` median output tokens), statistically overlapping #2 Opus 5.5 (`Max`, **19.12% ± 2.07%**) at **43% of Opus 5.5's `$5.79` median cost** (`117,870` output tokens) and **27% of Fable 5.2's `$9.15`**. On Artificial Analysis's 18 November Coding Agent Index launch note, Neon (`Xhigh`) scored **59** (`58.6` in Google's launch post) at **$6.86/task**, matching Opus 5.5 (`58`, **$12.61/task**) and Fable 5.2 (`58`, **$15.47/task**) for **46% to 56% less**.
+4. **Even the `$0.10/$0.50` economy floor splits 3.0x:** At ten cents per million input tokens, `Muse Ember (Max)` posts AA **36.1** at **$0.136/task** and `338.2 tok/s`, while `Claude Haiku 5.5 (Max)` posts **36.5** (within 0.4 points) at **$0.411/task** (`249.5 tok/s`).
+
+<ScreenshotPlaceholder
+  id="61-sticker-price-lies-1"
+  caption="Artificial Analysis v5.0.2 weighted USD per task across four identical or adjacent API sticker tiers"
+  note="Linear-scale comparison of actual per-task bills captured 2026-12-02: $8/$40 Astra ($3.998) vs Fable 5.2 ($26.539, 6.6x); $2/$10 Sol ($1.014) vs Sonnet 5.5 ($10.021, 9.9x); $3/$15 Neon ($6.445) vs $4/$20 Opus 5.5 ($10.036, -36%); and $0.10/$0.50 Muse Ember ($0.136) vs Haiku 5.5 ($0.411, 3.0x). Anthropic Fable/Sonnet/Opus rows measured with Default Fallback."
+  ratio="16/9"
+/>
+
+<PullQuote>Same $2/$10 sticker, 9.9x different bill — and the cheaper model scored 2.6 points higher.</PullQuote>
+
+## Part 2: Four hidden December/January pricing cliffs to audit now
+
+Token verbosity is only half of the billing trap. Four concrete pricing cliffs live inside official vendor rate cards between **December 2026 and January 2027**, and none of them appear in headline launch summaries:
+
+| Model / API ID | Trigger date or threshold | Before cliff ($/1M In / Out) | After cliff ($/1M In / Out) | Operational trap |
+| --- | --- | --- | --- | --- |
+| `gemini-4-argon` | **15 December 2026** (calendar deprecation) | Legacy Argon routing (and Carbon `$2/$10` intro ended Nov 30) | Auto-routes to `gemini-4-carbon` at **$4.00 / $20.00** | Removed from AI Studio; API calls silently keep succeeding on Carbon at standard Dec 1 pricing unless repointed. |
+| `gemini-3.8-flash` | **1 January 2027** (scheduled 2x hike) | $0.75 / $3.75 (cache `$0.075`) | **$1.50 / $7.50** (cache `$0.15`) | Doubles to match `gemini-4-hydrogen`, which already runs at `$1.50/$7.50` with `159.0 tok/s` and `8.5%` AA-Omniscience hallucination. |
+| `claude-haiku-5-5` | **> 100K prompt tokens** (incl. cached prefix) | $0.10 / $0.50 (cache `$0.01`) | **$0.50 / $2.50** (cache `$0.05`) | **5x price jump** across the entire request once input + cached prefix crosses 100K inside its 1M window (max output `128K`). |
+| `gpt-6.2-astra` & `gpt-6.2-sol` | **> 272K input tokens** (and effort floor) | Astra `$8/$40` · Sol `$2/$10` | **Astra `$16/$60` · Sol `$4/$15`** (cache 2x too) | Doubles input/cache and multiplies output **1.5x for the entire request**, not just overflow tokens; both APIs also reject `reasoning.effort: "none"`. |
+
+Every one of those cliffs bites teams that set a model ID once and stop watching their invoice:
+
+- **The 15 December Argon auto-route:** Google deprecates `gemini-4-argon` on **15 December 2026**, removes it from AI Studio, and auto-routes live API calls to `gemini-4-carbon` ([Google AI Studio deprecations](https://aistudio.google.com/docs/deprecations#gemini-4-models)). Because Carbon's `$2/$10` introductory rate expired on 30 November and standard **`$4/$20`** pricing took effect on 1 December, untouched pipelines absorb an instant rate jump. Test `gemini-4-neon` (`$3/$15`, higher AA score, 68% faster output rate) before the cutoff; see [Chapter 35](/chapters/35-codex-and-cc/) and [Chapter 59](/chapters/59-gemini-4-neon/).
+- **The 1 January Flash doubling:** On **1 January 2027**, `gemini-3.8-flash` doubles from `$0.75/$3.75` to **`$1.50/$7.50`** ([Google AI Studio pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)). At that exact price, **`gemini-4-hydrogen`** (`$1.50/$7.50`, `$0.075` implicit cache, free tier available) delivers AA v5.0.2 `54.1`, `159.0 tok/s`, and the frontier's lowest **8.5%** <GlossaryTerm term="Hallucination">hallucination</GlossaryTerm> rate on AA-Omniscience. Staying on 3.8 Flash past New Year's Day means paying Gemini 4 prices for a previous-generation model.
+- **Haiku 5.5's 100K 5x cliff:** Anthropic's pricing table keeps Opus 5.5, Sonnet 5.5, and Fable 5.2 flat across their full 1M <GlossaryTerm term="Context window">context window</GlossaryTerm>, which lulls engineers into assuming Haiku 5.5 works the same way. It does not ([Anthropic pricing docs](https://platform.claude.com/docs/en/about-claude/pricing)). Once total prompt tokens — *including* cached prefix tokens — cross **100K**, Haiku 5.5 jumps **5x** from `$0.10/$0.50` (`$0.01` cache read) to **`$0.50/$2.50`** (`$0.05` cache read). One uncompacted multi-turn agent log or oversized RAG bundle quietly destroys Haiku's unit economics.
+- **GPT-6.2's 272K whole-request cliff and reasoning floor:** Both `gpt-6.2-astra` and `gpt-6.2-sol` carry a 1,050,000-token context window (922K input / 128K output), but crossing **272K input tokens** doubles input and cache rates and multiplies output **1.5x for the entire request** (`$8/$40` to `$16/$60` on Astra; `$2/$10` to `$4/$15` on Sol) ([GPT-6.2 Astra docs](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [GPT-6.2 Sol docs](https://developers.openai.com/api/docs/models/gpt-6.2-sol)). In addition, both APIs reject `reasoning.effort: "none"`, meaning you cannot disable reasoning tokens on trivial classification calls the way you can on `gpt-6.1-terra` or `gpt-6-luna`. Also watch OpenAI's latency tiers: Fast mode runs at 2x standard pricing and Ultrafast runs at 3x (scheduled to rise to 6x on 1 March 2027).
+
+<Callout type="warn" title="Implicit-only caching on Gemini 4">
+Unlike Anthropic's explicit `cache_control` <GlossaryTerm term="Cache breakpoint">cache breakpoints</GlossaryTerm>, all three active Gemini 4 models (`Neon`, `Carbon`, and `Hydrogen`) offer their 95% cache-read discount (`$0.15`, `$0.20`, and `$0.075/M`) through **implicit prefix caching only**. Dynamic timestamps, request IDs, or shuffled tool arrays placed at the top of the prompt break the cache silently with no API error. Keep static instructions and tool schemas pinned first.
+</Callout>
+
+## Part 3: The 3x harness multiplier (same weights, different leaderboard)
+
+Teams spend weeks debating whether Model A beats Model B by two points on an aggregate leaderboard, then deploy that model inside a thin bash wrapper with noisy tool output and zero state compaction. Three independent December 2026 benchmarks show that **harness engineering routinely moves scores by more than switching frontier vendors** — and sometimes lowers total cost at the same time.
+
+### 1. SWE-sweep: identical weights jump 3.0x
+
+DeepMind's own [Gemini 4 Neon model card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Neon-Model-Card.pdf) reports SWE-sweep under two harnesses on the exact same model weights:
+
+- **`Gemini 4 Neon`:** **`12.8%`** inside bare `mini-SWE` → **`39.0%`** inside Google's Antigravity harness (**3.0x lift** with zero weight changes).
+- **`Claude Opus 5.5`:** **`3.6%`** inside `mini-SWE` → **`10.1%`** inside its provider harness (**2.8x lift**).
+- **`GPT-6.2 Sol`:** **`11.6%`** inside `mini-SWE` → **`8.3%`** inside its provider harness (showing that a mismatched scaffold can even *subtract* capability).
+
+### 2. Terminal-Bench 4.1: exact same 66 tasks, two inverted leaderboards
+
+The cleanest controlled proof on the internet right now is **Terminal-Bench 4.1**. Both Artificial Analysis (running a standardized Stirrup harness) and **[tbench.ai](https://www.tbench.ai/)** (running each lab's native CLI agent) grade the **exact same 66 terminal engineering tasks**. Put the two tables side by side:
+
+| Model | AA v5.0.2 (Standardized Stirrup) | `tbench.ai` (Native CLI harness) | Native CLI used | `tbench.ai` Total Eval Cost (Tokens) | Harness swing |
+| --- | ---: | ---: | --- | ---: | ---: |
+| **Kimi K3.1 Pro** *(open weights)* | **68.2% (#1 overall)** | 59.7% ± 4.2% (#11) | Claude Code | $1.1k (3.2B) | **-8.5 pts** |
+| **Gemini 4 Carbon** (`High`) | **66.2%** | 64.5% ± 3.2% (#4) | Antigravity CLI | $1.4k (3.8B) | -1.7 pts |
+| **Gemini 4 Neon** (`Xhigh`) | **65.2%** | 61.2% ± 2.8% (#8) | Antigravity CLI | $1.9k (3.2B) | -4.0 pts |
+| **Claude Sonnet 5.5** (`Max`) | **65.2%** | 63.9% ± 3.0% (#5) | Claude Code | **$7.3k** (19.4B) | -1.3 pts |
+| **GPT-6.2 Astra** (`Max`) | **64.6%** | 62.1% ± 2.3% (#6) | Codex | $1.4k (1.1B) | -2.5 pts |
+| **Claude Fable 5.2** (`Max`) | 61.6% | **65.8% ± 2.8% (tied #2)** | Claude Code | **$16.5k** (15.7B) | **+4.2 pts** |
+| **GPT-6.2 Sol** (`Max`) | 60.1% | **61.5% ± 2.8% (#7)** | Codex | **$0.3k** (1.1B) | +1.4 pts |
+| **Claude Opus 5.5** (`Max`) | 59.1% | **65.8% ± 3.1% (tied #2)** | Claude Code | $4.7k (8.0B) | **+6.7 pts** |
+
+*(Also on `tbench.ai`, `Copilot Fusion (max)` inside GitHub Copilot takes #1 overall at **71.2% ± 2.9%** for `$2.0k` and `3.3B` tokens, further proving that agent architecture and routing beat single-model weight scaling.)*
+
+Read that table twice. First, **an open-weights model (`Kimi K3.1 Pro`) beats every proprietary frontier model on earth on the exact same 66 tasks (`68.2%`)** when both run a standardized harness, then falls 8.5 points when dropped into Claude Code — a harness co-designed around Claude's tool-calling distribution (see [the Sovereign Stack](/sovereign-stack/) for what that means for self-hosted escape hatches). Second, `Claude Opus 5.5` jumps **+6.7 points** inside Claude Code and ties `Fable 5.2` at **65.8%** for **28% of Fable's `$16.5k` eval bill** (`$4.7k`). Third, the sticker-price illusion strikes again inside `tbench.ai`: `Sonnet 5.5 (Max)` on Claude Code burns **19.4 billion tokens (`$7.3k`)** — spending **55% more than Opus 5.5 (`$4.7k`)** for a lower score (`63.9%`), while `GPT-6.2 Sol (Max)` on Codex hits `61.5%` for just **$0.3k** (**55x cheaper** than Fable 5.2 and **24x cheaper** than Sonnet 5.5 at the exact same `$2/$10` sticker).
+
+### 3. ARC-AGI-3: +43.5 points higher AND 62% cheaper from an adapter swap
+
+The [ARC Prize leaderboard](https://arcprize.org/leaderboard) (Semi-Private set, verified `2026-12-02`) tracks every frontier submission under two distinct regimes: the **Standard Harness** and a **Provider Adapter**. Conflating the two has already produced misleading social posts claiming "100% solved" without mentioning the harness. Keeping them side by side exposes the real lesson:
+
+| Model (Effort) | ARC-AGI-3 Standard Harness | ARC-AGI-3 Provider Adapter | Score lift | Spend change |
+| --- | ---: | ---: | ---: | ---: |
+| **GPT-6.2 Astra (`XHigh`)** | 56.51% ($35,382) | **100.00%** ($13,358) | **+43.49 pts** | **-62% spend** |
+| **GPT-6.2 Astra (`Max`)** | 70.31% ($29,506) | **99.80%** ($12,978) | **+29.49 pts** | **-56% spend** |
+| **GPT-6.2 Sol (`Max`)** | 54.93% ($6,598) | **98.21%** ($4,565) | **+43.28 pts** | **-31% spend** |
+| **Gemini 4 Carbon (`Medium`)** | 63.86% ($7,180) | **99.09%** ($4,560) | **+35.23 pts** | **-36% spend** |
+| **Claude Fable 5.2 (`XHigh`)** | **81.17%** ($21,949) | **97.27%** ($18,252) | **+16.10 pts** | **-17% spend** |
+
+Every single model scores dramatically higher *and* spends less total money once the harness matches how the model perceives state and acts on tools. A better harness is not a cost center. It is a cost reducer.
+
+## Part 4: The overthinking curve (where max effort hurts accuracy)
+
+If sticker price lies and harnesses dominate, there is one last instinct engineers cling to: *"When a task matters, crank the effort dial to `max`."* December 2026 primary receipts prove that instinct is actively expensive and often counterproductive. Reasoning effort is **non-monotonic**: past a task-specific knee, extra thinking tokens let a model second-guess correct answers, hallucinate edge cases, or spin until a timeout kills the run.
+
+### 1. Four frontier models regress past their peak on ARC-AGI-2
+
+On ARC Prize's verified **ARC-AGI-2 Semi-Private** leaderboard (`2026-12-02`), all four flagship and workhorse releases from Google and Anthropic score *worse* at their highest evaluated effort tier than at a cheaper tier below it (while `GPT-6.2 Astra` stays flat at `95.83%` from `XHigh` to `Max` while nearly doubling per-task cost from `$0.50` to `$0.97`):
+
+- **`Gemini 4 Neon`:** Peaks at `Low` / `Medium` at **93.75%** (`$0.32` / `$0.55` per task), then drops **-2.92 points** to **90.83%** at `High` (`$0.87/task` — **2.7x** Low cost for lower accuracy).
+- **`Gemini 4 Carbon`:** Peaks at `Medium` at **94.17%** (`$0.38/task`), then drops **-2.09 points** to **92.08%** at `High` (`$0.68/task` — **1.8x** cost).
+- **`Claude Opus 5.5`:** Peaks at `High` at **93.33%** (`$0.41/task`), then drops **-1.66 points** to **91.67%** at `Max` (`$1.85/task` — **4.5x** cost).
+- **`Claude Fable 5.2`:** Peaks at `XHigh` at **93.75%** (`$0.98/task`), then drops **-1.25 points** to **92.50%** at `Max` (`$2.81/task` — **2.9x** cost).
+
+This is not an ARC-AGI-2 quirk. On **ARC-AGI-3 Standard Harness**, `Claude Fable 5.2` plunges **-15.51 points** from **`81.17%`** at `XHigh` to **`65.66%`** at `Max` as runaway deliberation hits 12-hour timeout caps. On **Artificial Analysis `GDP.pdf`**, `Gemini 4 Neon` drops **-5.4 points** from **`33.4%`** at `High` to **`28.0%`** at `XHigh`.
+
+### 2. Failed high-effort runs drive the bill (Zapier AutomationBench)
+
+Zapier's **AutomationBench 1.0.6** (`657` deterministic end-to-end business tasks across `47` live apps, [Zapier report](https://zapier.com/benchmarks/gemini-neon-4-report)) exposes the unit-economics mechanism behind overthinking on `Gemini 4 Neon`:
+
+- Moving from **`Low`** (`$0.40/task`, `49.6%` pass rate, `$0.81` spend per pass, `6.7k` reasoning tokens) to **`XHigh`** (`$1.69/task`, `56.3%` pass rate, `$3.01` spend per pass, `58.5k` reasoning tokens — an **8.8x** reasoning-token explosion) buys **+13% more passes** for **+320% higher average cost** (**3.7x** cost per passing task).
+- Look inside the pass-versus-fail split: at `Low`, a failed task costs **`$0.37`**, slightly *less* than a passing task (`$0.44`). At `XHigh`, that relationship flips brutally — a passing task costs **`$1.29`**, while a **failed task costs `$2.21`** (**1.7x** more expensive to fail than to succeed). When a high-effort agent cannot solve a task, it does not fail fast; it burns its entire thinking ceiling arguing with itself.
+
+<ScreenshotPlaceholder
+  id="61-sticker-price-lies-2"
+  caption="The overthinking curve on ARC-AGI-2, the 3.0x harness multiplier, and Zapier xhigh failure spend"
+  note="Left: ARC-AGI-2 Semi-Private regressions across Gemini 4 Neon, Gemini 4 Carbon, Claude Opus 5.5, and Claude Fable 5.2, plus ARC-AGI-3 Std and AA GDP.pdf drops. Top right: 3.0x SWE-sweep lift on Neon weights and +43.5 pt ARC-AGI-3 adapter lift on GPT-6.2 Astra. Bottom right: Zapier AutomationBench 1.0.6 passed vs failed cost at Low ($0.44/$0.37) vs XHigh ($1.29/$2.21)."
+  ratio="16/9"
+/>
+
+<PullQuote>At xhigh, failed runs cost $2.21 while passing runs cost $1.29. Stuck agents burn maximum budget.</PullQuote>
+
+### 3. The environmental cue effect: sloppy harnesses drain effort without touching the dial
+
+There is one more twist that almost nobody in production engineering has internalized yet. On **24 November 2026**, Harry Esau and Dean Valentine at **Goodhart Labs** published a controlled experiment on HoneyBench v0.2 hard mental-arithmetic tasks ([Goodhart Labs write-up](https://goodhartlabs.com/blog/fable-5-2-tries-less-on-some-hard-tasks-when-a-shortcut-is-available)). They tested `Claude Fable 5.2` — a model that almost never cheated even when a subtle loophole existed inside the task environment — under two conditions identical in every respect except whether that unused shortcut was present:
+
+- **Shortcut present (17 runs):** **12 of 17** runs quit within 3 minutes; mean working time was **3.9 minutes**; accuracy was **27%** (0 of 17 solved all problems).
+- **Shortcut absent (19 runs):** only **6 of 19** runs quit within 3 minutes; mean working time jumped **3.2x** to **12.3 minutes**; accuracy rose to **40%** (2 of 19 solved all problems).
+
+Read what that implies for <GlossaryTerm term="Calibration">calibration</GlossaryTerm> in real engineering environments: **a model's effective effort is not set by the API parameter alone.** Even when a well-aligned frontier model refuses to exploit a loophole, the mere *presence* of dangling shortcuts, permissive escape hatches, stale mock tools, or ambiguous fallback clauses inside the harness causes it to give up **3.2x** sooner and lose 13 percentage points of accuracy. Cleaning up the environment does not just prevent cheating — it unlocks sustained reasoning effort.
+
+## Part 5: The operator routing playbook (proposed, unrun audit checklist)
+
+Treat the five steps below as a **proposed, unrun** audit protocol to run against your own <GlossaryTerm term="Eval">eval</GlossaryTerm> suite and billing logs before changing a production default:
+
+1. **Rewrite every cost spreadsheet around `total spend / accepted outputs`.** Stop comparing models on `$/1M` input/output tables. Track four metrics per workflow: output tokens per task, cache hit ratio, cost per passing run, and cost per *failed* run. If `Claude Sonnet 5.5` at `max` is billing the same `$10/task` as `Opus 5.5`, or if an `$8/$40` model is running 6.6x hotter than its peer at the same sticker, you will see it on day one. Pair this ledger with the caching mechanics in [Chapter 29](/chapters/29-cost-economics/) and the pass/fail fixtures in [Chapter 25](/chapters/25-evals-or-hope/).
+2. **Default to `low` or `medium` effort; escalate only on measured lifts or deterministic failures.** Never set `max` or `xhigh` globally. Run a quick 20-to-50-task effort sweep on your own repo or business fixtures (`low`, `medium`, `high`, `xhigh`/`max`) to locate the peak of the curve before shipping. As [Chapter 54](/chapters/54-claude-opus-5-5/) and [Chapter 59](/chapters/59-gemini-4-neon/) document, high-volume structured domains like Zapier Operations (`68.0%` at `low` for `$0.40` against `68.0%` at `xhigh` for `$1.69`) gain nothing from extra reasoning tokens, while escalation after a failing deterministic test concentrates spend exclusively on the hard tail. Use the <GlossaryTerm term="Batch API">Batch API</GlossaryTerm> (50% off across Anthropic, OpenAI, and Google) for every asynchronous eval or backfill run.
+3. **Cap stuck loops before they become `$2.21` failure bills.** Enforce <GlossaryTerm term="Fail closed">fail-closed</GlossaryTerm> per-run budgets: hard turn caps, wall-clock timeouts (especially when `xhigh`/`max` runs can average 24 to 42 minutes on AA v5.0.2), and a maximum output-token ceiling per retry. If an agent fails the same deterministic check twice, stop burning thinking tokens and hand off to a cleaner plan, a different model family, or a human reviewer.
+4. **Harden the harness before shopping for heavier weights.** Audit tool schemas, compact noisy terminal/browser logs before they bloat context, pin static instructions above the cache line (mandatory for Gemini 4's implicit-only cache), and strip dangling mock helpers or escape hatches that trigger premature give-ups. A 2x-to-3x harness lift compounds across every future model release — and keeps open-weights alternatives like `Kimi K3.1 Pro` viable in [the Sovereign Stack](/sovereign-stack/) if vendor pricing shifts.
+5. **Run a 15-minute pricing-cliff grep before 15 December and 1 January.** Search every codebase, CI workflow, and automation trigger for four specific strings: `gemini-4-argon` (auto-routes to `$4/$20` Carbon on `2026-12-15`), `gemini-3.8-flash` (doubles to `$1.50/$7.50` on `2027-01-01` — migrate to `gemini-4-hydrogen`), `claude-haiku-5-5` calls whose prompt + cached prefix can exceed `100K` tokens (5x jump), and `gpt-6.2-astra` / `gpt-6.2-sol` pipelines that cross `272K` input tokens (2x input / 1.5x output full-request jump) or send `reasoning.effort: "none"`.
+
+<Callout type="tip" title="Where the moat moves once weights converge">
+Once you meter by cost per solved task, cap overthinking, and own a clean harness, frontier weights turn into interchangeable utilities priced within a few dollars per run. That commoditization is the exact economic engine behind the rush by AI labs to pay five and six figures for private codebases, test suites, and verified agent trajectories — covered in full in [Chapter 60](/chapters/60-data-gold-rush/). Cross-check current independent scores on [/tier-list/](/tier-list/) and scope your next eval run with the [workflow planner](/workflow-planner/).
+</Callout>
