@@ -1,0 +1,58 @@
+name: Freshness watch (weekly — cliffs, stale numbers, and upstream benchmark drift)
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: freshness-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '26'
+      - name: Run freshness & deprecation-cliff checks
+        run: |
+          node scripts/check-freshness-watch.mjs --out freshness-report.md --json freshness-report.json
+          cat freshness-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update rolling freshness-watch issue when alerts exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          HAS_ALERTS=$(node -e 'console.log(JSON.parse(require("node:fs").readFileSync("freshness-report.json","utf8")).hasAlerts)')
+          if [ "$HAS_ALERTS" != "true" ]; then
+            echo "No freshness alerts — skipping issue update."
+            exit 0
+          fi
+
+          gh label create "freshness-watch" --description "Automated weekly playbook freshness & deprecation alerts" --color "FF6B2C" --force || true
+
+          EXISTING=$(gh issue list --label "freshness-watch" --state open --limit 1 --json number -q '.[0].number // ""')
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body-file freshness-report.md
+            echo "Updated rolling freshness-watch issue #$EXISTING"
+          else
+            gh issue create \
+              --title "[Freshness Watch] Playbook cliffs, stale numbers & benchmark drift" \
+              --label "freshness-watch" \
+              --body-file freshness-report.md
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: freshness-watch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            freshness-report.md
+            freshness-report.json
+          retention-days: 30

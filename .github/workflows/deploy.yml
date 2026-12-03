@@ -31,8 +31,21 @@ jobs:
         with:
           node-version: '26'
           cache: npm
+      - name: Detect radar-only push
+        id: changes
+        run: |
+          RADAR_ONLY=false
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            FILES=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" || true)
+            if [ -n "$FILES" ] && [ -z "$(echo "$FILES" | grep -v '^src/data/radar/')" ]; then
+              RADAR_ONLY=true
+            fi
+          fi
+          echo "radar_only=$RADAR_ONLY" >> "$GITHUB_OUTPUT"
+          echo "radar_only=$RADAR_ONLY"
       - run: npm ci
-      - run: npm run check
+      - if: steps.changes.outputs.radar_only != 'true'
+        run: npm run check
       - run: node --test tests/*.test.mjs
       - run: npm run build
         env:

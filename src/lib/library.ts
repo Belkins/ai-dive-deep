@@ -31,6 +31,26 @@ export const LEARNING_PATHS = [
     outcome: 'An adoption pilot with ownership, a cost model, and a measurable quality bar.',
     slugs: ['26-team-adoption', '29-cost-economics', '28-failure-receipts', '47-measurement-layer'],
   },
+  {
+    id: 'post-ai-crypto', title: 'Post-AI Cryptography in 60 Minutes',
+    outcome: 'Audit 256-bit ECC exposure, flip edge TLS and OpenSSH to hybrid post-quantum, and lock key blast radius.',
+    slugs: ['09-dont-get-owned', '15-permissions', '62-post-ai-cryptography'],
+  },
+  {
+    id: 'cut-ai-bill', title: 'Cut Your AI Bill by 5x',
+    outcome: 'Close prompt-cache leaks, route high-frequency work onto Gemini 4 Neon, and price tasks by reasoning bill instead of sticker rate.',
+    slugs: ['29-cost-economics', '59-gemini-4-neon', '61-sticker-price-lies'],
+  },
+  {
+    id: 'openai-dots-atlas', title: 'OpenAI Dots (Atlas) Operating System',
+    outcome: 'Pair an always-on cloud personal agent with local Codex verification loops, Slack draft handoffs, and daily briefings.',
+    slugs: ['42-codex-on-a-loop', '43-codex-saviour', '63-openai-dots-atlas'],
+  },
+  {
+    id: 'swarm-data-gold-rush', title: 'Swarm Shipping and The Data Gold Rush',
+    outcome: 'Coordinate parallel build swarms without merging slop and structure private operational archives that pass diligence.',
+    slugs: ['06-the-swarm', '58-conductor-never-codes', '60-data-gold-rush'],
+  },
 ] as const;
 
 export const LIBRARY_RESOURCES: LibraryItem[] = [

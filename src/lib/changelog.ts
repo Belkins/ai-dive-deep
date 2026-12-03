@@ -16,11 +16,28 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    edition: 'Edition 27',
+    date: '2026-12-03',
+    tagline: 'Four December 2026 sprint tracks in /library/, 1-click watermarked PNG export on SVG figures, machine-readable /benchmarks.json and /deprecations.json AEO endpoints, Ch 62 open-source PQC companions, and weekly self-healing freshness CI.',
+    bannerText: 'Edition 27: Dec 2026 sprint tracks, SVG PNG export, and /benchmarks.json + /deprecations.json.',
+    bannerHref: '/library/',
+    shipped: [
+      'Added four December 2026 sprint tracks to src/lib/library.ts (Post-AI Cryptography in 60 Minutes, Cut Your AI Bill by 5x, OpenAI Dots Operating System, Swarm Shipping and The Data Gold Rush), fixed stale "Forty-six chapters" on /about/ to derive live from CHAPTERS.length, and refreshed Chapter 2 token math to December 2026 Claude Sonnet 5.5 ($2/M -> 60B fresh input tokens).',
+      'Added a standalone open-source verification companion callout in Chapter 62 linking to PQCheck (live TLS 1.3 X25519MLKEM768 + SSH prober) and ZeroCBOM (zero-egress local CBOM CLI + MCP server), plus keyboard-accessible Download PNG (1600x900 canvas with subtle site watermark) and Copy link controls on every chapter SVG figure and per-page newsletter UTM attribution.',
+      'Shipped machine-readable /benchmarks.json (MODEL_RELEASES, AA v5.0.2 with full attribution and terms, LMArena, MODEL_TIERS) and /deprecations.json (gemini-4-argon Dec 15, gemini-3.8-flash Jan 1, CNSA 2.0 Jan 1, OpenAI Dots Enterprise Jan 14), linked in /llms.txt.',
+      'Added weekly freshness-watch.yml CI (cliff calendar, stale-numbers check, and Hugging Face lmarena-ai/leaderboard-dataset drift monitor opening one rolling issue) plus a Radar-only fast path in deploy.yml skipping astro check on pure src/data/radar/ pushes.',
+    ],
+    receipts: [
+      { label: 'Learning paths', value: '8 outcome tracks in /library/ (4 core + 4 Dec 2026 sprint tracks)' },
+      { label: 'AEO JSON feeds', value: '/benchmarks.json + /deprecations.json linked from /llms.txt' },
+      { label: 'Self-healing CI', value: 'freshness-watch.yml weekly + deploy.yml Radar-only fast path' },
+    ],
+  },
+
+  {
     edition: 'Edition 26',
     date: '2026-12-03',
     tagline: 'Refreshed Vlad\'s model tier list for December 2026: Claude Fable 5.2, GPT-6.2 Astra, and Gemini 4 Neon join Opus 5.5 in SSS, with Gemini 4 graduating out of the legacy Flash row.',
-    bannerText: 'Edition 26: Dec 3 model tier refresh puts Fable 5.2, GPT-6.2 Astra, and Neon in SSS.',
-    bannerHref: '/tier-list/',
     shipped: [
       'Updated src/lib/model-tiers.ts (MODEL_TIERS_UPDATED = 2026-12-03) from the 2026-09-28 baseline using verified Dec 2–3 Artificial Analysis v5.0.2, Arena, Epoch ECI, and per-task cost receipts alongside active Gemini 4 Neon, Claude, and GPT-6.2 workflows.',
       'New placements: SSS adds Claude Fable 5.2, GPT-6.2 Astra, and Gemini 4 Neon alongside Opus 5.5; SS adds Gemini 4 Carbon, GPT-6.2 Sol, and Claude Sonnet 5.5 alongside GPT-6 Astra; S adds Gemini 4 Hydrogen and top open-weights Kimi K3.1 Pro alongside Fable 5.1 and GPT-6 Sol; A adds Qwen4 Max, Claude Haiku 5.5, and Muse Wonder while preserving existing history.',

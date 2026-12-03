@@ -104,6 +104,13 @@ openssl s_client -connect yourdomain.com:443 -servername yourdomain.com \
 
 Look for `Negotiated TLS1.3 group: X25519MLKEM768`. If the second command fails with a handshake error, your edge is still serving classical-only key exchange.
 
+<Callout type="tip" title="Two free open-source verification companions">
+To run these checks across your public edge and source repos in under five minutes:
+
+- **[PQCheck](https://pqcheck.vercel.app)** — live TLS 1.3 `X25519MLKEM768` and SSH `:22` prober plus a live Top-114 SaaS PQC Index (zero signup; grades hybrid key exchange, leaf certificate key algorithm against the December 2 NSA inventory rules, HSTS, and detected edge provider).
+- **[ZeroCBOM](https://github.com/Belkins/zerocbom)** — zero-dependency, zero-egress local repository CBOM CLI, GitHub Action, and stdio MCP server that scans code and IaC locally and emits CycloneDX 1.7 and SARIF 2.1.0 without sending source code off your machine.
+</Callout>
+
 #### 2. Enable `X25519MLKEM768` across your edge and reverse proxies
 - **Cloudflare:** Enabled by default on TLS 1.3 edge zones, with Automatic Key Exchange handling origin connections. Verify live share under `HTTP Traffic Analytics -> TLS Key Exchange groups`.
 - **AWS ALB / NLB and CloudFront (watch the IaC trap):** CloudFront supports `X25519MLKEM768` and `SecP256r1MLKEM768` on TLS 1.3 viewer connections. On AWS ALB, the web console defaults new HTTPS listeners to **`ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`** (FIPS variant: `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`). The trap: **AWS CLI, CloudFormation, CDK, and Terraform still default to legacy non-PQ `ELBSecurityPolicy-2016-08`** unless you explicitly set `SslPolicy`. Audit every IaC listener today and pin the `PQ-2025-09` policy.

@@ -4,6 +4,7 @@ import { AA_SNAPSHOT, AA_INDEX_VERSION, OPUS5_EFFORT_CAPTURED } from '@/lib/arti
 import { LMARENA_SNAPSHOT } from '@/lib/lmarena';
 import { MODEL_RELEASES_CHECKED } from '@/lib/model-releases';
 import { MODEL_TIERS_UPDATED } from '@/lib/model-tiers';
+import { LEARNING_PATHS } from '@/lib/library';
 import { CONTENT_LICENSE_URL, LICENSE_STATEMENT } from '@/lib/license';
 
 const SITE = 'https://dive.vladyslavpodoliako.com';
@@ -29,13 +30,15 @@ export const GET: APIRoute = async () => {
   lines.push('');
   lines.push('Quote freely. Link the chapter URL, not the homepage.');
   lines.push(`Machine-readable index with TL;DR + pull-quote per chapter: ${SITE}/chapters.json`);
+  lines.push(`Machine-readable frontier benchmarks, release rates, Arena boards, AA v5.0.2 & operator tiers: ${SITE}/benchmarks.json`);
+  lines.push(`Machine-readable upcoming model deprecations, pricing changes & compliance cliffs: ${SITE}/deprecations.json`);
   lines.push('');
   // Any non-radar sitemap page missing from this list is appended at build time by
   // llmsSiteMap() in astro.config.mjs, with its own title and meta description.
   lines.push('## Site map');
   lines.push('');
   lines.push(`- [Root](${SITE}/) — the field manual entry point`);
-  lines.push(`- [Library](${SITE}/library/) — searchable chapters, selected guides and tools, plus four outcome-based learning paths`);
+  lines.push(`- [Library](${SITE}/library/) — searchable chapters, selected guides and tools, plus ${LEARNING_PATHS.length} outcome-based learning paths (including four December 2026 sprint tracks)`);
   lines.push(`- [Workflow planner](${SITE}/workflow-planner/) — local, deterministic specification builder with inputs, approval boundaries, acceptance tests and Markdown export; it does not execute workflows`);
   lines.push(`- [AI SOP library](${SITE}/sops/) — six untested department procedure templates (sales, marketing, operations, customer success, recruiting interview questions, bounded AI agent trials) with approval roles, stop and recovery rules, a planner preset each and Markdown downloads; every step, check and acceptance test is marked not run`);
   lines.push(`- [How to read](${SITE}/how-to-read/) — the prologue`);

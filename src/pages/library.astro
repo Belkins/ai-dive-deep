@@ -4,7 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import CommandPaletteMount from '@/components/CommandPaletteMount.astro';
 import LearningPaths from '@/components/LearningPaths.astro';
 import { CHAPTERS, SECTIONS } from '@/lib/chapters';
-import { LIBRARY_RESOURCES, type LibraryItem } from '@/lib/library';
+import { LEARNING_PATHS, LIBRARY_RESOURCES, type LibraryItem } from '@/lib/library';
 import { toPlainText } from '@/lib/seo';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const chapters = await getCollection('chapters', entry => !entry.data.draft);
@@ -28,7 +28,7 @@ const topics = [...new Set(items.flatMap(item => item.topics))].sort();
       <a href={`${base}/workflow-planner/`} class="planner-link">Turn a task into a workflow specification <span aria-hidden="true">&rarr;</span></a>
     </header>
     <details id="library-paths">
-      <summary>Choose an outcome: four learning paths</summary>
+      <summary>Choose an outcome: {LEARNING_PATHS.length} learning paths</summary>
       <LearningPaths />
     </details>
     <section id="browse" aria-labelledby="browse-title" class="browse">
