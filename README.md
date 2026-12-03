@@ -4,11 +4,11 @@
 
 ### A field manual
 
-**A 61-chapter operator field manual where every artifact is live, clickable, and forwardable — and the repo runs the discipline the book teaches.**
+**A 62-chapter operator field manual where every artifact is live, clickable, and forwardable — and the repo runs the discipline the book teaches.**
 
 ### → [**Read it: dive.vladyslavpodoliako.com**](https://dive.vladyslavpodoliako.com) ←
 
-[![Edition](https://img.shields.io/badge/edition-22-FF6B2C?style=flat-square)](https://dive.vladyslavpodoliako.com/changelog/) &nbsp;
+[![Edition](https://img.shields.io/badge/edition-23-FF6B2C?style=flat-square)](https://dive.vladyslavpodoliako.com/changelog/) &nbsp;
 [![Live](https://img.shields.io/badge/site-live-22D3A0?style=flat-square)](https://dive.vladyslavpodoliako.com) &nbsp;
 [![License: code MIT, content CC BY-NC-SA 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--NC--SA-71717A?style=flat-square)](#license)
 
@@ -39,7 +39,7 @@ The repo is how it's built. The site is what it IS.
 
 | Surface | What's there | Live link |
 |---|---|---|
-| **All 61 chapters** | The whole book, MDX-rendered, with TL;DRs, glossary tooltips, and the receipts behind every claim | [`/sections`](https://dive.vladyslavpodoliako.com/sections/) |
+| **All 62 chapters** | The whole book, MDX-rendered, with TL;DRs, glossary tooltips, and the receipts behind every claim | [`/sections`](https://dive.vladyslavpodoliako.com/sections/) |
 | **Radar** | A self-updating index of what's moving through the AI ecosystem, ranked by lead time — recomputed hourly by a cron pipeline, receipts on every row | [`/radar`](https://dive.vladyslavpodoliako.com/radar/) |
 | **Agent workflow** | The queue that feeds the swarm: boards, issue discipline, three slash commands, six path-routed review agents — the system this very repo runs on | [`/agent-workflow`](https://dive.vladyslavpodoliako.com/agent-workflow/) |
 | **Fleet paint** | Six agents, six identical black windows — statusline, OSC escape codes, and a watcher that colors every terminal by project | [`/terminal-setup`](https://dive.vladyslavpodoliako.com/terminal-setup/) |
@@ -89,12 +89,12 @@ operating discipline the chapters describe:
 
 ## What's in this repo (the receipts)
 
-- **61 chapters** in `src/content/chapters/*.mdx`
+- **62 chapters** in `src/content/chapters/*.mdx`
 - **32 React/Astro widgets** in `src/widgets/` (Arena leaderboard, AA economics panel, sortable tier list, command palette, token-burn calculator, swarm visualizer, tokenizer lab, …)
 - **50+ standalone pages** in `src/pages/` — the surfaces above plus the journey, day zero, questions, showcase, vault starter, weekend builds, swarms, and more
 - **108 glossary terms** in `src/lib/glossary.ts` · **15 dated research notes** in `src/lib/research-notes.ts`
 - **4 embedded interactive artifacts** in `public/artifacts/` — single-file, self-contained, sandboxed-iframe-embedded
-- **51 shipped editions** in `src/lib/changelog.ts`, each with receipts
+- **52 shipped editions** in `src/lib/changelog.ts`, each with receipts
 
 ---
 

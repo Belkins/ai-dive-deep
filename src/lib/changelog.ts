@@ -16,11 +16,28 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    edition: 'Edition 23',
+    date: '2026-12-03',
+    tagline: 'Chapter 62 on Post-AI Cryptography: why the NSA flagged 256-bit curves, why Sunday\'s Ed25519 swap backfired, and the 60-minute operator runbook.',
+    bannerText: 'Ch 62 Post-AI Cryptography: why the NSA flagged 256-bit curves and the 60-minute fix.',
+    bannerHref: '/chapters/62-post-ai-cryptography/',
+    shipped: [
+      'Chapter 62: Post-AI Cryptography. Decodes the 72-hour chain from Anthropic\'s 541-page theoretical lattice papers to the December 2 NSA/ONCD/CISA immediate PQC advisory and the December 3 eight-company joint statement (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle).',
+      'Explains the 256-bit elliptic-curve inversion (why P-256, X25519, Ed25519, and BLS12-381 are flagged while RFC 10024 hybrid X25519MLKEM768 is blessed and RSA 3072 / P-384 serve as interim stopgaps) plus why Omer Goldzweig\'s reduced-round 38-step SHA-256 paper is distinct from full SHA-256.',
+      'Three-horizon operator runbook with concrete commands: Today (30 to 60 min hybrid TLS on Cloudflare/AWS ALB/NGINX OpenSSL 3.5/Caddy, OpenSSH 10.6 mlkem768x25519-sha256 and mldsa44-ed25519, WireGuard 256-bit PSKs), This Week (6-surface CBOM and data shelf-life audit), and This Quarter (FIPS 203/204/205, ACME automation, vendor audit).',
+      'Two 1600x900 dark editorial SVG figures (The 72-hour cryptography inversion and The three-horizon post-AI crypto playbook), OG share card, Command Palette synonyms, and homepage discovery wiring (62 chapters, 141 visual figures).',
+    ],
+    receipts: [
+      { label: 'Chapters', value: '62 (added Ch 62: Post-AI Cryptography in Part IV)' },
+      { label: 'New editorial figures', value: '2 SVG charts (1600x900 dark editorial)' },
+      { label: 'Compliance horizon noted', value: 'CNSA 2.0 Jan 1, 2027 new-acquisition milestone' },
+    ],
+  },
+
+  {
     edition: 'Edition 22',
     date: '2026-12-03',
     tagline: 'Chapter 60 on The Data Gold Rush, Chapter 61 on Sticker Price Lies and the overthinking curve, four new editorial SVG charts, and the December 3 post-quantum research note.',
-    bannerText: 'Ch 61 Sticker Price Lies, Ch 60 The Data Gold Rush, and Dec 3 Post-Quantum Hygiene.',
-    bannerHref: '/chapters/61-sticker-price-lies/',
     shipped: [
       'Chapter 60: The Data Gold Rush. 107 public AI data deals (28 priced, $1.2B third-party public-market floor across 24 licenses and sales, 37-to-21 live-access flip since January 2025), Q4 2026 Rightmark Price Index (50 indicative ranges across 36 sources, not offers), Repo Check v2.5.1 and Rightmark MCP zero-egress custody, five archive disqualifiers, five engineering habits that pay twice, and two editorial SVG charts.',
       'Chapter 61: Sticker Price Lies. 6.6x ($8/$40) and 9.9x ($2/$10) task-cost dispersion at identical API sticker rates on Artificial Analysis v5.0.2, four December and January pricing cliffs (gemini-4-argon deprecation, gemini-3.8-flash 2x hike, Haiku 5.5 >100K, GPT-6.2 >272K), 3.0x SWE-sweep and Terminal-Bench 4.1 / ARC-AGI-3 harness multipliers, overthinking accuracy drops on four frontier models plus Goodhart Labs HoneyBench v0.2, and two editorial SVG charts.',

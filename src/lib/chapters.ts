@@ -68,6 +68,7 @@ export const CHAPTERS: ChapterMeta[] = [
   { number: 59, slug: '59-gemini-4-neon', title: 'Gemini 4 Neon for Real Work', subtitle: 'Where the $3/$15 workhorse beats bigger models, where xhigh burns money, and how Neon plans for Hydrogen.' },
   { number: 60, slug: '60-data-gold-rush', title: 'The Data Gold Rush', subtitle: 'AI labs have read the public internet. Now they pay for private work history, and most archives fail diligence.' },
   { number: 61, slug: '61-sticker-price-lies', title: 'Sticker Price Lies', subtitle: 'Same API sticker, 9.9x different bills, 3x harness swings, and where max effort lowers accuracy.' },
+  { number: 62, slug: '62-post-ai-cryptography', title: 'Post-AI Cryptography', subtitle: "Why the NSA flagged 256-bit curves, why Sunday's Ed25519 swap backfired, and the 60-minute fix." },
 ];
 
 // Narrative parts — the journey shape. Different from SECTIONS (which is by topic).
@@ -101,7 +102,7 @@ export const PARTS: { key: PartKey; label: string; tagline: string; intro: strin
     label: 'Part IV — Policy and Discipline',
     tagline: 'Hooks turn ad-hoc prompting into policy. Permissions turn speed into safety.',
     intro: "Don't get owned. Don't skip the gates. Don't let the agent off the leash on your main machine. This part is the one most operators skim and most postmortems start with.",
-    slugs: ['09-dont-get-owned', '15-permissions', '16-hooks-subagents', '57-claude-code-mods', '37-context-files'],
+    slugs: ['09-dont-get-owned', '62-post-ai-cryptography', '15-permissions', '16-hooks-subagents', '57-claude-code-mods', '37-context-files'],
   },
   {
     key: 'V',
@@ -147,7 +148,7 @@ export const SECTIONS: { key: SectionKey; label: string; description: string; sl
     key: 'security',
     label: 'Security',
     description: "Don't get owned. Permissions. Sandboxes. The 11-minute leak. Real failures with receipts.",
-    slugs: ['09-dont-get-owned', '15-permissions', '28-failure-receipts', '60-data-gold-rush'],
+    slugs: ['09-dont-get-owned', '62-post-ai-cryptography', '15-permissions', '28-failure-receipts', '60-data-gold-rush'],
   },
   {
     key: 'agents',
@@ -159,7 +160,7 @@ export const SECTIONS: { key: SectionKey; label: string; description: string; sl
     key: 'building',
     label: 'Building Products',
     description: "From Saturday idea to deployed URL. Six stages. Cron. Headless. Vibe coding. The bill, demystified.",
-    slugs: ['31-stages', '07-cron', '18-headless-ci', '19-build-products', '23-vibe-coding', '25-evals-or-hope', '29-cost-economics', '61-sticker-price-lies', '30-sdk-direct', '41-send-the-link', '45-app-store-no-swift', '46-designing-with-ai', '47-measurement-layer', '48-traffic-graph-that-lies', '52-what-agents-cant-see', '53-first-real-caller', '58-conductor-never-codes'],
+    slugs: ['31-stages', '07-cron', '18-headless-ci', '19-build-products', '23-vibe-coding', '25-evals-or-hope', '29-cost-economics', '61-sticker-price-lies', '30-sdk-direct', '41-send-the-link', '45-app-store-no-swift', '46-designing-with-ai', '47-measurement-layer', '48-traffic-graph-that-lies', '52-what-agents-cant-see', '53-first-real-caller', '58-conductor-never-codes', '62-post-ai-cryptography'],
   },
   {
     key: 'resources',
