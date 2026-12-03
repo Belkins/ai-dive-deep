@@ -14,6 +14,7 @@ import Callout from '@/components/Callout.astro';
 import PullQuote from '@/components/PullQuote.astro';
 import ScreenshotPlaceholder from '@/components/ScreenshotPlaceholder.astro';
 import GlossaryTerm from '@/components/GlossaryTooltip.astro';
+import ModelEffortRouter from '@/widgets/ModelEffortRouter.tsx';
 
 Google shipped Gemini 4 Neon on 18 November 2026 as the middle model in its Gemini 4 family, between Hydrogen and Carbon. Within a week, independent boards showed it outscoring Carbon on composite intelligence while running faster and costing less per finished task. That flip is the story of late 2026: the default workhorse now carries flagship judgment, which turns model selection from a sticker-price question into a question of effort dials, harnesses, and which domains still fail unattended.
 
@@ -108,6 +109,8 @@ The domain breakdown inside Zapier's data is the real operator guide:
 | HR (120 tasks) | 34.2% | 35.8% | **37.5%** | 35.0% | Keep human-in-the-loop; trails GPT-6.2 Astra by 5.8 pts |
 
 Consider the weekly math on a hypothetical 500-task Operations workflow (illustrative arithmetic from Zapier's list-price estimates, not measured production billing): running every task on Neon `xhigh` (`$1.69`) or Carbon (`$1.94`) comes to `$845` to `$970` a week; routing Operations to Neon `low` (`$0.40`) lands at `$200` a week with the identical **68.0%** pass rate, reserving higher effort strictly for failed assertions.
+
+<ModelEffortRouter client:visible />
 
 ### 5. Cyber defense loops and zero-asset rapid prototyping
 

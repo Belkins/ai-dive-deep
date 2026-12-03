@@ -1,0 +1,56 @@
+name: ZeroCBOM Post-Quantum Audit
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'src/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+concurrency:
+  group: zerocbom-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cbom-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      - name: Run ZeroCBOM locally (zero egress)
+        id: zerocbom
+        uses: Belkins/zerocbom@a5a43708b1b0d17eb3039e502a98366122186fd3 # v0.2.0
+        with:
+          path: '.'
+          fail-on: 'none'
+          sarif-output: 'zerocbom.sarif'
+          cbom-output: 'cbom-cyclonedx-1.7.json'
+          numbers-only-cbom: 'true'
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@45775bd8235c68ba998cffa5171334d58593da47 # v3
+        with:
+          sarif_file: ${{ steps.zerocbom.outputs.sarif-path }}
+
+      - name: Upload CycloneDX 1.7 CBOM artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: zerocbom-cyclonedx-1.7
+          path: ${{ steps.zerocbom.outputs.cbom-path }}
+          retention-days: 30

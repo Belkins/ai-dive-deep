@@ -8,7 +8,7 @@
 
 ### → [**Read it: dive.vladyslavpodoliako.com**](https://dive.vladyslavpodoliako.com) ←
 
-[![Edition](https://img.shields.io/badge/edition-27-FF6B2C?style=flat-square)](https://dive.vladyslavpodoliako.com/changelog/) &nbsp;
+[![Edition](https://img.shields.io/badge/edition-28-FF6B2C?style=flat-square)](https://dive.vladyslavpodoliako.com/changelog/) &nbsp;
 [![Live](https://img.shields.io/badge/site-live-22D3A0?style=flat-square)](https://dive.vladyslavpodoliako.com) &nbsp;
 [![License: code MIT, content CC BY-NC-SA 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--NC--SA-71717A?style=flat-square)](#license)
 
@@ -90,11 +90,11 @@ operating discipline the chapters describe:
 ## What's in this repo (the receipts)
 
 - **63 chapters** in `src/content/chapters/*.mdx`
-- **32 React/Astro widgets** in `src/widgets/` (Arena leaderboard, AA economics panel, sortable tier list, command palette, token-burn calculator, swarm visualizer, tokenizer lab, …)
+- **34 React/Astro widgets** in `src/widgets/` (Arena leaderboard, AA economics panel, sortable tier list, command palette, token-burn calculator, model effort router, data value estimator, swarm visualizer, tokenizer lab, …)
 - **50+ standalone pages** in `src/pages/` — the surfaces above plus the journey, day zero, questions, showcase, vault starter, weekend builds, swarms, and more
 - **108 glossary terms** in `src/lib/glossary.ts` · **15 dated research notes** in `src/lib/research-notes.ts`
 - **4 embedded interactive artifacts** in `public/artifacts/` — single-file, self-contained, sandboxed-iframe-embedded
-- **56 shipped editions** in `src/lib/changelog.ts`, each with receipts
+- **57 shipped editions** in `src/lib/changelog.ts`, each with receipts
 
 ---
 

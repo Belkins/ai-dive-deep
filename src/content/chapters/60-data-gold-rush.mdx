@@ -14,6 +14,7 @@ import Callout from '@/components/Callout.astro';
 import PullQuote from '@/components/PullQuote.astro';
 import ScreenshotPlaceholder from '@/components/ScreenshotPlaceholder.astro';
 import GlossaryTerm from '@/components/GlossaryTooltip.astro';
+import DataValueEstimator from '@/widgets/DataValueEstimator.tsx';
 
 Frontier models have already absorbed the public internet, and late-2026 benchmarks show three labs clustering within a few points of each other while per-task inference prices keep dropping. When model weights converge, the scarce input moves downstream into private work history: the git commits, bug-fix diffs, regression tests, support threads, operational archives, and multi-step agent runs that companies routinely squash or delete.
 
@@ -77,6 +78,8 @@ Rightmark's **Q4 2026 [Price Index](https://rightmark.ai/price-index/)** (update
 | Complete shipped game | `$10,000 to $50,000` non-exclusive; `$40,000 to $200,000` 24-month exclusive | Low | Rightmark estimate, Q4 2026 |
 
 *Boundary note: Every row above is an **indicative estimate, not an offer**. Actual deal pricing depends on rights clearance, data structure, redaction scope, and live buyer demand, and code licensing typically runs about 4 to 10 months from submission to first payment.*
+
+<DataValueEstimator client:visible />
 
 Read the top four rows together and notice the operator spread. A bare private repository with thin history sits in the `$150 to $1,500` standing-rate band. A repository that actually builds cleanly, runs green tests, and preserves real bug-fix diffs jumps into the `$10,000 to $100,000+` task-grade band (Low confidence because public per-repo comparables are scarce, yet aligned with Epoch AI's `$200 to $2,000` per real-code training task). Even the multi-step runs your coding agents generate every week now carry a dedicated Q4 category: `$5 to $100` per trajectory.
 

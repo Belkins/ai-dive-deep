@@ -16,11 +16,27 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    edition: 'Edition 28',
+    date: '2026-12-03',
+    tagline: 'Two new interactive operator widgets: ModelEffortRouter in Chapter 59 (63 workload x context x goal routes with Overthinking Guard) and DataValueEstimator in Chapter 60 (Q4 2026 Price Index ranges with hard diligence gates), plus SHA-pinned ZeroCBOM CI dogfooding.',
+    bannerText: 'Edition 28: interactive Model + Effort Router (Ch 59) and Data Value Estimator (Ch 60).',
+    bannerHref: '/chapters/59-gemini-4-neon/',
+    shipped: [
+      'Shipped ModelEffortRouter.tsx embedded in Chapter 59 directly below the Zapier Operations effort-dial matrix: 7 workloads x 3 context bands x 3 optimization goals (63 routes) grounded in live MODEL_RELEASES and AA v5.0.2 data, complete with Overthinking Guard, 100K Haiku / 272K GPT-6.2 pricing cliff alerts, orchestrator splits, and 1-click Copy Routing Rule.',
+      'Shipped standalone zero-egress DataValueEstimator.tsx embedded in Chapter 60 directly below the Q4 2026 Price Index table: 8 verified index categories (50 prices / 36 sources, CC BY 4.0), unit count controls, 5 diligence reality toggles with hard "$0 until remediated" IP-title and PII/secrets gates, explicit "Indicative estimate, not an offer" disclosure, and zero-hit privacy-check-v3 compliance.',
+      'Added SHA-pinned ZeroCBOM v0.2.0 GitHub Action workflow (.github/workflows/zerocbom.yml) dogfooding zero-egress SARIF Code Scanning + CycloneDX 1.7 CBOM generation, refreshed widget count (32 to 34) across README.md and public/og-default.svg/.png, and added 10 new unit and SSR tests across tests/model-effort-router.test.mjs and tests/data-value-estimator.test.mjs.',
+    ],
+    receipts: [
+      { label: 'Interactive widgets', value: '34 widgets (added ModelEffortRouter in Ch 59 + DataValueEstimator in Ch 60)' },
+      { label: 'Security CI', value: '.github/workflows/zerocbom.yml pinned to Belkins/zerocbom@a5a4370 (v0.2.0)' },
+      { label: 'Share card render', value: 'public/og-default.png re-rendered for 63 chapters · 34 widgets' },
+    ],
+  },
+
+  {
     edition: 'Edition 27',
     date: '2026-12-03',
     tagline: 'Four December 2026 sprint tracks in /library/, 1-click watermarked PNG export on SVG figures, machine-readable /benchmarks.json and /deprecations.json AEO endpoints, Ch 62 open-source PQC companions, and weekly self-healing freshness CI.',
-    bannerText: 'Edition 27: Dec 2026 sprint tracks, SVG PNG export, and /benchmarks.json + /deprecations.json.',
-    bannerHref: '/library/',
     shipped: [
       'Added four December 2026 sprint tracks to src/lib/library.ts (Post-AI Cryptography in 60 Minutes, Cut Your AI Bill by 5x, OpenAI Dots Operating System, Swarm Shipping and The Data Gold Rush), fixed stale "Forty-six chapters" on /about/ to derive live from CHAPTERS.length, and refreshed Chapter 2 token math to December 2026 Claude Sonnet 5.5 ($2/M -> 60B fresh input tokens).',
       'Added a standalone open-source verification companion callout in Chapter 62 linking to PQCheck (live TLS 1.3 X25519MLKEM768 + SSH prober) and ZeroCBOM (zero-egress local CBOM CLI + MCP server), plus keyboard-accessible Download PNG (1600x900 canvas with subtle site watermark) and Copy link controls on every chapter SVG figure and per-page newsletter UTM attribution.',
