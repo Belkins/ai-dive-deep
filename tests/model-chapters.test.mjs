@@ -337,6 +337,37 @@ test('chapter 62 is wired: neighbours in Part IV, Security and Building Products
   assert.ok(edition.shipped.some(line => line.startsWith('Chapter 62: Post-AI Cryptography.')), 'a shipped line names Chapter 62');
 });
 
+test('chapter 63 is wired: neighbours in Part VI after Codex trilogy, AI Agents and General, dated evidence callout, discovery link, figures, glossary keys, and Edition 24', () => {
+  const slug = '63-openai-dots-atlas';
+  assert.equal(getNeighbors(slug).prev.slug, '43-codex-saviour');
+  assert.equal(getNeighbors(slug).next.slug, '36-frameworks-beyond');
+  const part = PARTS.find(item => item.slugs.includes(slug));
+  assert.equal(part.key, 'VI', 'the chapter hero shows the Part VI pill');
+  assert.ok(SECTIONS.find(section => section.key === 'agents').slugs.includes(slug), 'listed under AI Agents');
+  assert.ok(SECTIONS.find(section => section.key === 'general').slugs.includes(slug), 'listed under General');
+  const content = read(`src/content/chapters/${slug}.mdx`);
+  assert.match(content.split('---')[1], /^title: "OpenAI Dots in Practice"$/m, 'the page <title> comes from the chapter title');
+  assert.match(content, /title="Evidence status: 2026-12-03"/, 'the evidence callout must carry the source check date');
+  assert.doesNotMatch(content, /^\s*- \[[xX]\]/m, 'proposed checklists must not read as completed checks');
+  assert.doesNotMatch(content, /TODO|TBD/);
+  for (const href of ['/chapters/07-cron/', '/chapters/09-dont-get-owned/', '/chapters/32-archetypes-rick/', '/chapters/35-codex-and-cc/', '/chapters/43-codex-saviour/', '/chapters/58-conductor-never-codes/']) {
+    assert.ok(content.includes(href), `the chapter must link to ${href}`);
+  }
+  assert.ok(read('src/pages/index.astro').includes(`/chapters/${slug}/`), 'index.astro must link to /chapters/63-openai-dots-atlas/');
+  const ids = [...content.matchAll(new RegExp(`id="(${slug}-\\d+)"`, 'g'))].map(m => m[1]);
+  assert.deepEqual(ids.slice().sort(), [1, 2].map(n => `${slug}-${n}`), 'both figures are placed');
+  for (const id of ids) {
+    assert.ok(id in SCREENSHOTS, `figure id ${id} must have a file in public/screens/`);
+    assert.ok(onDisk(id), `figure file ${SCREENSHOTS[id]} must exist in public/screens/`);
+  }
+  for (const term of [...content.matchAll(/<GlossaryTerm term="([^"]+)"/g)].map(m => m[1])) {
+    assert.ok(term in glossary, `glossary term "${term}" must be a key in glossary.ts`);
+  }
+  const edition = CHANGELOG.find(entry => entry.edition === 'Edition 24');
+  assert.equal(edition?.date, '2026-12-03', 'Edition 24 ships the chapter');
+  assert.ok(edition.shipped.some(line => line.startsWith('Chapter 63: OpenAI Dots in Practice.')), 'a shipped line names Chapter 63');
+});
+
 test('the Claude Code mods reference page keeps its search fields and its ways in', () => {
   const page = read('src/pages/claude-code-mods.astro');
   // These two strings make the page the landing for the query; check-seo only checks length.

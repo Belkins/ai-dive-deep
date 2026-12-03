@@ -69,6 +69,7 @@ export const CHAPTERS: ChapterMeta[] = [
   { number: 60, slug: '60-data-gold-rush', title: 'The Data Gold Rush', subtitle: 'AI labs have read the public internet. Now they pay for private work history, and most archives fail diligence.' },
   { number: 61, slug: '61-sticker-price-lies', title: 'Sticker Price Lies', subtitle: 'Same API sticker, 9.9x different bills, 3x harness swings, and where max effort lowers accuracy.' },
   { number: 62, slug: '62-post-ai-cryptography', title: 'Post-AI Cryptography', subtitle: "Why the NSA flagged 256-bit curves, why Sunday's Ed25519 swap backfired, and the 60-minute fix." },
+  { number: 63, slug: '63-openai-dots-atlas', title: 'OpenAI Dots in Practice', subtitle: 'My Atlas setup: traffic-light briefings, local Codex orchestration, Slack drafts, and voice loops.' },
 ];
 
 // Narrative parts — the journey shape. Different from SECTIONS (which is by topic).
@@ -116,7 +117,7 @@ export const PARTS: { key: PartKey; label: string; tagline: string; intro: strin
     label: 'Part VI — The Frontier and the Tier',
     tagline: 'Agents that talk, write, browse, and the honest tier list.',
     intro: 'Voice, browser, persona, archetype agents. Two-agent infrastructure. Frameworks beyond Claude Code. Team adoption when twelve people need to use it. Failure stories with dollar amounts. The tier list, ranked without diplomatic phrasing. Plus the community skill ecosystem — what to steal and what to publish.',
-    slugs: ['10-wild-stuff', '27-voice-agents', '32-archetypes-rick', '33-browser-agents', '34-write-on-behalf', '35-codex-and-cc', '42-codex-on-a-loop', '43-codex-saviour', '36-frameworks-beyond', '39-skills-you-should-steal', '26-team-adoption', '28-failure-receipts', '60-data-gold-rush', '24-tier-list', '49-gpt-6-astra', '50-claude-fable-5-1', '51-jev-system-one', '54-claude-opus-5-5', '55-claude-sonnet-5-5', '59-gemini-4-neon', '56-skill-leaderboard'],
+    slugs: ['10-wild-stuff', '27-voice-agents', '32-archetypes-rick', '33-browser-agents', '34-write-on-behalf', '35-codex-and-cc', '42-codex-on-a-loop', '43-codex-saviour', '63-openai-dots-atlas', '36-frameworks-beyond', '39-skills-you-should-steal', '26-team-adoption', '28-failure-receipts', '60-data-gold-rush', '24-tier-list', '49-gpt-6-astra', '50-claude-fable-5-1', '51-jev-system-one', '54-claude-opus-5-5', '55-claude-sonnet-5-5', '59-gemini-4-neon', '56-skill-leaderboard'],
   },
 ];
 
@@ -136,7 +137,7 @@ export const SECTIONS: { key: SectionKey; label: string; description: string; sl
     key: 'general',
     label: 'General',
     description: "Mental models. The temp-agency frame. Five tools, not fifty. The vault that makes any model durable.",
-    slugs: ['01-killed-my-tabs', '02-five-tools', '03-temp-agency', '04-the-vault', '05-skills', '37-context-files', '44-dreaming', '17-tips-tricks'],
+    slugs: ['01-killed-my-tabs', '02-five-tools', '03-temp-agency', '04-the-vault', '05-skills', '37-context-files', '44-dreaming', '17-tips-tricks', '63-openai-dots-atlas'],
   },
   {
     key: 'claude',
@@ -154,7 +155,7 @@ export const SECTIONS: { key: SectionKey; label: string; description: string; sl
     key: 'agents',
     label: 'AI Agents',
     description: 'The wild stuff. Rick archetypes. Browser agents. Persona agents. Frameworks beyond Claude Code.',
-    slugs: ['10-wild-stuff', '32-archetypes-rick', '33-browser-agents', '34-write-on-behalf', '36-frameworks-beyond', '35-codex-and-cc', '42-codex-on-a-loop', '43-codex-saviour', '27-voice-agents', '39-skills-you-should-steal', '56-skill-leaderboard', '59-gemini-4-neon'],
+    slugs: ['10-wild-stuff', '32-archetypes-rick', '33-browser-agents', '34-write-on-behalf', '36-frameworks-beyond', '35-codex-and-cc', '42-codex-on-a-loop', '43-codex-saviour', '63-openai-dots-atlas', '27-voice-agents', '39-skills-you-should-steal', '56-skill-leaderboard', '59-gemini-4-neon'],
   },
   {
     key: 'building',

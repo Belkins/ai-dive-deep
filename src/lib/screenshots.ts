@@ -120,6 +120,8 @@ export const SCREENSHOTS: Record<string, string> = {
   "61-sticker-price-lies-2": "61-sticker-price-lies-2.svg",
   "62-post-ai-cryptography-1": "62-post-ai-cryptography-1.svg",
   "62-post-ai-cryptography-2": "62-post-ai-cryptography-2.svg",
+  "63-openai-dots-atlas-1": "63-openai-dots-atlas-1.svg",
+  "63-openai-dots-atlas-2": "63-openai-dots-atlas-2.svg",
   "ad-x-90k-delete": "ad-x-90k-delete.svg",
   "agent-workflow-delta": "agent-workflow-delta.svg",
   "agent-workflow-plan": "agent-workflow-plan.svg",
@@ -146,7 +148,7 @@ export const SCREENSHOTS: Record<string, string> = {
   "swarms-3": "swarms-3.webp"
 };
 
-export const SCREENSHOT_COUNT = 141;
+export const SCREENSHOT_COUNT = 143;
 
 // GIF id -> video files that replace it on the page (the GIF stays for old links)
 export const VIDEOS: Record<string, { sources: string[]; poster: string | null }> = {

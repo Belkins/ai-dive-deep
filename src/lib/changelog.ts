@@ -16,11 +16,28 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    edition: 'Edition 24',
+    date: '2026-12-03',
+    tagline: 'Chapter 63 on OpenAI Dots in Practice: the 16-point Atlas operating system, local Codex orchestration, Slack draft handoffs, voice loops, and five official OpenAI gotchas.',
+    bannerText: 'Ch 63 OpenAI Dots in Practice: my 16-point Atlas setup, Codex bridge, and five gotchas.',
+    bannerHref: '/chapters/63-openai-dots-atlas/',
+    shipped: [
+      'Chapter 63: OpenAI Dots in Practice. Covers the December 2, 2026 expansion of OpenAI Dots to $20/mo ChatGPT Plus and across the EEA, UK, and Switzerland, and lays out the 16 daily practices behind Vlad\'s Atlas setup.',
+      'Daily operating rhythm: 9:00 AM weekday work and 6:00 PM daily personal traffic-light briefings, self-refreshing living to-do memory, Auto-review Custom Rules, and anti-slop style calibration from sent mail and outgoing Slack.',
+      'Two-machine and connector playbook: isolated cloud Linux OS and Chrome Take Over paired with an always-on local Codex host, multi-account Google connectors, dual-mode Slack draft-only handoffs, Voice standup delegation, US-only Wallet vs non-US checkout workarounds, and read-only Proactive Research monitors (including NASDAQ: ANT).',
+      'Five primary-verified official OpenAI gotchas (Codex sync vs local dot access, pause/delete vs spawned jobs, disconnecting apps vs saved memory, personal-only 1Password vaults, non-E2EE Linq texting plus Jan 14, 2027 Enterprise billing), two 1600x900 dark editorial SVG figures, OG share card, and front-door discovery wiring (63 chapters, 143 visual figures).',
+    ],
+    receipts: [
+      { label: 'Chapters', value: '63 (added Ch 63: OpenAI Dots in Practice in Part VI)' },
+      { label: 'New editorial figures', value: '2 SVG charts (1600x900 dark editorial)' },
+      { label: 'Official sources verified', value: '7 OpenAI + Anthropic primary docs checked 2026-12-03' },
+    ],
+  },
+
+  {
     edition: 'Edition 23',
     date: '2026-12-03',
     tagline: 'Chapter 62 on Post-AI Cryptography: why the NSA flagged 256-bit curves, why Sunday\'s Ed25519 swap backfired, and the 60-minute operator runbook.',
-    bannerText: 'Ch 62 Post-AI Cryptography: why the NSA flagged 256-bit curves and the 60-minute fix.',
-    bannerHref: '/chapters/62-post-ai-cryptography/',
     shipped: [
       'Chapter 62: Post-AI Cryptography. Decodes the 72-hour chain from Anthropic\'s 541-page theoretical lattice papers to the December 2 NSA/ONCD/CISA immediate PQC advisory and the December 3 eight-company joint statement (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle).',
       'Explains the 256-bit elliptic-curve inversion (why P-256, X25519, Ed25519, and BLS12-381 are flagged while RFC 10024 hybrid X25519MLKEM768 is blessed and RSA 3072 / P-384 serve as interim stopgaps) plus why Omer Goldzweig\'s reduced-round 38-step SHA-256 paper is distinct from full SHA-256.',
