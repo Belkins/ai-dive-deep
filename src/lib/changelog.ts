@@ -29,7 +29,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     receipts: [
       { label: 'Calculator presets', value: '8 Dec 2026 frontier models aligned to model-releases.ts + AA v5.0.2' },
       { label: 'Automated tests', value: '457 tests (5 new TokenBurnCalculator math + SSR checks)' },
-      { label: 'Embedded surfaces', value: 'Ch 29 (Cost Economics) + Ch 61 (Sticker Price Lies)' },
+      { label: 'Embedded surface', value: 'Ch 61 (Sticker Price Lies)' },
     ],
   },
 
