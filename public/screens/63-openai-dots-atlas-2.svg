@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#0E0F11"/>
+
+  <!-- Header -->
+  <text x="80" y="74" fill="#F4F1EA" font-size="44" font-weight="700">The two-machine and connector architecture behind Atlas</text>
+  <text x="80" y="116" fill="#9A9789" font-size="22">Voice wrapper on top, Auto-review policy in the middle, isolated cloud Linux + always-on local Codex + 4,000+ plugins below.</text>
+
+  <!-- TOP LAYER: HUMAN INTERFACES -> ATLAS CORE -->
+  <rect x="80" y="148" width="430" height="122" rx="12" fill="#16171B" stroke="#60A5FA" stroke-width="2"/>
+  <text x="104" y="178" fill="#60A5FA" font-size="14" font-weight="700" letter-spacing="1">HUMAN SURFACES (NO MOBILE WEB)</text>
+  <text x="104" y="206" fill="#F4F1EA" font-size="17" font-weight="700">Desktop web, macOS/Win/Linux, iOS/Android</text>
+  <text x="104" y="232" fill="#C9C3B3" font-size="14.5">Voice Mode &amp; Apple CarPlay (inbound calls only)</text>
+  <text x="104" y="254" fill="#9A9789" font-size="13.5">Optional Linq iMessage/RCS (US/CA/MX Pro · NOT E2EE)</text>
+
+  <!-- Arrow Surfaces -> Core -->
+  <line x1="512" y1="209" x2="544" y2="209" stroke="#22D3A0" stroke-width="2.5"/>
+  <polygon points="554,209 542,202 542,216" fill="#22D3A0"/>
+
+  <!-- ATLAS CORE -->
+  <rect x="556" y="148" width="964" height="122" rx="12" fill="#16171B" stroke="#22D3A0" stroke-width="2"/>
+  <text x="580" y="178" fill="#22D3A0" font-size="14" font-weight="700" letter-spacing="1">ATLAS CORE · OPENAI DOTS (GPT-6 ASTRA + GPT-6.1 TERRA MULTI-MODEL ROUTING)</text>
+
+  <rect x="580" y="192" width="448" height="62" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="598" y="218" fill="#F4F1EA" font-size="16" font-weight="700">Memory + Schedules + Proactive Research</text>
+  <text x="598" y="241" fill="#9A9789" font-size="13.5">Background research is strictly read-only in code</text>
+
+  <rect x="1048" y="192" width="448" height="62" rx="8" fill="#211612" stroke="#FF6B2C" stroke-width="1.2"/>
+  <text x="1066" y="218" fill="#F4F1EA" font-size="16" font-weight="700">Auto-review + Standing Custom Rules</text>
+  <text x="1066" y="241" fill="#FF6B2C" font-size="13.5">Pre-approves reads/drafts · gates sends, spend, logins</text>
+
+  <!-- BUS LINES DOWN TO 3 PILLARS -->
+  <line x1="1038" y1="270" x2="1038" y2="294" stroke="#6E6B61" stroke-width="2.5"/>
+  <line x1="308" y1="294" x2="1292" y2="294" stroke="#6E6B61" stroke-width="2.5"/>
+
+  <line x1="308" y1="294" x2="308" y2="314" stroke="#60A5FA" stroke-width="2.5"/>
+  <polygon points="308,324 301,312 315,312" fill="#60A5FA"/>
+
+  <line x1="800" y1="294" x2="800" y2="314" stroke="#FF6B2C" stroke-width="2.5"/>
+  <polygon points="800,324 793,312 807,312" fill="#FF6B2C"/>
+
+  <line x1="1292" y1="294" x2="1292" y2="314" stroke="#22D3A0" stroke-width="2.5"/>
+  <polygon points="1292,324 1285,312 1299,312" fill="#22D3A0"/>
+
+  <!-- PILLAR 1: CLOUD LINUX VM -->
+  <rect x="80" y="326" width="456" height="384" rx="12" fill="#16171B" stroke="#60A5FA" stroke-width="2"/>
+  <path d="M81,336 Q81,327 90,327 H526 Q535,327 535,336 V338 H81 Z" fill="#60A5FA"/>
+  <text x="102" y="368" fill="#60A5FA" font-size="14" font-weight="700" letter-spacing="1">1. CLOUD LINUX VM + TAKE OVER</text>
+  <text x="102" y="392" fill="#9A9789" font-size="13.5">Isolated sandbox · on by default</text>
+
+  <rect x="100" y="408" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="116" y="434" fill="#F4F1EA" font-size="16" font-weight="700">Linux OS + Chrome container</text>
+  <text x="116" y="458" fill="#C9C3B3" font-size="13.5">Isolated from safety layer; runs CLI scripts</text>
+
+  <rect x="100" y="482" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="116" y="508" fill="#F4F1EA" font-size="16" font-weight="700">Interactive browser Take Over</text>
+  <text x="116" y="532" fill="#C9C3B3" font-size="13.5">Step in for logins, 2FA, checkout &amp; checks</text>
+
+  <rect x="100" y="556" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="116" y="582" fill="#F4F1EA" font-size="16" font-weight="700">Secure sign-in &amp; 1Password</text>
+  <text x="116" y="606" fill="#C9C3B3" font-size="13.5">Personal 1password.com vaults ONLY</text>
+
+  <rect x="100" y="630" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="116" y="656" fill="#F4F1EA" font-size="16" font-weight="700">Cloud IP &amp; VPN boundary</text>
+  <text x="116" y="680" fill="#9A9789" font-size="13.5">No local VPN/cookies; strict sites may block</text>
+
+  <!-- PILLAR 2: ALWAYS-ON LOCAL CODEX BRIDGE -->
+  <rect x="572" y="326" width="456" height="384" rx="12" fill="#16171B" stroke="#FF6B2C" stroke-width="2"/>
+  <path d="M573,336 Q573,327 582,327 H1018 Q1027,327 1027,336 V338 H573 Z" fill="#FF6B2C"/>
+  <text x="594" y="368" fill="#FF6B2C" font-size="14" font-weight="700" letter-spacing="1">2. ALWAYS-ON LOCAL CODEX BRIDGE</text>
+  <text x="594" y="392" fill="#9A9789" font-size="13.5">Opt-in ChatGPT desktop app · off by default</text>
+
+  <rect x="592" y="408" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="608" y="434" fill="#F4F1EA" font-size="16" font-weight="700">Always-on host (locked screen)</text>
+  <text x="608" y="458" fill="#C9C3B3" font-size="13.5">Sleep off; fallback when cloud IPs get blocked</text>
+
+  <rect x="592" y="482" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="608" y="508" fill="#F4F1EA" font-size="16" font-weight="700">Multi-day Codex orchestrator</text>
+  <text x="608" y="532" fill="#C9C3B3" font-size="13.5">Launches local/cloud Codex; tracks blockers</text>
+
+  <rect x="592" y="556" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="608" y="582" fill="#F4F1EA" font-size="16" font-weight="700">Explicit dot link required</text>
+  <text x="608" y="606" fill="#FF6B2C" font-size="13.5">Codex / Work Sync != local dot computer access</text>
+
+  <rect x="592" y="630" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="608" y="656" fill="#F4F1EA" font-size="16" font-weight="700">Usage &amp; lifecycle boundary</text>
+  <text x="608" y="680" fill="#9A9789" font-size="13.5">Direct chat free; delegated Codex uses quota</text>
+
+  <!-- PILLAR 3: CONNECTOR MESH -->
+  <rect x="1064" y="326" width="456" height="384" rx="12" fill="#16171B" stroke="#22D3A0" stroke-width="2"/>
+  <path d="M1065,336 Q1065,327 1074,327 H1510 Q1519,327 1519,336 V338 H1065 Z" fill="#22D3A0"/>
+  <text x="1086" y="368" fill="#22D3A0" font-size="14" font-weight="700" letter-spacing="1">3. CONNECTOR MESH &amp; HUMAN GATES</text>
+  <text x="1086" y="392" fill="#9A9789" font-size="13.5">4,000+ shared Plugins · owner-only control</text>
+
+  <rect x="1084" y="408" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="1100" y="434" fill="#F4F1EA" font-size="16" font-weight="700">Multi-account Google + GitHub</text>
+  <text x="1100" y="458" fill="#C9C3B3" font-size="13.5">Separate work/personal Gmail; no dot email yet</text>
+
+  <rect x="1084" y="482" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="1100" y="508" fill="#F4F1EA" font-size="16" font-weight="700">Dual-mode Slack + Draft Gate</text>
+  <text x="1100" y="532" fill="#22D3A0" font-size="13.5">User plugin vs. admin bot · drafts never auto-send</text>
+
+  <rect x="1084" y="556" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="1100" y="582" fill="#F4F1EA" font-size="16" font-weight="700">Geolocation + Uber / Uber Eats</text>
+  <text x="1100" y="606" fill="#C9C3B3" font-size="13.5">Location-aware rides/food; pay in Uber app</text>
+
+  <rect x="1084" y="630" width="416" height="64" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="1100" y="656" fill="#F4F1EA" font-size="16" font-weight="700">US-only ChatGPT Wallet</text>
+  <text x="1100" y="680" fill="#9A9789" font-size="13.5">Tokenized cards (US); Take Over link abroad</text>
+
+  <!-- BOTTOM GUARDRAIL STRIP -->
+  <rect x="80" y="732" width="1440" height="84" rx="10" fill="#1C1614" stroke="#FF6B2C" stroke-width="1.5"/>
+  <text x="104" y="762" fill="#FF6B2C" font-size="14" font-weight="700" letter-spacing="1">FIVE OFFICIAL GOTCHAS BEFORE WIRING WORK DATA</text>
+  <text x="104" y="788" fill="#F4F1EA" font-size="14.5">1. Codex Sync != local dot access    ·    2. Pausing dot != stopping spawned Codex/cron runs    ·    3. Disconnecting an app != erasing saved memory</text>
+  <text x="104" y="808" fill="#C9C3B3" font-size="14">4. 1Password = personal vaults only (no Teams/Business)    ·    5. Linq texting = NOT E2EE    ·    Enterprise trial ends Jan 13, 2027 (billed Jan 14)</text>
+
+  <!-- Footer -->
+  <text x="80" y="852" fill="#9A9789" font-size="16.5">Sources: OpenAI Introducing dots, Bringing dots to more people (Dec 2, 2026), Safety/Security/Privacy, Help Center 20001530 / 20001554 / 20001280.</text>
+  <text x="80" y="877" fill="#6E6B61" font-size="16.5">Always-on locked Codex host, user-vs-bot Slack draft box mechanics, geolocation prompt check, and non-US checkout link flow reflect Vlad's lived Atlas setup.</text>
+</svg>

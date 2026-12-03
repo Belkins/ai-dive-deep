@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#0E0F11"/>
+
+  <!-- Header -->
+  <text x="80" y="74" fill="#F4F1EA" font-size="44" font-weight="700">The Atlas daily operating loop and traffic-light memory</text>
+  <text x="80" y="116" fill="#9A9789" font-size="22">How twice-daily briefings, a 30-minute voice standup, and a living to-do inbox keep OpenAI Dots sharp past Week 1.</text>
+
+  <!-- CARD 1: 09:00 WORK BRIEF -->
+  <rect x="80" y="152" width="336" height="332" rx="12" fill="#16171B" stroke="#22D3A0" stroke-width="2"/>
+  <path d="M81,162 Q81,153 90,153 H406 Q415,153 415,162 V164 H81 Z" fill="#22D3A0"/>
+  <text x="102" y="194" fill="#22D3A0" font-size="14" font-weight="700" letter-spacing="1">09:00 WEEKDAYS · WORK BRIEF</text>
+  <text x="102" y="224" fill="#F4F1EA" font-size="22" font-weight="700">Traffic-light synthesis</text>
+
+  <!-- Traffic light rows -->
+  <rect x="100" y="242" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <circle cx="120" cy="264" r="7" fill="#F05252"/>
+  <text x="138" y="269" fill="#F4F1EA" font-size="16" font-weight="700">Red · Urgent blockers</text>
+  <text x="138" y="290" fill="#9A9789" font-size="13.5">Hard deadlines &amp; decisions due now</text>
+
+  <rect x="100" y="308" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <circle cx="120" cy="330" r="7" fill="#F5B942"/>
+  <text x="138" y="335" fill="#F4F1EA" font-size="16" font-weight="700">Yellow · Important next</text>
+  <text x="138" y="356" fill="#9A9789" font-size="13.5">Ready drafts &amp; high-value moves</text>
+
+  <rect x="100" y="374" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <circle cx="120" cy="396" r="7" fill="#22D3A0"/>
+  <text x="138" y="401" fill="#F4F1EA" font-size="16" font-weight="700">Green · In flight</text>
+  <text x="138" y="422" fill="#9A9789" font-size="13.5">Active Codex &amp; waiting on others</text>
+
+  <text x="102" y="464" fill="#C9C3B3" font-size="13.5" font-weight="600">Work Gmail · Calendar · Slack · To-Do</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="418" y1="318" x2="438" y2="318" stroke="#6E6B61" stroke-width="2.5"/>
+  <polygon points="446,318 435,311 435,325" fill="#6E6B61"/>
+
+  <!-- CARD 2: VOICE STANDUP -->
+  <rect x="448" y="152" width="336" height="332" rx="12" fill="#16171B" stroke="#60A5FA" stroke-width="2"/>
+  <path d="M449,162 Q449,153 458,153 H774 Q783,153 783,162 V164 H449 Z" fill="#60A5FA"/>
+  <text x="470" y="194" fill="#60A5FA" font-size="14" font-weight="700" letter-spacing="1">MIDDAY · 30-MIN VOICE CALL</text>
+  <text x="470" y="224" fill="#F4F1EA" font-size="22" font-weight="700">Voice standup loop</text>
+
+  <rect x="468" y="242" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="484" y="267" fill="#F4F1EA" font-size="16" font-weight="700">1. Point to exact sources</text>
+  <text x="484" y="289" fill="#9A9789" font-size="13.5">Tell Voice which inbox or channel</text>
+
+  <rect x="468" y="308" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="484" y="333" fill="#F4F1EA" font-size="16" font-weight="700">2. Delegate on walk / CarPlay</text>
+  <text x="484" y="355" fill="#9A9789" font-size="13.5">Give it a beat to pull live status</text>
+
+  <rect x="468" y="374" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="484" y="399" fill="#F4F1EA" font-size="16" font-weight="700">3. Post-call transcript parse</text>
+  <text x="484" y="421" fill="#9A9789" font-size="13.5">Core text agent logs all actions</text>
+
+  <text x="470" y="464" fill="#C9C3B3" font-size="13.5" font-weight="600">Fast speech wrapper -&gt; deep text core</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="786" y1="318" x2="806" y2="318" stroke="#6E6B61" stroke-width="2.5"/>
+  <polygon points="814,318 803,311 803,325" fill="#6E6B61"/>
+
+  <!-- CARD 3: ASYNC EXECUTION -->
+  <rect x="816" y="152" width="336" height="332" rx="12" fill="#16171B" stroke="#FF6B2C" stroke-width="2"/>
+  <path d="M817,162 Q817,153 826,153 H1142 Q1151,153 1151,162 V164 H817 Z" fill="#FF6B2C"/>
+  <text x="838" y="194" fill="#FF6B2C" font-size="14" font-weight="700" letter-spacing="1">ALL DAY · ASYNC EXECUTION</text>
+  <text x="838" y="224" fill="#F4F1EA" font-size="22" font-weight="700">Delegated work &amp; drafts</text>
+
+  <rect x="836" y="242" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="852" y="267" fill="#F4F1EA" font-size="16" font-weight="700">Multi-day Codex bridge</text>
+  <text x="852" y="289" fill="#9A9789" font-size="13.5">Spawns &amp; tracks local/cloud runs</text>
+
+  <rect x="836" y="308" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="852" y="333" fill="#F4F1EA" font-size="16" font-weight="700">Slack draft handoffs</text>
+  <text x="852" y="355" fill="#9A9789" font-size="13.5">Writes in your voice; you hit Send</text>
+
+  <rect x="836" y="374" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="852" y="399" fill="#F4F1EA" font-size="16" font-weight="700">Scheduled monitors</text>
+  <text x="852" y="421" fill="#9A9789" font-size="13.5">Discounts, Slack watch, ANT dips</text>
+
+  <text x="838" y="464" fill="#C9C3B3" font-size="13.5" font-weight="600">Auto-review enforces human gates</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="1154" y1="318" x2="1174" y2="318" stroke="#6E6B61" stroke-width="2.5"/>
+  <polygon points="1182,318 1171,311 1171,325" fill="#6E6B61"/>
+
+  <!-- CARD 4: 18:00 PERSONAL BRIEF -->
+  <rect x="1184" y="152" width="336" height="332" rx="12" fill="#16171B" stroke="#F5B942" stroke-width="2"/>
+  <path d="M1185,162 Q1185,153 1194,153 H1510 Q1519,153 1519,162 V164 H1185 Z" fill="#F5B942"/>
+  <text x="1206" y="194" fill="#F5B942" font-size="14" font-weight="700" letter-spacing="1">18:00 DAILY · PERSONAL BRIEF</text>
+  <text x="1206" y="224" fill="#F4F1EA" font-size="22" font-weight="700">Life logistics &amp; reset</text>
+
+  <rect x="1204" y="242" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="1220" y="267" fill="#F4F1EA" font-size="16" font-weight="700">Personal Google account</text>
+  <text x="1220" y="289" fill="#9A9789" font-size="13.5">Separate Gmail &amp; Cal in Plugins</text>
+
+  <rect x="1204" y="308" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="1220" y="333" fill="#F4F1EA" font-size="16" font-weight="700">Geolocation + Uber / Eats</text>
+  <text x="1220" y="355" fill="#9A9789" font-size="13.5">Gym pickup &amp; flight airport rides</text>
+
+  <rect x="1204" y="374" width="296" height="58" rx="8" fill="#1D1E23" stroke="#3A3933" stroke-width="1"/>
+  <text x="1220" y="399" fill="#F4F1EA" font-size="16" font-weight="700">Orders &amp; checkout links</text>
+  <text x="1220" y="421" fill="#9A9789" font-size="13.5">US Wallet or Take Over link</text>
+
+  <text x="1206" y="464" fill="#C9C3B3" font-size="13.5" font-weight="600">Closes open loops before tomorrow</text>
+
+  <!-- Vertical Loop Return Connectors -->
+  <!-- Right drop from Card 4 into Memory Loop -->
+  <line x1="1352" y1="486" x2="1352" y2="532" stroke="#F5B942" stroke-width="2.5"/>
+  <polygon points="1352,542 1345,530 1359,530" fill="#F5B942"/>
+  <text x="1368" y="520" fill="#F5B942" font-size="13.5" font-weight="600">Evening carry-forward</text>
+
+  <!-- Left rise from Memory Loop back into Card 1 -->
+  <line x1="248" y1="542" x2="248" y2="496" stroke="#22D3A0" stroke-width="2.5"/>
+  <polygon points="248,486 241,498 255,498" fill="#22D3A0"/>
+  <text x="264" y="520" fill="#22D3A0" font-size="13.5" font-weight="600">Refreshed memory feeds next 09:00</text>
+
+  <!-- BOTTOM FEEDBACK ENGINE -->
+  <rect x="80" y="544" width="1440" height="270" rx="12" fill="#16171B" stroke="#3A3933" stroke-width="1.5"/>
+  <text x="108" y="578" fill="#C9C3B3" font-size="15" font-weight="700" letter-spacing="1">WHY ATLAS COMPOUNDS AFTER WEEK 1 · THREE CONTINUOUS FEEDBACK LOOPS</text>
+
+  <!-- Loop Box 1: Living To-Do -->
+  <rect x="108" y="598" width="430" height="192" rx="10" fill="#1D1E23" stroke="#3A3933" stroke-width="1.2"/>
+  <text x="130" y="630" fill="#60A5FA" font-size="14" font-weight="700" letter-spacing="0.8">1. LIVING TO-DO INBOX</text>
+  <text x="130" y="660" fill="#F4F1EA" font-size="20" font-weight="700">Dump raw notes + #project tags</text>
+  <text x="130" y="692" fill="#C9C3B3" font-size="15">Drop quick reminders, ideas, and tags right</text>
+  <text x="130" y="716" fill="#C9C3B3" font-size="15">into Atlas chat instead of juggling task apps.</text>
+  <text x="130" y="746" fill="#9A9789" font-size="14.5">Items auto-surface in the next 09:00 work or</text>
+  <text x="130" y="768" fill="#9A9789" font-size="14.5">18:00 personal brief until closed or dropped.</text>
+
+  <!-- Connector arrow 1->2 -->
+  <line x1="542" y1="694" x2="572" y2="694" stroke="#6E6B61" stroke-width="2.5"/>
+  <polygon points="582,694 570,687 570,701" fill="#6E6B61"/>
+
+  <!-- Loop Box 2: Self-Refreshing Memory -->
+  <rect x="585" y="598" width="430" height="192" rx="10" fill="#111C1A" stroke="#22D3A0" stroke-width="1.5"/>
+  <text x="607" y="630" fill="#22D3A0" font-size="14" font-weight="700" letter-spacing="0.8">2. SELF-REFRESHING DAILY MEMORY</text>
+  <text x="607" y="660" fill="#F4F1EA" font-size="20" font-weight="700">Twice-daily curation beats amnesia</text>
+  <text x="607" y="692" fill="#C9C3B3" font-size="15">Unstructured agent chats decay into stale</text>
+  <text x="607" y="716" fill="#C9C3B3" font-size="15">fragments, so users quit before Week 2.</text>
+  <text x="607" y="746" fill="#22D3A0" font-size="14.5">Re-ranking Red / Yellow / Green twice a day</text>
+  <text x="607" y="768" fill="#22D3A0" font-size="14.5">keeps active context fresh and cuts drift.</text>
+
+  <!-- Connector arrow 2->3 -->
+  <line x1="1019" y1="694" x2="1049" y2="694" stroke="#6E6B61" stroke-width="2.5"/>
+  <polygon points="1059,694 1047,687 1047,701" fill="#6E6B61"/>
+
+  <!-- Loop Box 3: Anti-Slop + Custom Rules -->
+  <rect x="1062" y="598" width="430" height="192" rx="10" fill="#211612" stroke="#FF6B2C" stroke-width="1.5"/>
+  <text x="1084" y="630" fill="#FF6B2C" font-size="14" font-weight="700" letter-spacing="0.8">3. ANTI-SLOP STYLE + CUSTOM RULES</text>
+  <text x="1084" y="660" fill="#F4F1EA" font-size="20" font-weight="700">Less permission spam, zero slop</text>
+  <text x="1084" y="692" fill="#C9C3B3" font-size="15">Calibrate drafts from your real Sent Mail &amp;</text>
+  <text x="1084" y="716" fill="#C9C3B3" font-size="15">outgoing Slack; ban generic AI filler phrases.</text>
+  <text x="1084" y="746" fill="#9A9789" font-size="14.5">Pre-approve reads &amp; drafts in Auto-review;</text>
+  <text x="1084" y="768" fill="#9A9789" font-size="14.5">keep sends, spend &amp; logins human-gated.</text>
+
+  <!-- Footer -->
+  <text x="80" y="852" fill="#9A9789" font-size="16.5">First-hand Atlas workflow on OpenAI Dots (GPT-6 Astra / GPT-6.1 Terra multi-model routing; ChatGPT Plus $20/mo + EEA/UK/Switzerland launch Dec 2, 2026).</text>
+  <text x="80" y="877" fill="#6E6B61" font-size="16.5">Official lifecycle rules: pausing a dot does not halt independently scheduled routines or spawned Codex runs; removing an app does not erase saved memory.</text>
+</svg>

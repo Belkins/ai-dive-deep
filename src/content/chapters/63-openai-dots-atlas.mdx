@@ -1,0 +1,231 @@
+---
+number: 63
+slug: "63-openai-dots-atlas"
+title: "OpenAI Dots in Practice"
+subtitle: "My Atlas setup: traffic-light briefings, local Codex orchestration, Slack drafts, and voice loops."
+tldr: "On December 2, 2026, OpenAI expanded Dots globally to $20/mo ChatGPT Plus and across the EEA, UK, and Switzerland. Most users bounce in Week 1 because a blank personal agent asks too many questions and knows nothing about their day. Here are the 16 daily practices behind my Atlas setup: traffic-light briefings, cloud Linux paired with an always-on local Codex bridge, Slack draft handoffs, 30-minute voice standups, and the five official OpenAI gotchas to know before wiring work data."
+seoDescription: "How I run OpenAI Dots (Atlas) daily: traffic-light briefings, local Codex orchestration, Slack draft handoffs, voice standups, and five official gotchas."
+keyConcepts: ["OpenAI Dots", "Traffic-light briefing", "Auto-review custom rules", "Cloud + local Codex", "Slack draft handoff", "Voice wrapper"]
+readingMinutes: 15
+draft: false
+---
+
+import Callout from '@/components/Callout.astro';
+import PullQuote from '@/components/PullQuote.astro';
+import ScreenshotPlaceholder from '@/components/ScreenshotPlaceholder.astro';
+import GlossaryTerm from '@/components/GlossaryTooltip.astro';
+
+Yesterday, on 2 December 2026, OpenAI [expanded OpenAI Dots](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) globally to **$20/mo ChatGPT Plus** and rolled it out across the **EEA, UK, and Switzerland** (covering Plus, Pro, Business Standard, Business Premium, and Enterprise). Millions of people who watched Dots launch at DevDay on 29 September on Pro and Enterprise suddenly got their own persistent <GlossaryTerm term="Agent">agent</GlossaryTerm> overnight at `chatgpt.com/dots`.
+
+Most of them will abandon it by next Friday.
+
+Not because Dots is weak. OpenAI upgraded it on 3 November with multi-model routing combining **GPT-6 Astra** and **GPT-6.1 Terra**, backed by an isolated cloud Linux container, a live browser, 4,000+ connectors, and direct delegation into Codex. People bounce off Dots in Week 1 because a freshly minted personal agent starts with zero taste, zero context about your priorities, and cautious defaults that interrupt you every two minutes.
+
+This chapter is the exact setup I run every day on my own dot, which I named **Atlas** (a personal custom handle for my OpenAI Dots instance, distinct from the project-management archetype in [Chapter 32](/chapters/32-archetypes-rick/) and MCP Atlas in [Research Notes](/research-notes/)). It covers all 16 practices that turned Atlas from an annoying novelty into a reliable daily chief of staff, alongside the exact places where OpenAI's official guardrails and limitations will bite you if you wire up work accounts blindly.
+
+<Callout type="note" title="Evidence status: 2026-12-03">
+Platform facts verified directly against OpenAI and Anthropic primary documentation on 2026-12-03: [Introducing dots](https://openai.com/index/introducing-dots/) (Sep 29 launch on GPT-6 Astra; Nov 3 multi-model routing with GPT-6.1 Terra), [Bringing dots to more people](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) (Dec 2 Plus + EEA/UK/Switzerland rollout; Nov 18 Enterprise default GA with free trial through Jan 13, 2027 and billing starting Jan 14, 2027), [Safety, security, and privacy](https://openai.com/index/how-we-build-safety-security-and-privacy-into-dots/) (cloud Linux OS + Chrome isolation, Auto-review, Custom Rules, read-only Proactive Research), OpenAI Help Center docs ([Getting started](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [Workspace admin](https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces), [Cloud browser](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt)), and [Anthropic's IPO pricing release](https://www.anthropic.com/news/anthropic-prices-initial-public-offering) (`NASDAQ: ANT`, priced at $83.00 on Nov 18 and trading since Nov 19, 2026). Operational practices marked as **my Atlas setup** (always-on screen-locked Codex host, cloud CLI persistence habits, user-plugin vs. dedicated-bot Slack draft mechanics, location checks, Voice-wrapper delegation rhythm, and non-US checkout-link workarounds) are first-hand operator workflows rather than documented OpenAI SLAs.
+</Callout>
+
+## Why most people bounce off Dots in Week 1
+
+First, verify your baseline access. As of 3 December 2026, Dots requires desktop web, the ChatGPT desktop app (macOS, Windows, or Linux `.deb`/`.rpm` preview), or the latest iOS/Android app: **mobile web is unsupported**, users must be 18+, Free and Go plans are excluded, and workspaces pinned to UAE data/inference residency are excluded. Direct conversations with your dot do **not** consume your standard ChatGPT message limits (Plus carries a temporarily raised daily task-creation cap), whereas work your dot delegates to **Codex** or **ChatGPT Work** counts against your normal Codex and Work allowances.
+
+Two psychological adjustments decide whether you survive Week 1:
+
+1. **Expect friction for the first five to seven days.** On Day 1, Dots feels slower than doing the task yourself. It pauses to confirm obvious steps, guesses the wrong tone in drafts, and lacks the mental map of your projects. That clumsiness is cold-start amnesia, not a ceiling. Every correction you give it during Week 1 (especially through structured daily loops and `Custom Rules`) compounds across every subsequent week.
+2. **Name your dot and generate a real identity for it.** By default OpenAI gives you a generic handle (`@yourname-dot`). Rename it immediately (`@yourname-agentname`; mine is **Atlas**) and pick or let it generate a custom visual avatar or pet right inside setup. It sounds cosmetic until you notice the behavioral shift: nobody delegates real operational ownership to "Untitled Chat 47." Giving the agent a stable name and face makes you treat it like a persistent colleague instead of a disposable prompt box.
+
+## The daily heartbeat: traffic-light briefings and living to-do memory
+
+If you copy only one practice from this entire chapter, copy this one. Everything else in my Atlas setup orbits two recurring <GlossaryTerm term="Cron">scheduled</GlossaryTerm> briefings:
+
+- **9:00 AM weekdays:** Work and deep-focus briefing (work Gmail, work Calendar, key Slack channels, open Codex sessions, active project blockers).
+- **6:00 PM daily:** Personal life briefing (personal Gmail, family/personal Calendar, errands, travel, orders, evening reset).
+
+Both briefings follow the same strict numbered **traffic-light format**:
+
+- `🔴` **Red (urgent / blocking):** Deadlines today, decisions waiting on me, broken jobs, or time-sensitive messages that actually hurt if ignored.
+- `🟡` **Yellow (important / next up):** High-leverage follow-ups, drafts ready for my eyes, and priorities that move the week forward.
+- `🟢` **Green (in motion / waiting on others):** Delegated Codex runs, open threads where the ball is in someone else's court, and background monitors that need zero intervention right now.
+
+This solves two problems at once. First, you stop waking up to six notification feeds and start every morning with one ranked list. Second, **it acts as active <GlossaryTerm term="Memory curation">memory curation</GlossaryTerm>**. Just like the structured dreaming loop in [Chapter 44](/chapters/44-dreaming/), forcing Atlas to re-synthesize your active world twice a day keeps its <GlossaryTerm term="Agent memory">agent memory</GlossaryTerm> warm, prunes stale items, and dramatically reduces the "why did it forget that project from Tuesday?" drift that kills ad-hoc personal agents.
+
+Pair the briefings with a **living To-Do inbox**. Instead of scattering reminders across Notes, Reminders, and three Kanban boards, dump raw thoughts straight into Atlas chat throughout the day with a quick project tag (`#launch`, `#ops`, `#home`, `#travel`). Tell Atlas that every unstructured note you drop is an intake item to file under that tag and surface automatically inside the next 9:00 AM work or 6:00 PM personal traffic-light brief.
+
+Here is the exact starter prompt you can paste into `chatgpt.com/dots` on Day 1:
+
+```text
+Set up two recurring daily briefings and treat this chat as my living To-Do inbox:
+
+1. Work briefing (every weekday at 9:00 AM [YOUR TIMEZONE]):
+   Scan my work Gmail, work Calendar, watched Slack channels, open Codex tasks,
+   and my work-tagged To-Do inbox items.
+2. Personal briefing (every day at 6:00 PM [YOUR TIMEZONE]):
+   Scan my personal Gmail, personal Calendar, pending orders/travel, and personal
+   To-Do inbox items.
+
+Format BOTH briefings as one numbered list grouped strictly by traffic light:
+- 🔴 Red: urgent blockers, today's hard deadlines, or decisions needing me now
+- 🟡 Yellow: important priorities, ready drafts, and follow-ups
+- 🟢 Green: in-progress background tasks or items waiting on someone else
+
+Rule for my living To-Do inbox: whenever I drop a short note with a project tag
+(e.g., "#launch", "#ops", "#home"), log it cleanly, attach it to that project,
+and merge it into the next relevant traffic-light briefing automatically. Carry
+unfinished items forward until I mark them done or drop them.
+```
+
+<ScreenshotPlaceholder
+  id="63-openai-dots-atlas-1"
+  caption="The Atlas daily operating loop and traffic-light memory"
+  note="Top: the four daily touchpoints (09:00 weekday work brief, 30-minute midday voice standup, all-day async execution, and 18:00 personal brief). Bottom: how the living To-Do inbox, twice-daily memory refresh, and Auto-review custom rules close the loop so Dots gets sharper after Week 1."
+  ratio="16/9"
+/>
+
+## The two-machine stack: cloud Linux VM plus an always-on local Codex bridge
+
+Most chat wrappers stop at API calls. Dots gives you an actual **two-machine operating stack** if you wire both halves intentionally.
+
+### Half 1: The built-in cloud Linux VM and interactive Chrome Take Over
+
+Every dot runs inside an isolated **cloud Linux operating system and Chrome browser**, separated at the infrastructure boundary from OpenAI's orchestration and safety-enforcement layer so a bad shell command cannot disable guardrails. In practice, that gives Atlas a real <GlossaryTerm term="Sandbox">sandbox</GlossaryTerm> where it can run scripts, transform files, and install Linux CLI utilities to get real work done (operator note: OpenAI does not publish long-term container package-persistence SLAs across restarts, so treat installed binaries as session tooling and let Atlas reinstall what it needs when a fresh container spins up).
+
+When Atlas hits a login wall, two-factor prompt, or checkout screen inside its cloud Chrome session, open the live browser preview and click **Take Over**. You finish the sensitive step directly in the remote browser (passwords entered through OpenAI's secure sign-in form bypass the model context completely), then hand control back so Atlas finishes the rest of the workflow.
+
+If you store site logins, OpenAI supports **ChatGPT Password Manager** and **1Password** inside the cloud browser. Catch the fine print before relying on it for work: **1Password integration works strictly with personal `1password.com` accounts (Personal/Private vault only)**. 1Password Teams, Business, and shared company vaults are unsupported.
+
+### Half 2: An always-on local machine running Codex even while locked
+
+Cloud browsers have two predictable blind spots: strict websites routinely block datacenter IP ranges, and your dot's cloud container never inherits your laptop's VPN, local git checkouts, or authenticated desktop sessions.
+
+OpenAI solves this with **opt-in local computer access** (off by default on both personal and Enterprise accounts), configured inside the ChatGPT desktop app. In my Atlas setup, I keep a dedicated host machine online with the ChatGPT desktop app running and OS sleep disabled so it stays reachable even while screen-locked. Whenever a site blocks the cloud browser, or when a task touches local repos and tools, Atlas falls back cleanly to that connected local machine (as OpenAI documents, this spawns a separate local task rather than transferring cloud cookies).
+
+### Codex as a multi-day orchestrator
+
+Once both machines are online, Atlas stops being just a calendar assistant and becomes the **orchestrator sitting above Codex**. Instead of babysitting five coding terminals yourself, you hand Atlas a multi-day engineering goal from chat or voice. Atlas delegates implementation runs to your connected local Codex environment (or to a **Codex cloud environment** you pre-created in Codex), checks status across the day, flags failing tests under `🔴` Red in your morning brief, and tracks active branches under `🟢` Green until merged.
+
+It is the natural personal-agent layer on top of the dual-agent coding workflows in [Chapter 35](/chapters/35-codex-and-cc/), [Chapter 42](/chapters/42-codex-on-a-loop/), [Chapter 43](/chapters/43-codex-saviour/), and [Chapter 58](/chapters/58-conductor-never-codes/): your <GlossaryTerm term="Night shift">night shift</GlossaryTerm> now reports to your chief of staff instead of dumping raw logs in your lap.
+
+<Callout type="warn" title="Two official Codex and local-machine gotchas">
+1. **Codex / Work Sync does not grant local dot access.** OpenAI states explicitly in its Getting Started guide: connecting a computer to Codex or turning on Work Sync does *not* expose that machine to your dot. You must connect the computer directly inside your dot's profile in the ChatGPT desktop app.
+2. **Pausing or deleting your dot does not stop spawned jobs.** Separate Codex tasks, ChatGPT Work runs, and independently scheduled tasks keep running after you pause or delete the dot. If an autonomous run goes sideways, stop the spawned Codex or Work task directly.
+</Callout>
+
+## The connector mesh: multi-account mail, dual-mode Slack, real-world logistics, and Wallet friction
+
+A personal agent without real <GlossaryTerm term="Connector">connectors</GlossaryTerm> is just a diary. OpenAI shares its **4,000+ plugin directory** (`Settings -> Plugins`) across ChatGPT, Work, and Codex, which lets you wire email, calendars, GitHub, Slack, and real-world logistics into one loop.
+
+### Multi-account Google (Gmail, Calendar, Contacts) and GitHub
+
+Most operators stop after linking one Gmail account and wonder why their work and personal lives bleed together. Open the Google plugin settings directly: ChatGPT natively supports **connecting multiple Google accounts** (separate work Google Workspace and personal Gmail/Calendar/Contacts). Tell Atlas explicitly which account feeds the 9:00 AM weekday work brief and which account feeds the 6:00 PM personal brief. Add GitHub so Atlas can inspect PRs and issues right alongside your Codex tasks. Note one official launch limitation: **you cannot give your dot its own standalone email address at launch**, so all email work flows through your connected accounts.
+
+### Dual-mode Slack and the Slack Draft Handoff
+
+Slack is where personal agents either save you an hour a day or embarrass you in front of your whole company. First know OpenAI's official boundaries:
+
+- On managed ChatGPT workspaces, admins must enable *both* Dots access and **`Permission to add dots to Slack`**, and Slack workspaces with app-approval gates require a Slack workspace owner or app manager to approve installation.
+- **Owner-only command boundary:** Only you (the dot's owner) can direct your dot. Teammates messaging or mentioning it in Slack cannot trigger work on your behalf, though anyone in a shared channel can read what it posts there.
+- **Hard draft invariant:** OpenAI's `Auto-review` layer enforces *"Asking for a draft doesn't authorize sending it."*
+
+In day-to-day setup, I treat Slack as **two distinct operating modes** (operator-observed workflow):
+
+1. **User-linked plugin mode:** Acts through your personal Slack connection (with ChatGPT attribution), useful for reading your own DMs, searching channels you already belong to, and staging responses.
+2. **Dedicated workspace dot mode:** Gives your dot its own workspace identity after admin approval. Remember that you still have to invite it explicitly into each channel you want it to monitor.
+
+My highest-value Slack rule is the **Slack Draft Handoff**: never let Atlas auto-send high-stakes replies. Instead, tell Atlas to read the thread, compose the answer in your voice, and stage it as a draft so you simply open Slack, verify the tone in three seconds, and hit Send yourself. It enforces the exact human-in-the-loop gate from [Chapter 34's Persona Agents](/chapters/34-write-on-behalf/) without adding friction.
+
+### Geolocation, Uber, and Uber Eats
+
+Uber and Uber Eats are live consumer connectors inside ChatGPT: Atlas can pull menus, compare options, and set up rides in chat before handing final checkout to the native Uber app. In my personal setup, I also verify what city/location context Atlas currently sees and ensure device location permissions are granted so practical everyday triggers actually land (such as staging a post-gym pickup order on Uber Eats or scheduling an airport Uber timed directly to the flight confirmation sitting in Gmail and Calendar). (Operator note: OpenAI does not document a standalone per-dot geolocation toggle in its public Help Center, so ask Atlas directly *"what location do you see for me right now?"* and confirm OS-level permissions on your phone/desktop.)
+
+### Commerce continuity and the US-only ChatGPT Wallet friction
+
+Letting Atlas research and stage purchases feels slightly slower than clicking "Buy Now" yourself the first two times. Do it anyway: the real payoff is **downstream memory continuity**. Once Atlas helps book a flight, order gear, or reserve dinner, the itinerary, tracking details, calendar holds, and return windows stay glued to your evening briefings without manual forwarding.
+
+Watch the geographic payment catch: **ChatGPT Wallet** (built with American Express, Chase, Mastercard, and Visa to check out via tokenized virtual cards with biometric approval so neither the dot nor the merchant ever sees your real card number) is **strictly limited to U.S. ChatGPT Plus and Pro users** as of 3 December 2026. (Dots can also use saved merchant cards with your explicit approval, while password changes and bank/financial transfers are hard-blocked.)
+
+If you operate outside the United States, the clean operator workaround is simple: have Atlas assemble the cart or booking inside its cloud browser, then either drop the checkout link straight into chat or trigger **Take Over** so you enter payment details yourself in ten seconds while Atlas keeps full context of the order.
+
+## Voice mode, anti-slop style, Auto-review rules, background monitors, and five official gotchas
+
+Wiring connectors gives Atlas hands. The final four practices give it judgment.
+
+### 1. Train anti-slop writing straight from your Sent folder
+
+Default AI prose smells like a press release ("Hope this finds you well! Let's circle back on next steps!"). Do not waste time writing five pages of abstract tone adjectives. Point Atlas at ground truth (your own Sent Mail and recent outgoing Slack messages) and lock the style into memory:
+
+```text
+Read my last 30 sent emails and recent outgoing Slack messages. Extract my exact
+sentence length, directness, formatting habits, and sign-offs. Save a standing
+style rule for every draft you write for me: match my cadence, lead with the
+decision or ask in line one, and ban corporate AI filler ("delve", "tapestry",
+"hope this finds you well", "circle back", "happy to help").
+```
+
+### 2. Understand the Voice Mode mental model (and run 30-minute daily standups)
+
+OpenAI lets you call your dot directly from the phone icon inside ChatGPT or via **Apple CarPlay** (note that your dot cannot place outbound calls to you at launch).
+
+To get real mileage out of Voice Mode, adopt the right mental model (operator-observed and consistent with OpenAI's 3 November multi-model routing disclosure): **Voice Mode behaves like a fast, eager conversational wrapper sitting in front of the slower, deeper core text agent** (much like the split between real-time speech fronts and deep reasoning loops in [Chapter 27](/chapters/27-voice-agents/)). If you fire a vague question and interrupt immediately, the voice layer guesses too fast. Three habits fix it completely:
+
+1. **Give it a beat and tell it where to look.** Say *"Take ten seconds, check my work Gmail and the `#product` Slack channel, and tell me what's blocking Friday's release."* Naming the exact connector cuts hallucinated filler in half.
+2. **Run a 30-minute daily voice standup** while walking or driving. Pull live status across projects, make quick calls out loud, and assign follow-ups in real time.
+3. **Let the text agent harvest the transcript after hangup.** Once you end the call, the underlying core agent processes the transcript cleanly into concrete To-Do entries, Slack drafts, and Codex dispatches so every verbal decision turns into tracked work.
+
+<PullQuote>Treat Voice Mode like a sharp executive assistant on a walk: tell it which folder to open, make decisions out loud, and let the text engine turn the transcript into drafts and tickets.</PullQuote>
+
+### 3. Write standing Custom Rules for Auto-review (stop confirmation spam safely)
+
+The #1 complaint in Week 1 is confirmation fatigue: Atlas asks permission before searching, retrying, or preparing a harmless draft. OpenAI's official mechanism for fixing this is **`Custom Rules`**, enforced across delegated and background tasks by a separate safety classifier called **`Auto-review`**. Custom Rules are persistent, your dot must ask approval before modifying them, and they cannot silently grant device access or override OpenAI's built-in safety handoffs.
+
+Use Custom Rules to draw a crisp <GlossaryTerm term="Fail closed">fail-closed</GlossaryTerm> boundary between **pre-approved prep work** and **human-gated irreversible actions**. Pre-approve routine lookups, calendar/mail/Slack reads, draft creation, and benign transient retries, while explicitly keeping human approval and interactive cloud-browser **Take Over** mandatory for external sends, payments, credential logins, and human-verification prompts:
+
+```text
+Save these standing Custom Rules for Auto-review:
+
+PRE-APPROVED WITHOUT ASKING:
+- Read-only checks across my connected Gmail, Calendar, GitHub, and Slack channels.
+- Researching options, comparing prices, organizing my living To-Do inbox, and
+  updating my daily 9:00 AM / 6:00 PM traffic-light briefings.
+- Staging Slack or email DRAFTS (never sending) and retrying failed read-only
+  lookups or Codex status checks.
+
+ALWAYS REQUIRE MY APPROVAL OR BROWSER TAKE OVER:
+- Sending any external email, Slack post, or message (draft-only by default).
+- Any checkout, purchase, subscription change, or financial action.
+- Any credential login, 2FA prompt, account security change, or human-verification
+  gate: pause cleanly and hand me cloud-browser Take Over or route to my local
+  machine instead of guessing.
+```
+
+### 4. Put background monitors to work (discounts, Slack watches, and `NASDAQ: ANT`)
+
+Because OpenAI enforces **strictly read-only tools in code** during background **Proactive research** runs (background jobs cannot mutate connected apps, control live browsers, or send external messages on their own), scheduled monitors are low-risk and high-leverage. Combine natural-language schedules with [Chapter 7's cron discipline](/chapters/07-cron/): watch a target product for real discounts, monitor a quiet Slack channel for specific keywords, or track a daily market trigger.
+
+One lighthearted routine I actually keep live: a scheduled check watching **Anthropic (`NASDAQ: ANT`)**, which priced its IPO at $83.00 on 18 November and began trading on Nasdaq on 19 November 2026, to ping me with a coffee emoji whenever the stock dips past my alert band. Cheap, noise-free, and zero open browser tabs.
+
+### 5. Five official OpenAI gotchas to know before wiring work data
+
+Before you connect company Slack, private repos, or executive email, lock these five primary-verified constraints into your <GlossaryTerm term="Permissions">permissions</GlossaryTerm> model (see also [Chapter 9](/chapters/09-dont-get-owned/)):
+
+| Official Gotcha (Verified 2026-12-03) | What Actually Happens | Operator Mitigation |
+| :--- | :--- | :--- |
+| **1. Codex / Work Sync != Local Dot Access** | Linking a computer to Codex or Work Sync does *not* let your dot run local skills or local browser fallback. | Enable local computer access explicitly inside your dot's profile in the ChatGPT desktop app. |
+| **2. Pausing / Deleting a Dot != Stopping Spawned Jobs** | Already-running Codex tasks, ChatGPT Work sessions, and independently scheduled tasks continue running. | Stop active Codex, Work, and Tasks entries directly in their own views when halting a run. |
+| **3. Disconnecting an App != Wiping Memory** | Removing Gmail or Slack stops *future* reads, but facts your dot already saved in memory remain intact. | Audit and delete specific saved memories (or reset/delete the dot) when offboarding sensitive data. |
+| **4. 1Password Is Personal-Only** | Cloud-browser 1Password integration supports only personal `1password.com` vaults (no Teams, Business, or shared vaults). | Keep company secrets out of personal vaults; use interactive Take Over or local desktop sessions for work SSO. |
+| **5. Linq Texting Beta Is Not E2EE (+ Jan 14 Billing)** | US/CA/MX Pro iMessage/RCS texting routes via third-party Linq and is **explicitly not end-to-end encrypted**. Enterprise/Edu/Healthcare free trial ends Jan 13, 2027 (billed Jan 14). | Keep sensitive work discussions inside the ChatGPT app or approved Slack; audit Enterprise seat usage before Jan 14, 2027. |
+
+<ScreenshotPlaceholder
+  id="63-openai-dots-atlas-2"
+  caption="The two-machine and connector architecture behind Atlas"
+  note="Human chat, Voice/CarPlay, and optional Linq channels feed Atlas Core (GPT-6 Astra / GPT-6.1 Terra + Auto-review Custom Rules), which fans out across the isolated cloud Linux VM, an always-on local Codex bridge, and the 4,000+ plugin mesh."
+  ratio="16/9"
+/>
+
+## The operator takeaway: build the rhythm before the magic
+
+Yesterday's Plus and European rollout put a persistent cloud-plus-local agent inside a $20/mo subscription. The difference between users who swear by Dots and users who mute it after four days is not secret prompting syntax: it is whether you build a **daily operating rhythm** in Week 1.
+
+Name your dot, turn on the 9:00 AM work and 6:00 PM personal traffic-light briefings, wire multi-account Google and draft-only Slack, add standing `Auto-review` Custom Rules so it stops asking trivial permissions while protecting irreversible actions, and attach an always-on local Codex host once the cloud browser hits its first wall. Pair that rhythm with the dual-agent engineering discipline in [Chapter 35](/chapters/35-codex-and-cc/), [Chapter 43](/chapters/43-codex-saviour/), [Chapter 44](/chapters/44-dreaming/), and [Chapter 58](/chapters/58-conductor-never-codes/), and by Week 2 you stop managing an AI chatbot and start running with a chief of staff.
