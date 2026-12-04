@@ -16,11 +16,27 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    edition: 'Edition 29',
+    date: '2026-12-04',
+    tagline: 'Interactive OpenAI Dots ("Atlas") Setup & Custom Rules Generator embedded in Chapter 63: configure handle, briefing schedules, living To-Do tags, and fail-closed Auto-review rules with 1-click full-pack export.',
+    bannerText: 'Edition 29: interactive OpenAI Dots ("Atlas") Setup & Custom Rules Builder live in Ch 63.',
+    bannerHref: '/chapters/63-openai-dots-atlas/',
+    shipped: [
+      'Shipped zero-egress AtlasConfigBuilder.tsx embedded in Chapter 63 (OpenAI Dots in Practice): 3 starter presets (Founder / CEO Atlas, Staff Engineer Codex, Plus $20/mo Starter), customizable handle, timezone, weekday work / daily personal briefing times, living To-Do tags, background read-only monitor, 7 operational practice toggles, and 1-click Copy Active Tab / Copy Full Pack export.',
+      'Enforced fail-closed Auto-review rules inside the generated Custom Rules block (pre-approving read-only lookups and Slack/email drafts while requiring human approval or cloud-browser Take Over on sends, payments, logins, and human-verification prompts).',
+      'Refreshed widget count (34 to 35) across README.md, public/og-default.svg, public/og-default.png, and scripts/numbers-ledger.json, and added 4 unit and SSR tests in tests/atlas-config-builder.test.mjs.',
+    ],
+    receipts: [
+      { label: 'Interactive widgets', value: '35 widgets (added AtlasConfigBuilder in Ch 63)' },
+      { label: 'Share card render', value: 'public/og-default.png re-rendered for 63 chapters · 35 widgets' },
+      { label: 'Unit & SSR coverage', value: 'tests/atlas-config-builder.test.mjs (4/4 pass, fail-closed checks)' },
+    ],
+  },
+
+  {
     edition: 'Edition 28',
     date: '2026-12-03',
     tagline: 'Two new interactive operator widgets: ModelEffortRouter in Chapter 59 (63 workload x context x goal routes with Overthinking Guard) and DataValueEstimator in Chapter 60 (Q4 2026 Price Index ranges with hard diligence gates), plus SHA-pinned ZeroCBOM CI dogfooding.',
-    bannerText: 'Edition 28: interactive Model + Effort Router (Ch 59) and Data Value Estimator (Ch 60).',
-    bannerHref: '/chapters/59-gemini-4-neon/',
     shipped: [
       'Shipped ModelEffortRouter.tsx embedded in Chapter 59 directly below the Zapier Operations effort-dial matrix: 7 workloads x 3 context bands x 3 optimization goals (63 routes) grounded in live MODEL_RELEASES and AA v5.0.2 data, complete with Overthinking Guard, 100K Haiku / 272K GPT-6.2 pricing cliff alerts, orchestrator splits, and 1-click Copy Routing Rule.',
       'Shipped standalone zero-egress DataValueEstimator.tsx embedded in Chapter 60 directly below the Q4 2026 Price Index table: 8 verified index categories (50 prices / 36 sources, CC BY 4.0), unit count controls, 5 diligence reality toggles with hard "$0 until remediated" IP-title and PII/secrets gates, explicit "Indicative estimate, not an offer" disclosure, and zero-hit privacy-check-v3 compliance.',

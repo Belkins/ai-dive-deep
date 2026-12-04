@@ -3,30 +3,69 @@
   "max_age_days": 90,
   "comment": "Patterns the lint should monitor. hard_deprecations FAIL the build; soft_facts WARN if stale beyond max_age_days. Run `python3 scripts/check-stale-numbers.py --update-ledger` after manual review to reset last_verified.",
   "hard_deprecations": [
-    {"regex": "\\bclaude-3-opus(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-opus-5-5"},
-    {"regex": "\\bclaude-3-5-sonnet(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-sonnet-5-5"},
-    {"regex": "\\bclaude-3-5-haiku(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-haiku-5-5"},
-    {"regex": "\\bclaude-3-haiku(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-haiku-5-5"},
-    {"regex": "\\bclaude-3-sonnet(-\\d{8})?\\b", "reason": "deprecated model ID; current is claude-sonnet-5-5"},
-    {"regex": "\\bgpt-3\\.5-turbo(-\\d+k)?\\b", "reason": "deprecated model ID"},
-    {"regex": "\\btext-davinci-\\d+\\b", "reason": "deprecated OpenAI legacy completion model"},
-    {"regex": "\\bcode-davinci-\\d+\\b", "reason": "deprecated OpenAI legacy code model"},
-    {"regex": "\\bgemini-1\\.5-(pro|flash)(-\\d+)?\\b", "reason": "deprecated Gemini ID; current generation is gemini-4"},
-    {"regex": "\\bgemini-pro-vision\\b", "reason": "deprecated; vision is unified in current Gemini models"},
-    {"regex": "0\\.83 points, against a stated ±1%", "reason": "AA launch-week Opus 5 gap (July 2026) stated in the present tense; the 2026-08-17 refresh replaced it (issue #8). Keep only as a dated past-tense contrast."}
+    {
+      "regex": "\\bclaude-3-opus(-\\d{8})?\\b",
+      "reason": "deprecated model ID; current is claude-opus-5-5"
+    },
+    {
+      "regex": "\\bclaude-3-5-sonnet(-\\d{8})?\\b",
+      "reason": "deprecated model ID; current is claude-sonnet-5-5"
+    },
+    {
+      "regex": "\\bclaude-3-5-haiku(-\\d{8})?\\b",
+      "reason": "deprecated model ID; current is claude-haiku-5-5"
+    },
+    {
+      "regex": "\\bclaude-3-haiku(-\\d{8})?\\b",
+      "reason": "deprecated model ID; current is claude-haiku-5-5"
+    },
+    {
+      "regex": "\\bclaude-3-sonnet(-\\d{8})?\\b",
+      "reason": "deprecated model ID; current is claude-sonnet-5-5"
+    },
+    {
+      "regex": "\\bgpt-3\\.5-turbo(-\\d+k)?\\b",
+      "reason": "deprecated model ID"
+    },
+    {
+      "regex": "\\btext-davinci-\\d+\\b",
+      "reason": "deprecated OpenAI legacy completion model"
+    },
+    {
+      "regex": "\\bcode-davinci-\\d+\\b",
+      "reason": "deprecated OpenAI legacy code model"
+    },
+    {
+      "regex": "\\bgemini-1\\.5-(pro|flash)(-\\d+)?\\b",
+      "reason": "deprecated Gemini ID; current generation is gemini-4"
+    },
+    {
+      "regex": "\\bgemini-pro-vision\\b",
+      "reason": "deprecated; vision is unified in current Gemini models"
+    },
+    {
+      "regex": "0\\.83 points, against a stated ±1%",
+      "reason": "AA launch-week Opus 5 gap (July 2026) stated in the present tense; the 2026-08-17 refresh replaced it (issue #8). Keep only as a dated past-tense contrast."
+    }
   ],
   "count_claims": [
     {
       "label": "chapter count",
       "count_glob": "src/content/chapters/*.mdx",
       "regex": "\\b(\\d+)[- ]chapters?\\b",
-      "files": ["README.md", "public/og-default.svg"]
+      "files": [
+        "README.md",
+        "public/og-default.svg"
+      ]
     },
     {
       "label": "widget count",
       "count_glob": "src/widgets/[A-Z]*.tsx",
       "regex": "\\b(\\d+) (?:React/Astro |interactive )?widgets\\b",
-      "files": ["README.md", "public/og-default.svg"]
+      "files": [
+        "README.md",
+        "public/og-default.svg"
+      ]
     }
   ],
   "rendered_images": [
@@ -34,7 +73,7 @@
       "source": "public/og-default.svg",
       "render": "public/og-default.png",
       "command": "node scripts/build-og-default.mjs --playwright <playwright-core folder>",
-      "source_sha256": "9af464a9256124127d2be4703c104a24ede705642bf19d3141f76b5b2acd5db6"
+      "source_sha256": "d5b55ba08d8d0ba908e495c8304c578be2b4536b5c09509101ea1663934c8738"
     }
   ],
   "soft_facts": [

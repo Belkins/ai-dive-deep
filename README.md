@@ -90,7 +90,7 @@ operating discipline the chapters describe:
 ## What's in this repo (the receipts)
 
 - **63 chapters** in `src/content/chapters/*.mdx`
-- **34 React/Astro widgets** in `src/widgets/` (Arena leaderboard, AA economics panel, sortable tier list, command palette, token-burn calculator, model effort router, data value estimator, swarm visualizer, tokenizer lab, …)
+- **35 React/Astro widgets** in `src/widgets/` (Arena leaderboard, AA economics panel, sortable tier list, command palette, token-burn calculator, model effort router, data value estimator, Atlas Dots config builder, swarm visualizer, tokenizer lab, …)
 - **50+ standalone pages** in `src/pages/` — the surfaces above plus the journey, day zero, questions, showcase, vault starter, weekend builds, swarms, and more
 - **108 glossary terms** in `src/lib/glossary.ts` · **15 dated research notes** in `src/lib/research-notes.ts`
 - **4 embedded interactive artifacts** in `public/artifacts/` — single-file, self-contained, sandboxed-iframe-embedded

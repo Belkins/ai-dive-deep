@@ -14,6 +14,7 @@ import Callout from '@/components/Callout.astro';
 import PullQuote from '@/components/PullQuote.astro';
 import ScreenshotPlaceholder from '@/components/ScreenshotPlaceholder.astro';
 import GlossaryTerm from '@/components/GlossaryTooltip.astro';
+import AtlasConfigBuilder from '@/widgets/AtlasConfigBuilder.tsx';
 
 Yesterday, on 2 December 2026, OpenAI [expanded OpenAI Dots](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) globally to **$20/mo ChatGPT Plus** and rolled it out across the **EEA, UK, and Switzerland** (covering Plus, Pro, Business Standard, Business Premium, and Enterprise). Millions of people who watched Dots launch at DevDay on 29 September on Pro and Enterprise suddenly got their own persistent <GlossaryTerm term="Agent">agent</GlossaryTerm> overnight at `chatgpt.com/dots`.
 
@@ -223,6 +224,12 @@ Before you connect company Slack, private repos, or executive email, lock these 
   note="Human chat, Voice/CarPlay, and optional Linq channels feed Atlas Core (GPT-6 Astra / GPT-6.1 Terra + Auto-review Custom Rules), which fans out across the isolated cloud Linux VM, an always-on local Codex bridge, and the 4,000+ plugin mesh."
   ratio="16/9"
 />
+
+## Build your own Atlas setup pack
+
+Configure your agent handle, briefing times, living To-Do tags, and fail-closed `Auto-review` rules below to generate a paste-ready Day-1 prompt, Custom Rules block, and Week-1 wiring checklist for `chatgpt.com/dots`:
+
+<AtlasConfigBuilder client:visible />
 
 ## The operator takeaway: build the rhythm before the magic
 
