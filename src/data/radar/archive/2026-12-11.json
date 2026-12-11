@@ -1,14 +1,14 @@
 {
   "date": "2026-12-11",
-  "generated": "2026-12-11T01:40:58.041Z",
+  "generated": "2026-12-11T01:52:03.060Z",
   "count": 40,
   "stats": {
     "relevance": {
-      "demoted": 19
+      "demoted": 21
     },
     "feedsTotal": 78,
     "feedsLive": 67,
-    "itemsTracked": 19994,
+    "itemsTracked": 20004,
     "travellingFires": 17,
     "sinceFirstSeen": "2026-06-12T22:36:02.122Z"
   },
@@ -25,27 +25,27 @@
     "flow": {
       "Papers": 257,
       "Repos": 9,
-      "Community": 324,
-      "Analysis": 36
+      "Community": 331,
+      "Analysis": 39
     },
     "newToday": 40,
     "heatingNow": 1,
     "travelledNow": 1,
     "medianLeadHours": 4.6,
-    "freshestHours": 1.2,
-    "oldestSurvivorHours": 11.7,
+    "freshestHours": 0.3,
+    "oldestSurvivorHours": 11.9,
     "topDomains": [
+      {
+        "domain": "github.com",
+        "count": 12
+      },
       {
         "domain": "lesswrong.com",
         "count": 11
       },
       {
-        "domain": "github.com",
-        "count": 8
-      },
-      {
-        "domain": "news.ycombinator.com",
-        "count": 2
+        "domain": "birdspeech.mitpit.com",
+        "count": 1
       }
     ]
   },
@@ -109,6 +109,52 @@
   "items": [
     {
       "rank": 1,
+      "title": "Show HN: Krewbot – Open-source Muse alternative that runs on your Mac",
+      "url": "https://github.com/krewbot-organization/LocalMuse",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.1,
+      "firstSeen": "2026-12-11T01:51:52.881Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "tooling_or_framework",
+      "demoted": false
+    },
+    {
+      "rank": 2,
+      "title": "Artex: AI autonomous penetration testing system",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.3,
+      "firstSeen": "2026-12-11T01:51:52.881Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "tooling_or_framework",
+      "demoted": false
+    },
+    {
+      "rank": 3,
       "title": "Anthropic Report on RSI (Linkpost)",
       "url": "https://www.lesswrong.com/posts/xHiz7QEG5ekg5ixX4/anthropic-report-on-rsi-linkpost",
       "domain": "lesswrong.com",
@@ -121,7 +167,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.2,
+      "ageHours": 1.4,
       "firstSeen": "2026-12-11T00:47:40.010Z",
       "heating": false,
       "travelled": false,
@@ -130,7 +176,7 @@
       "demoted": false
     },
     {
-      "rank": 2,
+      "rank": 4,
       "title": "Show HN: Speech to Bird Song Converter",
       "url": "https://birdspeech.mitpit.com/",
       "domain": "birdspeech.mitpit.com",
@@ -143,7 +189,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.5,
+      "ageHours": 1.7,
       "firstSeen": "2026-12-11T00:47:40.010Z",
       "heating": false,
       "travelled": false,
@@ -153,7 +199,7 @@
       "demoted": false
     },
     {
-      "rank": 3,
+      "rank": 5,
       "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
       "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
       "domain": "deepmind.google",
@@ -167,7 +213,7 @@
       ],
       "nSources": 2,
       "nFam": 2,
-      "ageHours": 11.7,
+      "ageHours": 11.9,
       "firstSeen": "2026-12-10T14:48:55.570Z",
       "heating": true,
       "travelled": true,
@@ -177,7 +223,7 @@
       "demoted": false
     },
     {
-      "rank": 4,
+      "rank": 6,
       "title": "Things Are Now Changing",
       "url": "https://www.lesswrong.com/posts/hjhEYRo8zbWu68Tz4/things-are-now-changing",
       "domain": "lesswrong.com",
@@ -187,51 +233,6 @@
       "firstSource": "LessWrong",
       "sources": [
         "LessWrong"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 1.8,
-      "firstSeen": "2026-12-11T00:47:40.010Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": false
-    },
-    {
-      "rank": 5,
-      "title": "Show HN: Llmutils – Unix Coreutils for LLMs in Rust",
-      "url": "https://github.com/Fohlen/llmutils",
-      "domain": "github.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 1.9,
-      "firstSeen": "2026-12-11T00:47:40.010Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "tooling_or_framework",
-      "demoted": false
-    },
-    {
-      "rank": 6,
-      "title": "Show HN: Checking 804 US data centers against permits (25 claim 3x+ MW)",
-      "url": "https://wattlas.io/reports/phantom-mw-2026",
-      "domain": "wattlas.io",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
       ],
       "nSources": 1,
       "nFam": 1,
@@ -245,9 +246,32 @@
     },
     {
       "rank": 7,
-      "title": "Show HN: I built a search engine for the best writing on any subject",
-      "url": "https://www.utmostinterest.com/",
-      "domain": "utmostinterest.com",
+      "title": "Show HN: Llmutils – Unix Coreutils for LLMs in Rust",
+      "url": "https://github.com/Fohlen/llmutils",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.1,
+      "firstSeen": "2026-12-11T00:47:40.010Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "tooling_or_framework",
+      "demoted": false
+    },
+    {
+      "rank": 8,
+      "title": "Show HN: Checking 804 US data centers against permits (25 claim 3x+ MW)",
+      "url": "https://wattlas.io/reports/phantom-mw-2026",
+      "domain": "wattlas.io",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -258,7 +282,7 @@
       "nSources": 1,
       "nFam": 1,
       "ageHours": 2.2,
-      "firstSeen": "2026-12-10T23:48:40.682Z",
+      "firstSeen": "2026-12-11T00:47:40.010Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
@@ -266,10 +290,10 @@
       "demoted": false
     },
     {
-      "rank": 8,
-      "title": "Show HN: Sigmita – An ML-based market research terminal",
-      "url": "https://sigmita.com/",
-      "domain": "sigmita.com",
+      "rank": 9,
+      "title": "Show HN: I built a search engine for the best writing on any subject",
+      "url": "https://www.utmostinterest.com/",
+      "domain": "utmostinterest.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -285,11 +309,33 @@
       "travelled": false,
       "leadHours": null,
       "chapters": [],
+      "demoted": false
+    },
+    {
+      "rank": 10,
+      "title": "Show HN: Sigmita – An ML-based market research terminal",
+      "url": "https://sigmita.com/",
+      "domain": "sigmita.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.6,
+      "firstSeen": "2026-12-10T23:48:40.682Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
       "topic": "tooling_or_framework",
       "demoted": false
     },
     {
-      "rank": 9,
+      "rank": 11,
       "title": "Show HN: Cinema Production Environment for Agents",
       "url": "https://github.com/usehoplite/cine3",
       "domain": "github.com",
@@ -302,7 +348,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.5,
+      "ageHours": 2.7,
       "firstSeen": "2026-12-10T23:48:40.682Z",
       "heating": false,
       "travelled": false,
@@ -312,7 +358,7 @@
       "demoted": false
     },
     {
-      "rank": 10,
+      "rank": 12,
       "title": "Show HN: Nexis-4 – A 100% AI K-pop group built on custom audio/vector engines",
       "url": "https://nexis4.rmaa.pk/",
       "domain": "nexis4.rmaa.pk",
@@ -325,7 +371,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.9,
+      "ageHours": 3.1,
       "firstSeen": "2026-12-10T23:48:40.682Z",
       "heating": false,
       "travelled": false,
@@ -334,7 +380,7 @@
       "demoted": false
     },
     {
-      "rank": 11,
+      "rank": 13,
       "title": "Testing Nano Banana 3 on Hypothetical Things",
       "url": "https://www.lesswrong.com/posts/5ZAD5wuXRjiRoAEPo/testing-nano-banana-3-on-hypothetical-things",
       "domain": "lesswrong.com",
@@ -347,7 +393,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.2,
+      "ageHours": 3.4,
       "firstSeen": "2026-12-10T22:48:48.088Z",
       "heating": false,
       "travelled": false,
@@ -358,7 +404,7 @@
       "demoted": false
     },
     {
-      "rank": 12,
+      "rank": 14,
       "title": "Automated Monitor Researcher",
       "url": "https://www.lesswrong.com/posts/StkNQJqrpQjzswHE2/automated-monitor-researcher-1",
       "domain": "lesswrong.com",
@@ -371,7 +417,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.3,
+      "ageHours": 3.5,
       "firstSeen": "2026-12-10T23:48:40.682Z",
       "heating": false,
       "travelled": false,
@@ -380,7 +426,7 @@
       "demoted": false
     },
     {
-      "rank": 13,
+      "rank": 15,
       "title": "Show HN: GravityBot – Persistent AI teammates as an Antigravity 2.0 plugin",
       "url": "https://github.com/sadlil/gravitybot",
       "domain": "github.com",
@@ -393,7 +439,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.3,
+      "ageHours": 3.5,
       "firstSeen": "2026-12-10T22:48:48.088Z",
       "heating": false,
       "travelled": false,
@@ -403,7 +449,7 @@
       "demoted": false
     },
     {
-      "rank": 14,
+      "rank": 16,
       "title": "Could we just stop using AI?",
       "url": "https://www.lesswrong.com/posts/hGe8EhCtFxCj5W7cp/could-we-just-stop-using-ai",
       "domain": "lesswrong.com",
@@ -416,7 +462,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.5,
+      "ageHours": 3.7,
       "firstSeen": "2026-12-10T22:48:48.088Z",
       "heating": false,
       "travelled": false,
@@ -426,7 +472,7 @@
       "demoted": false
     },
     {
-      "rank": 15,
+      "rank": 17,
       "title": "v2.1.345",
       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
       "domain": "github.com",
@@ -439,7 +485,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.6,
+      "ageHours": 3.8,
       "firstSeen": "2026-12-10T22:48:48.088Z",
       "heating": false,
       "travelled": false,
@@ -449,7 +495,7 @@
       "demoted": false
     },
     {
-      "rank": 16,
+      "rank": 18,
       "title": "Interpretability needs a model of natural data structure",
       "url": "https://www.lesswrong.com/posts/BXLhEvq9cnQQLCN3M/interpretability-needs-a-model-of-natural-data-structure",
       "domain": "lesswrong.com",
@@ -462,7 +508,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.9,
+      "ageHours": 4.1,
       "firstSeen": "2026-12-10T22:48:48.088Z",
       "heating": false,
       "travelled": false,
@@ -471,7 +517,7 @@
       "demoted": false
     },
     {
-      "rank": 17,
+      "rank": 19,
       "title": "University AI Safety Groups Should Prioritize Short-Timelines Initiatives",
       "url": "https://www.lesswrong.com/posts/9YLj8Jrj8mn3Xm6d5/university-ai-safety-groups-should-prioritize-short",
       "domain": "lesswrong.com",
@@ -484,7 +530,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.1,
+      "ageHours": 4.3,
       "firstSeen": "2026-12-10T21:49:11.597Z",
       "heating": false,
       "travelled": false,
@@ -494,77 +540,75 @@
       "demoted": false
     },
     {
-      "rank": 18,
-      "title": "Show HN: Using Jev to make Christmas cards",
-      "url": "https://news.ycombinator.com/item?id=50844795",
-      "domain": "news.ycombinator.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.2,
-      "firstSeen": "2026-12-10T21:49:11.597Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": false
-    },
-    {
-      "rank": 19,
-      "title": "Show HN: Bulx Sims, watch up to 1,024 AI agents react to an idea in the browser",
-      "url": "https://bulx.ai/",
-      "domain": "bulx.ai",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.3,
-      "firstSeen": "2026-12-10T21:49:11.597Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "tooling_or_framework",
-      "demoted": false
-    },
-    {
       "rank": 20,
-      "title": "Multifactor (YC F25) is hiring an agent infrastructure engineer in San Francisco",
-      "url": "https://www.ycombinator.com/companies/multifactor/jobs/JR7YPJD-senior-software-engineer-agent-infrastructure",
-      "domain": "ycombinator.com",
+      "title": "Formal Methods Theater",
+      "url": "https://buttondown.com/hillelwayne/archive/formal-methods-theater",
+      "domain": "buttondown.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
-      "firstSource": "Hacker News front",
+      "firstSource": "Lobsters",
       "sources": [
-        "Hacker News front"
+        "Lobsters"
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.4,
-      "firstSeen": "2026-12-10T21:49:11.597Z",
+      "ageHours": 0.3,
+      "firstSeen": "2026-12-11T01:51:52.881Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
       "chapters": [],
-      "topic": "business_or_market",
-      "demoted": false
+      "demoted": true
     },
     {
       "rank": 21,
-      "title": "Seeing the future",
-      "url": "https://www.lesswrong.com/posts/ZadWkaJmAmDmL9xBJ/seeing-the-future",
+      "title": "Show HN: Dittoly – Orchestrate anything, Approved by people",
+      "url": "https://github.com/SudoDevStudio/dittoly",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.7,
+      "firstSeen": "2026-12-11T01:51:52.881Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 22,
+      "title": "Show HN: Lean 4 formalization of the Ashkenazi Ketubah and Tanaim",
+      "url": "https://github.com/matanyall/lean-ketubah",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1,
+      "firstSeen": "2026-12-11T01:51:52.881Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 23,
+      "title": "You can just do things",
+      "url": "https://www.lesswrong.com/posts/EYT5WMyW44LMDcwfW/you-can-just-do-things",
       "domain": "lesswrong.com",
       "tier": 0,
       "tierLabel": "Live Signal",
@@ -575,16 +619,16 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.5,
-      "firstSeen": "2026-12-10T21:49:11.597Z",
+      "ageHours": 1.6,
+      "firstSeen": "2026-12-11T01:51:52.881Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
       "chapters": [],
-      "demoted": false
+      "demoted": true
     },
     {
-      "rank": 22,
+      "rank": 24,
       "title": "Taste Is a Chess-Like Skill",
       "url": "https://www.lesswrong.com/posts/Jvg8thm7LWzZd9Cpw/taste-is-a-chess-like-skill",
       "domain": "lesswrong.com",
@@ -597,7 +641,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.8,
+      "ageHours": 2,
       "firstSeen": "2026-12-11T00:47:40.010Z",
       "heating": false,
       "travelled": false,
@@ -606,7 +650,7 @@
       "demoted": true
     },
     {
-      "rank": 23,
+      "rank": 25,
       "title": "Breaking HDCP 2.x – Part 1: Keys in the Firmware",
       "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
       "domain": "binary.ninja",
@@ -619,7 +663,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.1,
+      "ageHours": 2.3,
       "firstSeen": "2026-12-11T00:47:40.010Z",
       "heating": false,
       "travelled": false,
@@ -628,7 +672,7 @@
       "demoted": true
     },
     {
-      "rank": 24,
+      "rank": 26,
       "title": "Show HN: I built a desktop app for creating and exporting color systems",
       "url": "https://colorschemer.com/app",
       "domain": "colorschemer.com",
@@ -641,7 +685,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.2,
+      "ageHours": 2.4,
       "firstSeen": "2026-12-11T00:47:40.010Z",
       "heating": false,
       "travelled": false,
@@ -650,7 +694,7 @@
       "demoted": true
     },
     {
-      "rank": 25,
+      "rank": 27,
       "title": "The Centered J-Lens",
       "url": "https://www.lesswrong.com/posts/JCJWfr7t6sKy4cwWw/the-centered-j-lens-1",
       "domain": "lesswrong.com",
@@ -663,7 +707,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.8,
+      "ageHours": 3,
       "firstSeen": "2026-12-10T23:48:40.682Z",
       "heating": false,
       "travelled": false,
@@ -672,7 +716,7 @@
       "demoted": true
     },
     {
-      "rank": 26,
+      "rank": 28,
       "title": "Show HN: Daybook – an offline-first calendar that syncs with one QR scan",
       "url": "https://github.com/Madhav064/Daybook",
       "domain": "github.com",
@@ -685,7 +729,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.2,
+      "ageHours": 3.3,
       "firstSeen": "2026-12-10T22:48:48.088Z",
       "heating": false,
       "travelled": false,
@@ -694,7 +738,7 @@
       "demoted": true
     },
     {
-      "rank": 27,
+      "rank": 29,
       "title": "Show HN: Backclip – A RAM-only rolling screen buffer for macOS",
       "url": "https://backclip.app/",
       "domain": "backclip.app",
@@ -707,52 +751,8 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.2,
+      "ageHours": 3.4,
       "firstSeen": "2026-12-10T22:48:48.088Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 28,
-      "title": "Show HN: Local-first Chrome extension to copy HTML tables to Notion/CSV (no sub)",
-      "url": "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
-      "domain": "flymilkbear.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3.2,
-      "firstSeen": "2026-12-10T22:48:48.088Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 29,
-      "title": "Foreign Hackers Reportedly Breached U.S. Cyber Command",
-      "url": "https://www.forbes.com/sites/maryroeloffs/2026/12/10/foreign-hackers-reportedly-breached-us-cyber-command",
-      "domain": "forbes.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3.3,
-      "firstSeen": "2026-12-11T00:47:40.010Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
@@ -761,9 +761,9 @@
     },
     {
       "rank": 30,
-      "title": "Show HN: PalmOS.css – a faithful CSS recreation of the Palm OS for web",
-      "url": "https://johnnywon.github.io/palmOS.css/duo",
-      "domain": "johnnywon.github.io",
+      "title": "Show HN: Local-first Chrome extension to copy HTML tables to Notion/CSV (no sub)",
+      "url": "https://flymilkbear.com/blog/table-capture-alternative-no-subscription-tableclip-2026",
+      "domain": "flymilkbear.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -783,9 +783,31 @@
     },
     {
       "rank": 31,
-      "title": "Show HN: Detour – Free open-source SSH/SFTP client for Teams",
-      "url": "https://detourssh.com/",
-      "domain": "detourssh.com",
+      "title": "Foreign Hackers Reportedly Breached U.S. Cyber Command",
+      "url": "https://www.forbes.com/sites/maryroeloffs/2026/12/10/foreign-hackers-reportedly-breached-us-cyber-command",
+      "domain": "forbes.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 3.5,
+      "firstSeen": "2026-12-11T00:47:40.010Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 32,
+      "title": "Show HN: PalmOS.css – a faithful CSS recreation of the Palm OS for web",
+      "url": "https://johnnywon.github.io/palmOS.css/duo",
+      "domain": "johnnywon.github.io",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -804,7 +826,29 @@
       "demoted": true
     },
     {
-      "rank": 32,
+      "rank": 33,
+      "title": "Show HN: Detour – Free open-source SSH/SFTP client for Teams",
+      "url": "https://detourssh.com/",
+      "domain": "detourssh.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 3.8,
+      "firstSeen": "2026-12-10T22:48:48.088Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 34,
       "title": "Show HN: The Last Waltz, but in Chinese",
       "url": "https://twitter.com/aaaronwill/status/2131095971203620966",
       "domain": "twitter.com",
@@ -817,7 +861,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.7,
+      "ageHours": 3.9,
       "firstSeen": "2026-12-10T22:48:48.088Z",
       "heating": false,
       "travelled": false,
@@ -826,7 +870,7 @@
       "demoted": true
     },
     {
-      "rank": 33,
+      "rank": 35,
       "title": "Show HN: Hyperion-Zero VSTE – no_std Rust SHA-256 state sealing",
       "url": "https://github.com/cypher-security-labs/hyperion-zero-vste",
       "domain": "github.com",
@@ -839,51 +883,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.7,
-      "firstSeen": "2026-12-10T22:48:48.088Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 34,
-      "title": "VAGUE Desktop Project",
-      "url": "https://vague-desktop.org/",
-      "domain": "vague-desktop.org",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Lobsters",
-      "sources": [
-        "Lobsters"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4,
-      "firstSeen": "2026-12-10T21:49:11.597Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 35,
-      "title": "Show HN: Run Mullvad VPN and Tailscale Together on macOS",
-      "url": "https://github.com/wiztek-llc/mullscale",
-      "domain": "github.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.1,
+      "ageHours": 3.9,
       "firstSeen": "2026-12-10T22:48:48.088Z",
       "heating": false,
       "travelled": false,
@@ -893,15 +893,15 @@
     },
     {
       "rank": 36,
-      "title": "Show HN: I made a city simulation for startups where founders can walk and meet",
-      "url": "https://news.ycombinator.com/item?id=50844887",
-      "domain": "news.ycombinator.com",
+      "title": "VAGUE Desktop Project",
+      "url": "https://vague-desktop.org/",
+      "domain": "vague-desktop.org",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
-      "firstSource": "Show HN",
+      "firstSource": "Lobsters",
       "sources": [
-        "Show HN"
+        "Lobsters"
       ],
       "nSources": 1,
       "nFam": 1,
@@ -915,6 +915,50 @@
     },
     {
       "rank": 37,
+      "title": "Show HN: Run Mullvad VPN and Tailscale Together on macOS",
+      "url": "https://github.com/wiztek-llc/mullscale",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 4.3,
+      "firstSeen": "2026-12-10T22:48:48.088Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 38,
+      "title": "Show HN: I made a city simulation for startups where founders can walk and meet",
+      "url": "https://news.ycombinator.com/item?id=50844887",
+      "domain": "news.ycombinator.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 4.3,
+      "firstSeen": "2026-12-10T21:49:11.597Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 39,
       "title": "Show HN: Aurral – Open-source music server and desktop app to replace Spotify",
       "url": "https://github.com/lklynet/aurral",
       "domain": "github.com",
@@ -927,7 +971,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.1,
+      "ageHours": 4.3,
       "firstSeen": "2026-12-10T21:49:11.597Z",
       "heating": false,
       "travelled": false,
@@ -936,7 +980,7 @@
       "demoted": true
     },
     {
-      "rank": 38,
+      "rank": 40,
       "title": "Structural vs Relational Information in Science",
       "url": "https://www.lesswrong.com/posts/5sTX94wpRjTaDJL2i/structural-vs-relational-information-in-science",
       "domain": "lesswrong.com",
@@ -949,51 +993,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.2,
-      "firstSeen": "2026-12-10T21:49:11.597Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 39,
-      "title": "Show HN: ASCII Studio, turn any image into animated ASCII art in the browser",
-      "url": "https://ascii.kushagraswami.com/",
-      "domain": "ascii.kushagraswami.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.2,
-      "firstSeen": "2026-12-10T21:49:11.597Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 40,
-      "title": "A 10x faster Hebrew Date algorithm",
-      "url": "https://www.benjoffe.com/fast-hebrew-date",
-      "domain": "benjoffe.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Lobsters",
-      "sources": [
-        "Lobsters"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.4,
+      "ageHours": 4.3,
       "firstSeen": "2026-12-10T21:49:11.597Z",
       "heating": false,
       "travelled": false,
