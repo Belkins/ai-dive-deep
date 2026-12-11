@@ -1,22 +1,22 @@
 {
   "date": "2026-12-11",
-  "generated": "2026-12-11T20:34:51.593Z",
+  "generated": "2026-12-11T20:48:29.589Z",
   "count": 40,
   "stats": {
     "relevance": {
-      "demoted": 25
+      "demoted": 27
     },
     "feedsTotal": 78,
     "feedsLive": 67,
-    "itemsTracked": 20523,
+    "itemsTracked": 20533,
     "travellingFires": 17,
     "sinceFirstSeen": "2026-06-12T22:36:02.122Z"
   },
   "summary": {
     "byStage": {
       "Papers": 0,
-      "Repos": 0,
-      "Community": 40,
+      "Repos": 1,
+      "Community": 39,
       "Analysis": 0
     },
     "byTier": {
@@ -24,24 +24,24 @@
     },
     "flow": {
       "Papers": 264,
-      "Repos": 11,
-      "Community": 311,
+      "Repos": 12,
+      "Community": 320,
       "Analysis": 28
     },
     "newToday": 40,
     "heatingNow": 3,
     "travelledNow": 0,
     "medianLeadHours": 4.6,
-    "freshestHours": 0.8,
-    "oldestSurvivorHours": 7.4,
+    "freshestHours": 0.2,
+    "oldestSurvivorHours": 7.6,
     "topDomains": [
       {
         "domain": "github.com",
-        "count": 7
+        "count": 10
       },
       {
         "domain": "lesswrong.com",
-        "count": 6
+        "count": 5
       },
       {
         "domain": "apps.apple.com",
@@ -109,6 +109,54 @@
   "items": [
     {
       "rank": 1,
+      "title": "Evaluating and Improving Natural Language Autoencoders",
+      "url": "https://www.lesswrong.com/posts/MPrF5Smyrkz98vMxB/evaluating-and-improving-natural-language-autoencoders",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.7,
+      "firstSeen": "2026-12-11T20:48:26.889Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [
+        "25-evals-or-hope"
+      ],
+      "topic": "research_paper",
+      "demoted": false
+    },
+    {
+      "rank": 2,
+      "title": "v2.1.346",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Repos",
+      "firstSource": "Claude Code releases",
+      "sources": [
+        "Claude Code releases"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.9,
+      "firstSeen": "2026-12-11T20:48:26.889Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "tooling_or_framework",
+      "demoted": false
+    },
+    {
+      "rank": 3,
       "title": "A Statement from Cryptography Researchers",
       "url": "https://cryptography-letter.ai/",
       "domain": "cryptography-letter.ai",
@@ -123,7 +171,7 @@
       ],
       "nSources": 3,
       "nFam": 2,
-      "ageHours": 7.4,
+      "ageHours": 7.6,
       "firstSeen": "2026-12-11T16:49:40.882Z",
       "heating": true,
       "travelled": false,
@@ -132,7 +180,7 @@
       "demoted": false
     },
     {
-      "rank": 2,
+      "rank": 4,
       "title": "Show HN: Snipmill – compress, trim, convert and transcribe video and audio",
       "url": "https://snipmill.com/",
       "domain": "snipmill.com",
@@ -145,7 +193,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.3,
+      "ageHours": 1.5,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
@@ -154,7 +202,7 @@
       "demoted": false
     },
     {
-      "rank": 3,
+      "rank": 5,
       "title": "GPT-6.3 Astra",
       "url": "https://openai.com/index/introducing-gpt-6-3-astra",
       "domain": "openai.com",
@@ -164,11 +212,12 @@
       "firstSource": "HN 200+ points",
       "sources": [
         "HN 200+ points",
-        "Hacker News front"
+        "Hacker News front",
+        "Hacker News best"
       ],
-      "nSources": 2,
+      "nSources": 3,
       "nFam": 1,
-      "ageHours": 1.6,
+      "ageHours": 1.8,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
@@ -178,7 +227,7 @@
       "demoted": false
     },
     {
-      "rank": 4,
+      "rank": 6,
       "title": "What insurance claims say about Waymo safety",
       "url": "https://www.swissre.com/reinsurance/insights/waymo-safety.html",
       "domain": "swissre.com",
@@ -191,7 +240,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.7,
+      "ageHours": 1.9,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
@@ -201,7 +250,7 @@
       "demoted": false
     },
     {
-      "rank": 5,
+      "rank": 7,
       "title": "Show HN: HeadStart – Webcam head tracking for 100+ non-simulator games",
       "url": "https://headstart.decoupled.cam/announcement",
       "domain": "headstart.decoupled.cam",
@@ -214,7 +263,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.9,
+      "ageHours": 2.1,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
@@ -223,7 +272,7 @@
       "demoted": false
     },
     {
-      "rank": 6,
+      "rank": 8,
       "title": "The Nuclear Freeze movement offers an invaluable blueprint for AI safety",
       "url": "https://www.lesswrong.com/posts/HtpZesgvFmEXmkBHu/the-nuclear-freeze-movement-offers-an-invaluable-blueprint",
       "domain": "lesswrong.com",
@@ -236,7 +285,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.4,
+      "ageHours": 2.6,
       "firstSeen": "2026-12-11T18:49:15.823Z",
       "heating": false,
       "travelled": false,
@@ -246,7 +295,7 @@
       "demoted": false
     },
     {
-      "rank": 7,
+      "rank": 9,
       "title": "Show HN: Local agent memory that learns from agent trajectories, in Rust",
       "url": "https://github.com/A79-ai/ampup-memory",
       "domain": "github.com",
@@ -259,7 +308,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.4,
+      "ageHours": 2.6,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
@@ -269,7 +318,7 @@
       "demoted": false
     },
     {
-      "rank": 8,
+      "rank": 10,
       "title": "Show HN: Epicenter – Agent skills that stop AI from building everything",
       "url": "https://github.com/kakiadev/epicenter",
       "domain": "github.com",
@@ -282,7 +331,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.5,
+      "ageHours": 2.7,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
@@ -292,7 +341,7 @@
       "demoted": false
     },
     {
-      "rank": 9,
+      "rank": 11,
       "title": "GPT-6 models can perform steganographic message passing without CoT",
       "url": "https://www.lesswrong.com/posts/jxsCKKWtTAoqxwWKd/gpt-6-models-can-perform-steganographic-message-passing",
       "domain": "lesswrong.com",
@@ -305,65 +354,19 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.7,
-      "firstSeen": "2026-12-11T18:49:15.823Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": false
-    },
-    {
-      "rank": 10,
-      "title": "Show HN: Get OpenAI's Patented Scrolling",
-      "url": "https://kylestanfield.com/gpt-scroll",
-      "domain": "kylestanfield.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.8,
-      "firstSeen": "2026-12-11T18:49:15.823Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "tooling_or_framework",
-      "demoted": false
-    },
-    {
-      "rank": 11,
-      "title": "Von Neumann Machine Ethics",
-      "url": "https://www.lesswrong.com/posts/H6ixpcMEsT365Z4Q9/von-neumann-machine-ethics",
-      "domain": "lesswrong.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "LessWrong",
-      "sources": [
-        "LessWrong"
-      ],
-      "nSources": 1,
-      "nFam": 1,
       "ageHours": 2.9,
-      "firstSeen": "2026-12-11T17:48:49.943Z",
+      "firstSeen": "2026-12-11T18:49:15.823Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
       "chapters": [],
-      "topic": "policy_or_safety",
       "demoted": false
     },
     {
       "rank": 12,
-      "title": "Show HN: Pinin – Photo restoration, colorization and repair",
-      "url": "https://pinin.ai/",
-      "domain": "pinin.ai",
+      "title": "Show HN: Get OpenAI's Patented Scrolling",
+      "url": "https://kylestanfield.com/gpt-scroll",
+      "domain": "kylestanfield.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -384,54 +387,8 @@
     },
     {
       "rank": 13,
-      "title": "We May Not Need Backpropagation to Fine-Tune LLMs Anymore",
-      "url": "https://arxiv.org/abs/2509.24372",
-      "domain": "arxiv.org",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3.4,
-      "firstSeen": "2026-12-11T18:49:15.823Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "research_paper",
-      "demoted": false
-    },
-    {
-      "rank": 14,
-      "title": "I asked my agent for a Kubernetes cluster. It built me Buubernetes",
-      "url": "https://blog.nginx.org/blog/i-asked-my-agent-for-a-kubernetes-cluster-it-built-me-buubernetes-complete-with-nginx-gateway-fabric-your-agent-can-do-it-to",
-      "domain": "blog.nginx.org",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3.5,
-      "firstSeen": "2026-12-11T17:48:49.943Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "operator_practice",
-      "demoted": false
-    },
-    {
-      "rank": 15,
-      "title": "Red-Teaming Multi-Agent Attacks for Loss-of-Control Risks",
-      "url": "https://www.lesswrong.com/posts/Mm2HYL7dyYJg8fdYe/red-teaming-multi-agent-attacks-for-loss-of-control-risks-1",
+      "title": "Von Neumann Machine Ethics",
+      "url": "https://www.lesswrong.com/posts/H6ixpcMEsT365Z4Q9/von-neumann-machine-ethics",
       "domain": "lesswrong.com",
       "tier": 0,
       "tierLabel": "Live Signal",
@@ -442,19 +399,17 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.5,
+      "ageHours": 3.1,
       "firstSeen": "2026-12-11T17:48:49.943Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
-      "chapters": [
-        "25-evals-or-hope"
-      ],
+      "chapters": [],
       "topic": "policy_or_safety",
       "demoted": false
     },
     {
-      "rank": 16,
+      "rank": 14,
       "title": "RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards",
       "url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard",
       "domain": "riscv.org",
@@ -468,7 +423,7 @@
       ],
       "nSources": 2,
       "nFam": 2,
-      "ageHours": 2.2,
+      "ageHours": 2.4,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": true,
       "travelled": false,
@@ -477,7 +432,7 @@
       "demoted": true
     },
     {
-      "rank": 17,
+      "rank": 15,
       "title": "jank is being renamed to ClojureNative",
       "url": "https://jank-lang.org/blog/2026-12-11-clojurenative",
       "domain": "jank-lang.org",
@@ -491,7 +446,7 @@
       ],
       "nSources": 2,
       "nFam": 2,
-      "ageHours": 2.4,
+      "ageHours": 2.6,
       "firstSeen": "2026-12-11T18:49:15.823Z",
       "heating": true,
       "travelled": false,
@@ -500,7 +455,161 @@
       "demoted": true
     },
     {
+      "rank": 16,
+      "title": "Show HN: The author of a 1993 DOS game let me make an official sequel",
+      "url": "https://redhook.specr.net/",
+      "domain": "redhook.specr.net",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.2,
+      "firstSeen": "2026-12-11T20:48:26.889Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 17,
+      "title": "Show HN: 3D Interactive Guide to Dithering",
+      "url": "https://devonperoutky.com/dithering",
+      "domain": "devonperoutky.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.3,
+      "firstSeen": "2026-12-11T20:48:26.889Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
       "rank": 18,
+      "title": "IBM banning communications about HashiCorp incident",
+      "url": "https://twitter.com/GergelyOrosz/status/2131474363119800642",
+      "domain": "twitter.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.5,
+      "firstSeen": "2026-12-11T20:48:26.889Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 19,
+      "title": "Show HN: Built a hand drawn octopus desktop pet",
+      "url": "https://www.hiokipi.com/",
+      "domain": "hiokipi.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.6,
+      "firstSeen": "2026-12-11T20:48:26.889Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 20,
+      "title": "Fault-Tolerant Industrial Networks: Lessons Senior Engineers Learn the Hard Way",
+      "url": "https://iiotjob.com/blog/designing-fault-tolerant-industrial-networks-lessons-only-senior-engineers-learn",
+      "domain": "iiotjob.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.9,
+      "firstSeen": "2026-12-11T20:48:26.889Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 21,
+      "title": "Show HN: Kavero Studio – Open-source design canvas where you own everything",
+      "url": "https://github.com/Arnob1998/Kavero-Studio",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1,
+      "firstSeen": "2026-12-11T20:48:26.889Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 22,
+      "title": "Show HN: Hot-ui – Sub-5ms hot reload for Rust GPUI apps, no dylibs",
+      "url": "https://github.com/Jccorzo/hot-ui",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1,
+      "firstSeen": "2026-12-11T20:48:26.889Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 23,
       "title": "Show HN: Geminids 2026 local viewing window and radiant altitude calculator",
       "url": "https://starport.im/geminids",
       "domain": "starport.im",
@@ -513,7 +622,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 0.8,
+      "ageHours": 1.1,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
@@ -522,7 +631,7 @@
       "demoted": true
     },
     {
-      "rank": 19,
+      "rank": 24,
       "title": "Show HN: OpenTaco – an open source HashiCorp Terraform cloud alternative",
       "url": "https://github.com/diggerhq/digger",
       "domain": "github.com",
@@ -535,7 +644,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1,
+      "ageHours": 1.3,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
@@ -544,7 +653,7 @@
       "demoted": true
     },
     {
-      "rank": 20,
+      "rank": 25,
       "title": "Show HN: LDSA - Zero-dependency Rust DSD codec, 2x faster than WavPack",
       "url": "https://github.com/MarcusBrammeier/ldsa",
       "domain": "github.com",
@@ -557,7 +666,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.2,
+      "ageHours": 1.4,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
@@ -566,7 +675,7 @@
       "demoted": true
     },
     {
-      "rank": 21,
+      "rank": 26,
       "title": "In Praise of Beeminder",
       "url": "https://www.lesswrong.com/posts/ps3FYmiKXYuxzPKca/in-praise-of-beeminder",
       "domain": "lesswrong.com",
@@ -579,7 +688,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.3,
+      "ageHours": 1.6,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
@@ -588,54 +697,10 @@
       "demoted": true
     },
     {
-      "rank": 22,
+      "rank": 27,
       "title": "Show HN: NightChapter, an audiobook player that shows where you fell asleep",
       "url": "https://apps.apple.com/us/app/nightchapter-sleep-audiobooks/id6824665083",
       "domain": "apps.apple.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 1.7,
-      "firstSeen": "2026-12-11T19:49:01.570Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 23,
-      "title": "Show HN: 3D sun exposure simulation for the Netherlands",
-      "url": "https://en.zonneuren.nl/",
-      "domain": "en.zonneuren.nl",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 1.7,
-      "firstSeen": "2026-12-11T19:49:01.570Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 24,
-      "title": "Show HN: Dazzle – A safe programming language with more aliasing than Rust",
-      "url": "https://dazzle-lang.github.io/",
-      "domain": "dazzle-lang.github.io",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -654,10 +719,10 @@
       "demoted": true
     },
     {
-      "rank": 25,
-      "title": "Show HN: 500k clocks available for your macOS desktop",
-      "url": "https://apps.apple.com/us/app/facer-desktop-clock/id6788139573?mt=12",
-      "domain": "apps.apple.com",
+      "rank": 28,
+      "title": "Show HN: 3D sun exposure simulation for the Netherlands",
+      "url": "https://en.zonneuren.nl/",
+      "domain": "en.zonneuren.nl",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -667,7 +732,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2,
+      "ageHours": 1.9,
       "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
@@ -676,10 +741,10 @@
       "demoted": true
     },
     {
-      "rank": 26,
-      "title": "Show HN: Palm WebOS ported to iPod Nano 7G",
-      "url": "https://github.com/Shimku/OSoniPodNano",
-      "domain": "github.com",
+      "rank": 29,
+      "title": "Show HN: Dazzle – A safe programming language with more aliasing than Rust",
+      "url": "https://dazzle-lang.github.io/",
+      "domain": "dazzle-lang.github.io",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -698,77 +763,10 @@
       "demoted": true
     },
     {
-      "rank": 27,
-      "title": "Dark Mode for HN (Request)",
-      "url": "https://news.ycombinator.com/item?id=50856923",
-      "domain": "news.ycombinator.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front",
-        "Ask HN 100+ points"
-      ],
-      "nSources": 2,
-      "nFam": 1,
-      "ageHours": 2.2,
-      "firstSeen": "2026-12-11T18:49:15.823Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 28,
-      "title": "Show HN: An interactive teardown of PDF accessibility remediatio",
-      "url": "https://pdfhound.com/examples/pdf-teardown",
-      "domain": "pdfhound.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.2,
-      "firstSeen": "2026-12-11T19:49:01.570Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 29,
-      "title": "Show HN: Sunopole – Poland's first independent search engine in 14 years",
-      "url": "https://sunopole.synthegrid.com/",
-      "domain": "sunopole.synthegrid.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.3,
-      "firstSeen": "2026-12-11T19:49:01.570Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
       "rank": 30,
-      "title": "Show HN: ImageStash – A local image/GIF picker",
-      "url": "https://github.com/BrianWeiHaoMa/ImageStash",
-      "domain": "github.com",
+      "title": "Show HN: 500k clocks available for your macOS desktop",
+      "url": "https://apps.apple.com/us/app/facer-desktop-clock/id6788139573?mt=12",
+      "domain": "apps.apple.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -788,15 +786,15 @@
     },
     {
       "rank": 31,
-      "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
-      "url": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process",
-      "domain": "blog.projectnightcrawler.dev",
+      "title": "Show HN: Palm WebOS ported to iPod Nano 7G",
+      "url": "https://github.com/Shimku/OSoniPodNano",
+      "domain": "github.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
-      "firstSource": "Hacker News front",
+      "firstSource": "Show HN",
       "sources": [
-        "Hacker News front"
+        "Show HN"
       ],
       "nSources": 1,
       "nFam": 1,
@@ -810,17 +808,18 @@
     },
     {
       "rank": 32,
-      "title": "Crush v1.0.0",
-      "url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
-      "domain": "github.com",
+      "title": "Dark Mode for HN (Request)",
+      "url": "https://news.ycombinator.com/item?id=50856923",
+      "domain": "news.ycombinator.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
       "firstSource": "Hacker News front",
       "sources": [
-        "Hacker News front"
+        "Hacker News front",
+        "Ask HN 100+ points"
       ],
-      "nSources": 1,
+      "nSources": 2,
       "nFam": 1,
       "ageHours": 2.5,
       "firstSeen": "2026-12-11T18:49:15.823Z",
@@ -832,9 +831,53 @@
     },
     {
       "rank": 33,
-      "title": "Show HN: I put my 3D printer on the Internet",
-      "url": "https://place.tomgroenwoldt.de/",
-      "domain": "place.tomgroenwoldt.de",
+      "title": "Show HN: An interactive teardown of PDF accessibility remediatio",
+      "url": "https://pdfhound.com/examples/pdf-teardown",
+      "domain": "pdfhound.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.5,
+      "firstSeen": "2026-12-11T19:49:01.570Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 34,
+      "title": "Show HN: Sunopole – Poland's first independent search engine in 14 years",
+      "url": "https://sunopole.synthegrid.com/",
+      "domain": "sunopole.synthegrid.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.5,
+      "firstSeen": "2026-12-11T19:49:01.570Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 35,
+      "title": "Show HN: ImageStash – A local image/GIF picker",
+      "url": "https://github.com/BrianWeiHaoMa/ImageStash",
+      "domain": "github.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -853,7 +896,73 @@
       "demoted": true
     },
     {
-      "rank": 34,
+      "rank": 36,
+      "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
+      "url": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process",
+      "domain": "blog.projectnightcrawler.dev",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.6,
+      "firstSeen": "2026-12-11T19:49:01.570Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 37,
+      "title": "Crush v1.0.0",
+      "url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.7,
+      "firstSeen": "2026-12-11T18:49:15.823Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 38,
+      "title": "Show HN: I put my 3D printer on the Internet",
+      "url": "https://place.tomgroenwoldt.de/",
+      "domain": "place.tomgroenwoldt.de",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.8,
+      "firstSeen": "2026-12-11T19:49:01.570Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 39,
       "title": "Show HN: Car-Forum – everyday car owner discussion forum (open-source)",
       "url": "https://car-forum.hesamian.com/",
       "domain": "car-forum.hesamian.com",
@@ -866,7 +975,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.8,
+      "ageHours": 3,
       "firstSeen": "2026-12-11T18:49:15.823Z",
       "heating": false,
       "travelled": false,
@@ -875,7 +984,7 @@
       "demoted": true
     },
     {
-      "rank": 35,
+      "rank": 40,
       "title": "Lean is cool, but have you heard of Dafny?",
       "url": "https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny",
       "domain": "gavinray97.github.io",
@@ -888,119 +997,8 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.9,
-      "firstSeen": "2026-12-11T19:49:01.570Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 36,
-      "title": "Show HN: Gate – a login with no typed password, so a recording can't steal it",
-      "url": "https://gatecybertech.com/",
-      "domain": "gatecybertech.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.9,
-      "firstSeen": "2026-12-11T18:49:15.823Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 37,
-      "title": "Secret Squares: Why Do Quadratic Forms Rule Physics?",
-      "url": "https://galileo-unbound.blog/2026/12/02/secret-squares-why-do-quadratic-forms-rule-physics",
-      "domain": "galileo-unbound.blog",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3,
-      "firstSeen": "2026-12-11T18:49:15.823Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 38,
-      "title": "Show HN: Zen Garden – Take a calming break and create your own Zen garden",
-      "url": "https://zen-garden.app/",
-      "domain": "zen-garden.app",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3,
-      "firstSeen": "2026-12-11T18:49:15.823Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 39,
-      "title": "Pivots, Warnings and Revealed Preferences",
-      "url": "https://www.lesswrong.com/posts/GWgDFrBrJtwWKRNQ8/pivots-warnings-and-revealed-preferences",
-      "domain": "lesswrong.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "LessWrong",
-      "sources": [
-        "LessWrong"
-      ],
-      "nSources": 1,
-      "nFam": 1,
       "ageHours": 3.1,
-      "firstSeen": "2026-12-11T17:48:49.943Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 40,
-      "title": "Revealed: UK Police Are Using Phone-Extraction Technology Against Activists",
-      "url": "https://zeteo.uk/p/revealed-how-uk-police-use-phone",
-      "domain": "zeteo.uk",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front",
-        "HN 200+ points"
-      ],
-      "nSources": 2,
-      "nFam": 1,
-      "ageHours": 3.3,
-      "firstSeen": "2026-12-11T18:49:15.823Z",
+      "firstSeen": "2026-12-11T19:49:01.570Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
