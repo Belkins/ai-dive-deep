@@ -1,14 +1,14 @@
 {
   "date": "2026-12-19",
-  "generated": "2026-12-19T00:27:06.663Z",
+  "generated": "2026-12-19T00:36:43.208Z",
   "count": 40,
   "stats": {
     "relevance": {
-      "demoted": 17
+      "demoted": 16
     },
     "feedsTotal": 78,
-    "feedsLive": 67,
-    "itemsTracked": 22743,
+    "feedsLive": 66,
+    "itemsTracked": 22749,
     "travellingFires": 21,
     "sinceFirstSeen": "2026-06-12T22:36:02.122Z"
   },
@@ -26,15 +26,15 @@
     "flow": {
       "Papers": 334,
       "Repos": 4,
-      "Community": 323,
+      "Community": 329,
       "Analysis": 33
     },
     "newToday": 39,
-    "heatingNow": 1,
+    "heatingNow": 2,
     "travelledNow": 0,
     "medianLeadHours": 4,
-    "freshestHours": 1,
-    "oldestSurvivorHours": 120.5,
+    "freshestHours": 0.3,
+    "oldestSurvivorHours": 120.6,
     "topDomains": [
       {
         "domain": "github.com",
@@ -42,11 +42,11 @@
       },
       {
         "domain": "lesswrong.com",
-        "count": 7
+        "count": 6
       },
       {
-        "domain": "avartha.ai",
-        "count": 1
+        "domain": "arxiv.org",
+        "count": 2
       }
     ]
   },
@@ -110,56 +110,56 @@
   "items": [
     {
       "rank": 1,
-      "title": "A Cascaded Approach to Duplex Problems",
-      "url": "https://avartha.ai/blog/cascaded-approach-to-duplex",
-      "domain": "avartha.ai",
+      "title": "Three bugs in Anthropic's verified Rattle parser",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser",
+      "domain": "modulovalue.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
       "firstSource": "Lobsters",
       "sources": [
-        "Lobsters"
+        "Lobsters",
+        "Hacker News front"
       ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 1,
+      "nSources": 2,
+      "nFam": 2,
+      "ageHours": 1.3,
       "firstSeen": "2026-12-18T23:34:29.463Z",
-      "heating": false,
+      "heating": true,
       "travelled": false,
       "leadHours": null,
       "chapters": [],
+      "topic": "tooling_or_framework",
       "demoted": false
     },
     {
       "rank": 2,
-      "title": "Adversarial Ablation as a More Robust Metric for Mechanistic Interpretability",
-      "url": "https://www.lesswrong.com/posts/NfpRDqzJXafv7qgeq/adversarial-ablation-as-a-more-robust-metric-for-mechanistic",
-      "domain": "lesswrong.com",
+      "title": "Show HN: Ronce – Agent-ready open-source infra inventory and dependency map",
+      "url": "https://github.com/tirai-ai/ronce",
+      "domain": "github.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
-      "firstSource": "LessWrong",
+      "firstSource": "Show HN",
       "sources": [
-        "LessWrong"
+        "Show HN"
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1,
-      "firstSeen": "2026-12-18T23:34:29.463Z",
+      "ageHours": 0.4,
+      "firstSeen": "2026-12-19T00:36:19.179Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
-      "chapters": [
-        "25-evals-or-hope"
-      ],
-      "topic": "research_paper",
+      "chapters": [],
+      "topic": "tooling_or_framework",
       "demoted": false
     },
     {
       "rank": 3,
-      "title": "Three bugs in Anthropic's verified Rattle parser",
-      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser",
-      "domain": "modulovalue.com",
+      "title": "A Cascaded Approach to Duplex Problems",
+      "url": "https://avartha.ai/blog/cascaded-approach-to-duplex",
+      "domain": "avartha.ai",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -175,11 +175,57 @@
       "travelled": false,
       "leadHours": null,
       "chapters": [],
-      "topic": "tooling_or_framework",
       "demoted": false
     },
     {
       "rank": 4,
+      "title": "Adversarial Ablation as a More Robust Metric for Mechanistic Interpretability",
+      "url": "https://www.lesswrong.com/posts/NfpRDqzJXafv7qgeq/adversarial-ablation-as-a-more-robust-metric-for-mechanistic",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.2,
+      "firstSeen": "2026-12-18T23:34:29.463Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [
+        "25-evals-or-hope"
+      ],
+      "topic": "research_paper",
+      "demoted": false
+    },
+    {
+      "rank": 5,
+      "title": "LePallas: Lean-Assisted Formal Verification of TPU Pallas Kernels",
+      "url": "https://arxiv.org/abs/2612.14168",
+      "domain": "arxiv.org",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.4,
+      "firstSeen": "2026-12-19T00:36:19.179Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": false
+    },
+    {
+      "rank": 6,
       "title": "Show HN: Contextlift, a zero-LLM SQL trap X-ray and eval tool for agents",
       "url": "https://github.com/moutasemalakkad/context-lift",
       "domain": "github.com",
@@ -192,7 +238,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.2,
+      "ageHours": 1.4,
       "firstSeen": "2026-12-18T23:34:29.463Z",
       "heating": false,
       "travelled": false,
@@ -204,7 +250,7 @@
       "demoted": false
     },
     {
-      "rank": 5,
+      "rank": 7,
       "title": "Show HN: AI Music Self Hosted Studio",
       "url": "https://github.com/citizenadam/kingbalancemusic",
       "domain": "github.com",
@@ -217,7 +263,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.4,
+      "ageHours": 1.5,
       "firstSeen": "2026-12-18T23:34:29.463Z",
       "heating": false,
       "travelled": false,
@@ -227,7 +273,7 @@
       "demoted": false
     },
     {
-      "rank": 6,
+      "rank": 8,
       "title": "Show HN: Local AI terminal tools over llama.cpp and Markdown knowledge",
       "url": "https://github.com/Dmytroportianka/local-ai-toolkit",
       "domain": "github.com",
@@ -240,7 +286,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.4,
+      "ageHours": 1.5,
       "firstSeen": "2026-12-18T23:34:29.463Z",
       "heating": false,
       "travelled": false,
@@ -250,7 +296,7 @@
       "demoted": false
     },
     {
-      "rank": 7,
+      "rank": 9,
       "title": "Show HN: AutoInsuranceBench – 22% score from Muse, Instinct, Hark",
       "url": "https://go-foresee.com/blog/autoinsurancebench",
       "domain": "go-foresee.com",
@@ -263,7 +309,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.7,
+      "ageHours": 1.9,
       "firstSeen": "2026-12-18T23:34:29.463Z",
       "heating": false,
       "travelled": false,
@@ -275,7 +321,7 @@
       "demoted": false
     },
     {
-      "rank": 8,
+      "rank": 10,
       "title": "Show HN: Distribution Factory – Manage Ad Campaigns from Claude Code or Codex",
       "url": "https://telosplatforms.com/products/distribution-factory",
       "domain": "telosplatforms.com",
@@ -288,7 +334,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.7,
+      "ageHours": 1.9,
       "firstSeen": "2026-12-18T23:34:29.463Z",
       "heating": false,
       "travelled": false,
@@ -298,7 +344,7 @@
       "demoted": false
     },
     {
-      "rank": 9,
+      "rank": 11,
       "title": "State Attorneys General Sue to Halt AI R&D",
       "url": "https://www.lesswrong.com/posts/kShfYfjSFR8kup6sZ/state-attorneys-general-sue-to-halt-ai-r-and-d",
       "domain": "lesswrong.com",
@@ -311,7 +357,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.8,
+      "ageHours": 1.9,
       "firstSeen": "2026-12-18T23:34:29.463Z",
       "heating": false,
       "travelled": false,
@@ -321,7 +367,30 @@
       "demoted": false
     },
     {
-      "rank": 10,
+      "rank": 12,
+      "title": "Next-token prediction in 0.76 milliseconds on a single CPU core",
+      "url": "https://arxiv.org/abs/2612.28930",
+      "domain": "arxiv.org",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.1,
+      "firstSeen": "2026-12-19T00:36:19.179Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "research_paper",
+      "demoted": false
+    },
+    {
+      "rank": 13,
       "title": "Ultra-Portable Data Center: Part Three",
       "url": "https://xn--gckvb8fzb.com/ultra-portable-data-center-part-three",
       "domain": "xn--gckvb8fzb.com",
@@ -334,74 +403,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.3,
-      "firstSeen": "2026-12-18T22:33:59.692Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": false
-    },
-    {
-      "rank": 11,
-      "title": "Takeaways from “Pretraining Data Can Play a Large Role in Misalignment”",
-      "url": "https://www.lesswrong.com/posts/nPGJiwAruxRJmpHoL/takeaways-from-pretraining-data-can-play-a-large-role-in",
-      "domain": "lesswrong.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "LessWrong",
-      "sources": [
-        "LessWrong"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.5,
-      "firstSeen": "2026-12-18T22:33:59.692Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": false
-    },
-    {
-      "rank": 12,
-      "title": "Shrimp, Cows, Hnau: On What We Owe AI",
-      "url": "https://www.lesswrong.com/posts/52nPB5M7WmeFzHish/shrimp-cows-hnau-on-what-we-owe-ai",
-      "domain": "lesswrong.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "LessWrong",
-      "sources": [
-        "LessWrong"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.6,
-      "firstSeen": "2026-12-18T22:33:59.692Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "policy_or_safety",
-      "demoted": false
-    },
-    {
-      "rank": 13,
-      "title": "Show HN: ToolNova",
-      "url": "https://toolnova.sbs/",
-      "domain": "toolnova.sbs",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.7,
+      "ageHours": 2.4,
       "firstSeen": "2026-12-18T22:33:59.692Z",
       "heating": false,
       "travelled": false,
@@ -411,15 +413,15 @@
     },
     {
       "rank": 14,
-      "title": "Show HN: Metarank – metacritic for electronic goods, with search driven by Jev",
-      "url": "https://metarank.co/",
-      "domain": "metarank.co",
+      "title": "Takeaways from “Pretraining Data Can Play a Large Role in Misalignment”",
+      "url": "https://www.lesswrong.com/posts/nPGJiwAruxRJmpHoL/takeaways-from-pretraining-data-can-play-a-large-role-in",
+      "domain": "lesswrong.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
-      "firstSource": "Show HN",
+      "firstSource": "LessWrong",
       "sources": [
-        "Show HN"
+        "LessWrong"
       ],
       "nSources": 1,
       "nFam": 1,
@@ -433,37 +435,38 @@
     },
     {
       "rank": 15,
-      "title": "Show HN: Rumio Assets, the physics layer for SIM-ready objects",
-      "url": "https://tryrumio.com/assets",
-      "domain": "tryrumio.com",
+      "title": "Shrimp, Cows, Hnau: On What We Owe AI",
+      "url": "https://www.lesswrong.com/posts/52nPB5M7WmeFzHish/shrimp-cows-hnau-on-what-we-owe-ai",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.7,
+      "firstSeen": "2026-12-18T22:33:59.692Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "policy_or_safety",
+      "demoted": false
+    },
+    {
+      "rank": 16,
+      "title": "Show HN: ToolNova",
+      "url": "https://toolnova.sbs/",
+      "domain": "toolnova.sbs",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
       "firstSource": "Show HN",
       "sources": [
         "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.8,
-      "firstSeen": "2026-12-18T22:33:59.692Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": false
-    },
-    {
-      "rank": 16,
-      "title": "The Issue with Nvidia No One Is Talking About",
-      "url": "https://www.meidasplus.com/p/the-issue-with-nvidia-no-one-is-talking",
-      "domain": "meidasplus.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
       ],
       "nSources": 1,
       "nFam": 1,
@@ -477,15 +480,15 @@
     },
     {
       "rank": 17,
-      "title": "MATS Summer 2027 - Apply by January 10th",
-      "url": "https://www.lesswrong.com/posts/5JGqkZLEH8eGSpLid/mats-summer-2027-apply-by-january-10th",
-      "domain": "lesswrong.com",
+      "title": "Show HN: Metarank – metacritic for electronic goods, with search driven by Jev",
+      "url": "https://metarank.co/",
+      "domain": "metarank.co",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
-      "firstSource": "LessWrong",
+      "firstSource": "Show HN",
       "sources": [
-        "LessWrong"
+        "Show HN"
       ],
       "nSources": 1,
       "nFam": 1,
@@ -499,9 +502,31 @@
     },
     {
       "rank": 18,
-      "title": "Muse Glimmer 30B",
-      "url": "https://dev.meta.ai/models/muse-glimmer",
-      "domain": "dev.meta.ai",
+      "title": "Show HN: Rumio Assets, the physics layer for SIM-ready objects",
+      "url": "https://tryrumio.com/assets",
+      "domain": "tryrumio.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.9,
+      "firstSeen": "2026-12-18T22:33:59.692Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": false
+    },
+    {
+      "rank": 19,
+      "title": "The Issue with Nvidia No One Is Talking About",
+      "url": "https://www.meidasplus.com/p/the-issue-with-nvidia-no-one-is-talking",
+      "domain": "meidasplus.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -517,11 +542,55 @@
       "travelled": false,
       "leadHours": null,
       "chapters": [],
+      "demoted": false
+    },
+    {
+      "rank": 20,
+      "title": "MATS Summer 2027 - Apply by January 10th",
+      "url": "https://www.lesswrong.com/posts/5JGqkZLEH8eGSpLid/mats-summer-2027-apply-by-january-10th",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 3,
+      "firstSeen": "2026-12-18T22:33:59.692Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": false
+    },
+    {
+      "rank": 21,
+      "title": "Muse Glimmer 30B",
+      "url": "https://dev.meta.ai/models/muse-glimmer",
+      "domain": "dev.meta.ai",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 3.2,
+      "firstSeen": "2026-12-18T22:33:59.692Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
       "topic": "model_release",
       "demoted": false
     },
     {
-      "rank": 19,
+      "rank": 22,
       "title": "Evil Attractor States in LLMs",
       "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
       "domain": "lesswrong.com",
@@ -534,7 +603,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.1,
+      "ageHours": 3.2,
       "firstSeen": "2026-12-18T21:35:02.059Z",
       "heating": false,
       "travelled": false,
@@ -544,7 +613,7 @@
       "demoted": false
     },
     {
-      "rank": 20,
+      "rank": 23,
       "title": "Muse Glimmer 1.5",
       "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
       "domain": "research.meta.ai",
@@ -557,7 +626,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.1,
+      "ageHours": 3.3,
       "firstSeen": "2026-12-18T22:33:59.692Z",
       "heating": false,
       "travelled": false,
@@ -567,7 +636,7 @@
       "demoted": false
     },
     {
-      "rank": 21,
+      "rank": 24,
       "title": "Show HN: Niblings – a voice AI agent like Muse Charm, running on a $29 puck",
       "url": "https://bloodynora.ai/",
       "domain": "bloodynora.ai",
@@ -580,7 +649,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.1,
+      "ageHours": 3.3,
       "firstSeen": "2026-12-18T21:35:02.059Z",
       "heating": false,
       "travelled": false,
@@ -590,32 +659,32 @@
       "demoted": false
     },
     {
-      "rank": 22,
-      "title": "Regularization",
-      "url": "https://www.lesswrong.com/posts/W9u8jvg4ZvtRnHp5i/regularization",
-      "domain": "lesswrong.com",
+      "rank": 25,
+      "title": "byhand.website",
+      "url": "https://byhand.website/",
+      "domain": "byhand.website",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
-      "firstSource": "LessWrong",
+      "firstSource": "Lobsters",
       "sources": [
-        "LessWrong"
+        "Lobsters"
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.5,
-      "firstSeen": "2026-12-18T21:35:02.059Z",
+      "ageHours": 0.3,
+      "firstSeen": "2026-12-19T00:36:19.179Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
       "chapters": [],
-      "demoted": false
+      "demoted": true
     },
     {
-      "rank": 23,
-      "title": "Show HN: Aitopsy, verify coding-agent claims against tool results",
-      "url": "https://github.com/jfmaes/aitopsy",
-      "domain": "github.com",
+      "rank": 26,
+      "title": "Show HN: SMTP bounce code decoder (client-side, no signup)",
+      "url": "https://sendaro.email/tools/smtp-bounce-code-decoder",
+      "domain": "sendaro.email",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -625,19 +694,16 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.7,
-      "firstSeen": "2026-12-18T21:35:02.059Z",
+      "ageHours": 0.5,
+      "firstSeen": "2026-12-19T00:36:19.179Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
-      "chapters": [
-        "25-evals-or-hope"
-      ],
-      "topic": "tooling_or_framework",
-      "demoted": false
+      "chapters": [],
+      "demoted": true
     },
     {
-      "rank": 24,
+      "rank": 27,
       "title": "What code looks like when you're blind",
       "url": "https://quin.fyi/posts/what-code-looks-like.html",
       "domain": "quin.fyi",
@@ -650,7 +716,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.2,
+      "ageHours": 1.3,
       "firstSeen": "2026-12-18T23:34:29.463Z",
       "heating": false,
       "travelled": false,
@@ -659,7 +725,7 @@
       "demoted": true
     },
     {
-      "rank": 25,
+      "rank": 28,
       "title": "Show HN: Rustyard – An app store for software written in Rust",
       "url": "https://github.com/rustyardorg/rustyard",
       "domain": "github.com",
@@ -672,7 +738,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.2,
+      "ageHours": 1.4,
       "firstSeen": "2026-12-18T23:34:29.463Z",
       "heating": false,
       "travelled": false,
@@ -681,7 +747,7 @@
       "demoted": true
     },
     {
-      "rank": 26,
+      "rank": 29,
       "title": "Precision Clock XL",
       "url": "https://mitxela.com/projects/precision_clock_xl",
       "domain": "mitxela.com",
@@ -694,7 +760,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.4,
+      "ageHours": 1.6,
       "firstSeen": "2026-12-18T23:34:29.463Z",
       "heating": false,
       "travelled": false,
@@ -703,7 +769,7 @@
       "demoted": true
     },
     {
-      "rank": 27,
+      "rank": 30,
       "title": "Show HN: Get Google results past page 3 without signing in",
       "url": "https://github.com/RayenMlayeh/google-past-page-3",
       "domain": "github.com",
@@ -716,73 +782,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.1,
-      "firstSeen": "2026-12-18T22:33:59.692Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 28,
-      "title": "Show HN: Nobody asked for it, but I built it nevertherless",
-      "url": "https://github.com/grandimam/fang",
-      "domain": "github.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.6,
-      "firstSeen": "2026-12-18T22:33:59.692Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 29,
-      "title": "Immich v4.0",
-      "url": "https://immich.app/blog/v4.0.0-release",
-      "domain": "immich.app",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.6,
-      "firstSeen": "2026-12-18T23:34:29.463Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 30,
-      "title": "Show HN: Assert – A new way to review software",
-      "url": "https://news.ycombinator.com/item?id=50957838",
-      "domain": "news.ycombinator.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.6,
+      "ageHours": 2.2,
       "firstSeen": "2026-12-18T22:33:59.692Z",
       "heating": false,
       "travelled": false,
@@ -792,15 +792,15 @@
     },
     {
       "rank": 31,
-      "title": "GTA VI Now Playable at 30 FPS on Linux",
-      "url": "https://portwatch-vi.xyz/",
-      "domain": "portwatch-vi.xyz",
+      "title": "Show HN: Nobody asked for it, but I built it nevertherless",
+      "url": "https://github.com/grandimam/fang",
+      "domain": "github.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
-      "firstSource": "Hacker News front",
+      "firstSource": "Show HN",
       "sources": [
-        "Hacker News front"
+        "Show HN"
       ],
       "nSources": 1,
       "nFam": 1,
@@ -814,9 +814,31 @@
     },
     {
       "rank": 32,
-      "title": "Show HN: Mmdb files to identify bots and scanners",
-      "url": "https://github.com/time4tea/ip-owners",
-      "domain": "github.com",
+      "title": "Immich v4.0",
+      "url": "https://immich.app/blog/v4.0.0-release",
+      "domain": "immich.app",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.7,
+      "firstSeen": "2026-12-18T23:34:29.463Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 33,
+      "title": "Show HN: Assert – A new way to review software",
+      "url": "https://news.ycombinator.com/item?id=50957838",
+      "domain": "news.ycombinator.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -835,7 +857,51 @@
       "demoted": true
     },
     {
-      "rank": 33,
+      "rank": 34,
+      "title": "GTA VI Now Playable at 30 FPS on Linux",
+      "url": "https://portwatch-vi.xyz/",
+      "domain": "portwatch-vi.xyz",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.8,
+      "firstSeen": "2026-12-18T22:33:59.692Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 35,
+      "title": "Show HN: Mmdb files to identify bots and scanners",
+      "url": "https://github.com/time4tea/ip-owners",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.9,
+      "firstSeen": "2026-12-18T22:33:59.692Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 36,
       "title": "Feed readers have colossal screaming design issues",
       "url": "https://dynomight.net/feed-readers",
       "domain": "dynomight.net",
@@ -849,7 +915,7 @@
       ],
       "nSources": 2,
       "nFam": 2,
-      "ageHours": 120.5,
+      "ageHours": 120.6,
       "firstSeen": "2026-12-14T22:24:59.386Z",
       "heating": true,
       "travelled": false,
@@ -858,7 +924,7 @@
       "demoted": true
     },
     {
-      "rank": 34,
+      "rank": 37,
       "title": "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO",
       "url": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18",
       "domain": "reuters.com",
@@ -871,7 +937,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3,
+      "ageHours": 3.2,
       "firstSeen": "2026-12-18T22:33:59.692Z",
       "heating": false,
       "travelled": false,
@@ -880,7 +946,7 @@
       "demoted": true
     },
     {
-      "rank": 35,
+      "rank": 38,
       "title": "Show HN: The Simplest ID3 Editor",
       "url": "https://github.com/gabrielfalcao/mp3-tag-editor/releases/tag/0.1.0",
       "domain": "github.com",
@@ -893,7 +959,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.1,
+      "ageHours": 3.2,
       "firstSeen": "2026-12-18T21:35:02.059Z",
       "heating": false,
       "travelled": false,
@@ -902,7 +968,7 @@
       "demoted": true
     },
     {
-      "rank": 36,
+      "rank": 39,
       "title": "It took me 13 years to build a successor to Excel VBA",
       "url": "https://www.xlwings.org/blog/it-took-me-13-years-to-build-a-vba-successor",
       "domain": "xlwings.org",
@@ -915,7 +981,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.2,
+      "ageHours": 3.4,
       "firstSeen": "2026-12-18T21:35:02.059Z",
       "heating": false,
       "travelled": false,
@@ -924,7 +990,7 @@
       "demoted": true
     },
     {
-      "rank": 37,
+      "rank": 40,
       "title": "Redis Confirms GitHub Breach: Hijacked Accounts Hit Signing Key",
       "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
       "domain": "knoxcall.com",
@@ -937,73 +1003,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.5,
-      "firstSeen": "2026-12-18T21:35:02.059Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 38,
-      "title": "PiSKuit: WPA2/WPA3 Bypasses (and More) on GL.iNet's Fixed Mediatek Driver",
-      "url": "https://subjective.work/blog/piskuit/en.html",
-      "domain": "subjective.work",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3.6,
-      "firstSeen": "2026-12-18T22:33:59.692Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 39,
-      "title": "New versions of CockroachDB are going to be closed source",
-      "url": "https://www.cockroachlabs.com/blog/source-code-protection",
-      "domain": "cockroachlabs.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3.6,
-      "firstSeen": "2026-12-18T21:35:02.059Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 40,
-      "title": "Show HN: Sýndarvík – A GTA-style open world of Reykjavík in the browser",
-      "url": "https://syndarvik.is/index.html?lang=en&src=hn",
-      "domain": "syndarvik.is",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3.6,
+      "ageHours": 3.7,
       "firstSeen": "2026-12-18T21:35:02.059Z",
       "heating": false,
       "travelled": false,
