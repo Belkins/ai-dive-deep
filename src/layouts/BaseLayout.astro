@@ -133,6 +133,8 @@ const jsonLd: Record<string, unknown> = isChapter
     <link rel="alternate" type="application/rss+xml" title="Chapters RSS" href="https://dive.vladyslavpodoliako.com/rss/chapters.xml" />
     <link rel="alternate" type="application/rss+xml" title="Radar RSS" href="https://dive.vladyslavpodoliako.com/rss/radar.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {/* Page-specific head tags, e.g. the citation_* tags of /papers/<slug>/. */}
+    <slot name="head" />
     {isChapter && (
       <script
         type="application/ld+json"

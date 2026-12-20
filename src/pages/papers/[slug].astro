@@ -1,0 +1,153 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CommandPaletteMount from '@/components/CommandPaletteMount.astro';
+import {
+  PAPERS,
+  PAPER_AUTHOR,
+  PAPER_FIELDS,
+  PAPER_LICENSE,
+  doiUrl,
+  paperDate,
+  paperPath,
+  pdfPath,
+  pdfSize,
+  scholarDate,
+  type Paper,
+} from '@/lib/papers';
+
+export function getStaticPaths() {
+  return PAPERS.map((paper) => ({ params: { slug: paper.slug }, props: { paper } }));
+}
+
+const { paper } = Astro.props as { paper: Paper };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abstractUrl = new URL(paperPath(paper), Astro.site).toString();
+// Absolute, and in the same directory as this page: Google Scholar accepts a
+// citation_pdf_url only when the PDF sits beside the abstract page that names it.
+const pdfUrl = new URL(pdfPath(paper), Astro.site).toString();
+const field = PAPER_FIELDS.find((entry) => entry.id === paper.field)!.label;
+const citation = `${PAPER_AUTHOR}. ${paper.title}. Version ${paper.version}, ${paperDate(paper.date)}. ${doiUrl(paper.doi)}`;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: paper.title,
+  name: paper.title,
+  author: { '@type': 'Person', name: PAPER_AUTHOR },
+  datePublished: paper.firstPublished,
+  dateModified: paper.date,
+  version: paper.version,
+  inLanguage: 'en',
+  url: abstractUrl,
+  sameAs: [doiUrl(paper.doi), doiUrl(paper.conceptDoi)],
+  identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: paper.doi },
+  abstract: paper.abstract.join(' '),
+  keywords: paper.keywords.join(', '),
+  license: PAPER_LICENSE.url,
+  isAccessibleForFree: true,
+  creativeWorkStatus: 'Preprint, not peer reviewed',
+  encoding: { '@type': 'MediaObject', contentUrl: pdfUrl, encodingFormat: 'application/pdf' },
+};
+---
+<BaseLayout title={paper.title} description={paper.summary}>
+  <Fragment slot="head">
+    <meta name="citation_title" content={paper.title} />
+    <meta name="citation_author" content={PAPER_AUTHOR} />
+    <meta name="citation_publication_date" content={scholarDate(paper.date)} />
+    <meta name="citation_pdf_url" content={pdfUrl} />
+    <meta name="citation_abstract_html_url" content={abstractUrl} />
+    <meta name="citation_doi" content={paper.doi} />
+    <meta name="citation_language" content="en" />
+    <meta name="citation_keywords" content={paper.keywords.join('; ')} />
+  </Fragment>
+  <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+
+  <article class="container-prose pt-16 pb-24 paper">
+    <div class="eyebrow eyebrow-loud mb-3" style="color: rgb(var(--accent))">
+      <a href={`${base}/papers/`} style="color: inherit; text-decoration: none">Papers</a> · {field}
+    </div>
+    <h1 class="paper-h1">{paper.title}</h1>
+    <p class="paper-byline font-mono text-sm">
+      {PAPER_AUTHOR} · Version {paper.version} · {paperDate(paper.date)} · {paper.pages} pages
+    </p>
+
+    <p class="paper-links">
+      <a class="paper-button" href={`${base}${pdfPath(paper)}`}>PDF ({pdfSize(paper.pdfBytes)})</a>
+      <a class="paper-link" href={doiUrl(paper.doi)} target="_blank" rel="noopener">Zenodo record with programs and outputs</a>
+      <a class="paper-link" href={doiUrl(paper.conceptDoi)} target="_blank" rel="noopener">All versions</a>
+    </p>
+
+    <h2 id="abstract">Abstract</h2>
+    {paper.abstract.map((paragraph) => <p>{paragraph}</p>)}
+
+    {paper.whatsNew && (
+      <>
+        <h2 id="this-version">This version</h2>
+        <p>{paper.whatsNew}</p>
+      </>
+    )}
+
+    <h2 id="how-it-was-made">How it was made</h2>
+    <p>{paper.made}</p>
+
+    <h2 id="cite">Cite</h2>
+    <p class="paper-cite font-mono text-sm">{citation}</p>
+    <p class="text-sm" style="color: rgb(var(--muted))">
+      DOI of this version: <a href={doiUrl(paper.doi)} target="_blank" rel="noopener">{paper.doi}</a>. DOI of the latest version: <a href={doiUrl(paper.conceptDoi)} target="_blank" rel="noopener">{paper.conceptDoi}</a>.
+    </p>
+
+    <h2 id="keywords">Keywords</h2>
+    <p class="text-sm" style="color: rgb(var(--fg) / 0.85)">{paper.keywords.join(', ')}</p>
+
+    <p class="mt-10 text-sm" style="color: rgb(var(--muted))">
+      The paper and its files are under <a href={PAPER_LICENSE.url} target="_blank" rel="noopener license">{PAPER_LICENSE.short}</a>, the licence of the Zenodo record. <a href={`${base}/papers/`}>All papers</a>.
+    </p>
+  </article>
+  <CommandPaletteMount />
+</BaseLayout>
+
+<style>
+  .paper-h1 {
+    font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+    line-height: 1.2;
+  }
+  .paper-byline {
+    margin-top: 1rem;
+    color: rgb(var(--muted));
+  }
+  .paper-links {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .paper-button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: rgb(var(--accent));
+    color: rgb(var(--bg));
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .paper-link {
+    color: rgb(var(--accent));
+  }
+  .paper :where(h2) {
+    margin-top: 2.5rem;
+  }
+  .paper :where(p):not([class]) {
+    margin-top: 1rem;
+    line-height: 1.7;
+    color: rgb(var(--fg) / 0.9);
+  }
+  .paper-cite {
+    margin-top: 1rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid rgb(var(--line));
+    border-radius: 0.5rem;
+    color: rgb(var(--fg) / 0.9);
+    overflow-wrap: anywhere;
+  }
+</style>

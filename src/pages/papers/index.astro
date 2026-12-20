@@ -1,0 +1,131 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CommandPaletteMount from '@/components/CommandPaletteMount.astro';
+import {
+  PAPERS,
+  PAPER_FIELDS,
+  PAPER_LICENSE,
+  doiUrl,
+  paperDate,
+  paperPath,
+  pdfPath,
+  pdfSize,
+} from '@/lib/papers';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const latest = PAPERS.map((paper) => paper.date).sort().at(-1)!;
+const zenodoAuthor =
+  'https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Podoliako%2C%20Vlad%22&sort=newest';
+const groups = PAPER_FIELDS.map((field) => ({
+  ...field,
+  papers: PAPERS.filter((paper) => paper.field === field.id),
+}));
+
+// A publications list is a collection of scholarly articles; say so in JSON-LD.
+const collectionLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Research papers by Vlad Podoliako',
+  url: new URL('/papers/', Astro.site).toString(),
+  hasPart: PAPERS.map((paper) => ({
+    '@type': 'ScholarlyArticle',
+    headline: paper.title,
+    url: new URL(paperPath(paper), Astro.site).toString(),
+    sameAs: doiUrl(paper.doi),
+  })),
+};
+---
+<BaseLayout
+  title="Research papers"
+  description={`${PAPERS.length} research preprints by Vlad Podoliako in combinatorics and radio signal design, written with Claude models. Each with its PDF and DOI.`}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(collectionLd)} />
+
+  <section class="container-prose pt-16 pb-6">
+    <div class="eyebrow eyebrow-loud mb-3" style="color: rgb(var(--accent))">Papers</div>
+    <h1>Research papers</h1>
+    <p class="mt-4 text-lg leading-relaxed" style="color: rgb(var(--fg) / 0.92)">
+      {PAPERS.length} preprints in combinatorics and radio signal design. Vlad Podoliako ran the project. Claude models from Anthropic did the searching, the proofs, the programs and the writing, and each paper says which model did what.
+    </p>
+    <p class="mt-4 leading-relaxed" style="color: rgb(var(--fg) / 0.85)">
+      No specialist has read any of them yet, so read every result as unreviewed. The programs and their saved outputs are in each paper's Zenodo record, where anyone can rerun them.
+    </p>
+    <p class="mt-4 text-sm font-mono" style="color: rgb(var(--muted))">
+      {PAPERS.length} papers · latest {paperDate(latest)} · <a href={zenodoAuthor} target="_blank" rel="noopener" style="color: rgb(var(--accent))">all records on Zenodo</a>
+    </p>
+  </section>
+
+  {groups.map((group) => (
+    <section class="container-prose pb-10" aria-labelledby={`papers-${group.id}`}>
+      <h2 id={`papers-${group.id}`}>{group.label}</h2>
+      <ol role="list" class="paper-list list-none p-0 m-0">
+        {group.papers.map((paper) => (
+          <li class="paper-item">
+            <h3 class="paper-title">
+              <a href={`${base}${paperPath(paper)}`}>{paper.title}</a>
+            </h3>
+            <p class="paper-summary">{paper.summary}</p>
+            <p class="paper-meta font-mono text-xs">
+              <span>Version {paper.version}</span>
+              <span aria-hidden="true">·</span>
+              <span>{paperDate(paper.date)}</span>
+              <span aria-hidden="true">·</span>
+              <span>{paper.pages} pages</span>
+              <span aria-hidden="true">·</span>
+              <a href={`${base}${paperPath(paper)}`}>Abstract</a>
+              <span aria-hidden="true">·</span>
+              <a href={`${base}${pdfPath(paper)}`}>PDF ({pdfSize(paper.pdfBytes)})</a>
+              <span aria-hidden="true">·</span>
+              <a href={doiUrl(paper.doi)} target="_blank" rel="noopener">DOI {paper.doi}</a>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+
+  <section class="container-prose pb-24">
+    <p class="text-sm" style="color: rgb(var(--muted))">
+      Each paper and its files are under <a href={PAPER_LICENSE.url} target="_blank" rel="noopener license">{PAPER_LICENSE.short}</a>, the licence of its Zenodo record. That licence covers the papers only.
+    </p>
+  </section>
+  <CommandPaletteMount />
+</BaseLayout>
+
+<style>
+  .paper-item {
+    padding: 1.25rem 0;
+    border-top: 1px solid rgb(var(--line));
+  }
+  .paper-item:first-child {
+    border-top: 0;
+    padding-top: 0.5rem;
+  }
+  .paper-title {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  .paper-title a {
+    color: rgb(var(--fg));
+    text-decoration: none;
+  }
+  .paper-title a:hover {
+    color: rgb(var(--accent));
+  }
+  .paper-summary {
+    margin: 0.5rem 0 0;
+    color: rgb(var(--fg) / 0.85);
+    line-height: 1.6;
+  }
+  .paper-meta {
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    color: rgb(var(--muted));
+  }
+  .paper-meta a {
+    color: rgb(var(--accent));
+  }
+</style>
