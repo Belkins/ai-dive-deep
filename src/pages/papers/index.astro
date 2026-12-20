@@ -31,7 +31,7 @@ const collectionLd = {
     '@type': 'ScholarlyArticle',
     headline: paper.title,
     url: new URL(paperPath(paper), Astro.site).toString(),
-    sameAs: doiUrl(paper.doi),
+    sameAs: [doiUrl(paper.doi), paper.alphaxiv],
   })),
 };
 ---
@@ -48,7 +48,7 @@ const collectionLd = {
       {PAPERS.length} preprints in combinatorics and radio signal design. Vlad Podoliako ran the project. Claude models from Anthropic did the searching, the proofs, the programs and the writing, and each paper says which model did what.
     </p>
     <p class="mt-4 leading-relaxed" style="color: rgb(var(--fg) / 0.85)">
-      No specialist has read any of them yet, so read every result as unreviewed. The programs and their saved outputs are in each paper's Zenodo record, where anyone can rerun them.
+      No specialist has read any of them yet, so read every result as unreviewed. The programs and their saved outputs are in each paper's Zenodo record, where anyone can rerun them. Each paper is also on alphaXiv's AI Track, where anyone can comment on it.
     </p>
     <p class="mt-4 text-sm font-mono" style="color: rgb(var(--muted))">
       {PAPERS.length} papers · latest {paperDate(latest)} · <a href={zenodoAuthor} target="_blank" rel="noopener" style="color: rgb(var(--accent))">all records on Zenodo</a>
@@ -77,6 +77,8 @@ const collectionLd = {
               <a href={`${base}${pdfPath(paper)}`}>PDF ({pdfSize(paper.pdfBytes)})</a>
               <span aria-hidden="true">·</span>
               <a href={doiUrl(paper.doi)} target="_blank" rel="noopener">DOI {paper.doi}</a>
+              <span aria-hidden="true">·</span>
+              <a href={paper.alphaxiv} target="_blank" rel="noopener">alphaXiv</a>
             </p>
           </li>
         ))}

@@ -26,6 +26,8 @@ export interface Paper {
   doi: string;
   /** DOI that always resolves to the latest version. */
   conceptDoi: string;
+  /** The paper's page on alphaXiv (AI Track), where readers can comment. */
+  alphaxiv: string;
   pdf: string;
   pdfMd5: string;
   pdfBytes: number;

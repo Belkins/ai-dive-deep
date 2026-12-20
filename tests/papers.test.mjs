@@ -60,3 +60,11 @@ test('the abstract page gives Google Scholar its citation tags through the head 
   const head = layout.slice(layout.indexOf('<head>'), layout.indexOf('</head>'));
   assert.ok(head.includes('<slot name="head" />'), 'BaseLayout has no head slot inside <head>');
 });
+
+test('every paper links to its own page on alphaXiv', () => {
+  for (const paper of papers) {
+    assert.equal(paper.alphaxiv, `https://www.alphaxiv.org/abs/2612.${paper.slug}`, paper.slug);
+  }
+  assert.ok(read('src/pages/papers/[slug].astro').includes('href={paper.alphaxiv}'));
+  assert.ok(read('src/pages/papers/index.astro').includes('href={paper.alphaxiv}'));
+});

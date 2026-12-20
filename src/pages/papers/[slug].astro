@@ -39,7 +39,7 @@ const articleLd = {
   version: paper.version,
   inLanguage: 'en',
   url: abstractUrl,
-  sameAs: [doiUrl(paper.doi), doiUrl(paper.conceptDoi)],
+  sameAs: [doiUrl(paper.doi), doiUrl(paper.conceptDoi), paper.alphaxiv],
   identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: paper.doi },
   abstract: paper.abstract.join(' '),
   keywords: paper.keywords.join(', '),
@@ -75,6 +75,7 @@ const articleLd = {
       <a class="paper-button" href={`${base}${pdfPath(paper)}`}>PDF ({pdfSize(paper.pdfBytes)})</a>
       <a class="paper-link" href={doiUrl(paper.doi)} target="_blank" rel="noopener">Zenodo record with programs and outputs</a>
       <a class="paper-link" href={doiUrl(paper.conceptDoi)} target="_blank" rel="noopener">All versions</a>
+      <a class="paper-link" href={paper.alphaxiv} target="_blank" rel="noopener">Comment on alphaXiv</a>
     </p>
 
     <h2 id="abstract">Abstract</h2>
