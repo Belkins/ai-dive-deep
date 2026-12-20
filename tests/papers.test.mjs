@@ -68,3 +68,9 @@ test('every paper links to its own page on alphaXiv', () => {
   assert.ok(read('src/pages/papers/[slug].astro').includes('href={paper.alphaxiv}'));
   assert.ok(read('src/pages/papers/index.astro').includes('href={paper.alphaxiv}'));
 });
+
+test('the papers page is reachable from the menu, the footer and site search', () => {
+  assert.ok(read('src/components/Nav.astro').includes("{ href: '/papers/', label: 'Research papers' }"));
+  assert.ok(read('src/components/Footer.astro').includes('href={`${base}/papers/`}'));
+  assert.ok(read('src/lib/search-catalog.ts').includes('href: `${base}/papers/`'));
+});
