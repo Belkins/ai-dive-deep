@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CommandPaletteMount from '@/components/CommandPaletteMount.astro';
 import {
+  AUTHOR_PROFILES,
   PAPERS,
   PAPER_AUTHOR,
   PAPER_FIELDS,
@@ -33,7 +34,7 @@ const articleLd = {
   '@type': 'ScholarlyArticle',
   headline: paper.title,
   name: paper.title,
-  author: { '@type': 'Person', name: PAPER_AUTHOR },
+  author: { '@type': 'Person', name: PAPER_AUTHOR, sameAs: AUTHOR_PROFILES.orcid },
   datePublished: paper.firstPublished,
   dateModified: paper.date,
   version: paper.version,
@@ -53,6 +54,7 @@ const articleLd = {
   <Fragment slot="head">
     <meta name="citation_title" content={paper.title} />
     <meta name="citation_author" content={PAPER_AUTHOR} />
+    <meta name="citation_author_orcid" content={AUTHOR_PROFILES.orcid} />
     <meta name="citation_publication_date" content={scholarDate(paper.date)} />
     <meta name="citation_pdf_url" content={pdfUrl} />
     <meta name="citation_abstract_html_url" content={abstractUrl} />

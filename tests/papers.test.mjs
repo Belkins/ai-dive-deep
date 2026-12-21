@@ -70,8 +70,12 @@ test('every paper links to its own page on alphaXiv', () => {
   assert.ok(read('src/pages/papers/index.astro').includes('href={paper.alphaxiv}'));
 });
 
-test("the papers page links the author's Google Scholar and alphaXiv profiles", () => {
+test("the papers page links the author's ORCID, Google Scholar and alphaXiv profiles", () => {
   const lib = read('src/lib/papers.ts');
+  assert.ok(lib.includes("orcid: 'https://orcid.org/0009-0000-3033-9820'"));
+  assert.ok(read('src/pages/papers/index.astro').includes('href={AUTHOR_PROFILES.orcid}'));
+  // Google Scholar reads citation_author_orcid to tell authors with similar names apart.
+  assert.ok(read('src/pages/papers/[slug].astro').includes('<meta name="citation_author_orcid" content={AUTHOR_PROFILES.orcid} />'));
   assert.ok(lib.includes("scholar: 'https://scholar.google.com/citations?user=zs2gA-8AAAAJ'"));
   assert.ok(lib.includes("alphaxiv: 'https://www.alphaxiv.org/@vlad-podoliako'"));
   const page = read('src/pages/papers/index.astro');

@@ -32,7 +32,7 @@ const collectionLd = {
   author: {
     '@type': 'Person',
     name: PAPER_AUTHOR,
-    sameAs: [AUTHOR_PROFILES.scholar, AUTHOR_PROFILES.alphaxiv],
+    sameAs: [AUTHOR_PROFILES.orcid, AUTHOR_PROFILES.scholar, AUTHOR_PROFILES.alphaxiv],
   },
   hasPart: PAPERS.map((paper) => ({
     '@type': 'ScholarlyArticle',
@@ -58,7 +58,7 @@ const collectionLd = {
       No specialist has read any of them yet, so read every result as unreviewed. The programs and their saved outputs are in each paper's Zenodo record, where anyone can rerun them. Each paper is also on alphaXiv's AI Track, where anyone can comment on it.
     </p>
     <p class="mt-4 text-sm font-mono" style="color: rgb(var(--muted))">
-      {PAPERS.length} papers · latest {paperDate(latest)} · <a href={zenodoAuthor} target="_blank" rel="noopener" style="color: rgb(var(--accent))">all records on Zenodo</a> · <a href={AUTHOR_PROFILES.scholar} target="_blank" rel="noopener me" style="color: rgb(var(--accent))">Google Scholar</a> · <a href={AUTHOR_PROFILES.alphaxiv} target="_blank" rel="noopener me" style="color: rgb(var(--accent))">alphaXiv profile</a>
+      {PAPERS.length} papers · latest {paperDate(latest)} · <a href={zenodoAuthor} target="_blank" rel="noopener" style="color: rgb(var(--accent))">all records on Zenodo</a> · <a href={AUTHOR_PROFILES.orcid} target="_blank" rel="noopener me" style="color: rgb(var(--accent))">ORCID</a> · <a href={AUTHOR_PROFILES.scholar} target="_blank" rel="noopener me" style="color: rgb(var(--accent))">Google Scholar</a> · <a href={AUTHOR_PROFILES.alphaxiv} target="_blank" rel="noopener me" style="color: rgb(var(--accent))">alphaXiv profile</a>
     </p>
   </section>
 

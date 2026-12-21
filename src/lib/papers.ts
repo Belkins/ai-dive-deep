@@ -52,6 +52,7 @@ export const PAPER_AUTHOR = 'Vlad Podoliako';
 
 // The author's research profiles, linked from /papers/.
 export const AUTHOR_PROFILES = {
+  orcid: 'https://orcid.org/0009-0000-3033-9820',
   scholar: 'https://scholar.google.com/citations?user=zs2gA-8AAAAJ',
   alphaxiv: 'https://www.alphaxiv.org/@vlad-podoliako',
 };
