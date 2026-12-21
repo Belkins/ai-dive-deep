@@ -70,6 +70,15 @@ test('every paper links to its own page on alphaXiv', () => {
   assert.ok(read('src/pages/papers/index.astro').includes('href={paper.alphaxiv}'));
 });
 
+test("the papers page links the author's Google Scholar and alphaXiv profiles", () => {
+  const lib = read('src/lib/papers.ts');
+  assert.ok(lib.includes("scholar: 'https://scholar.google.com/citations?user=zs2gA-8AAAAJ'"));
+  assert.ok(lib.includes("alphaxiv: 'https://www.alphaxiv.org/@vlad-podoliako'"));
+  const page = read('src/pages/papers/index.astro');
+  assert.ok(page.includes('href={AUTHOR_PROFILES.scholar}'));
+  assert.ok(page.includes('href={AUTHOR_PROFILES.alphaxiv}'));
+});
+
 test('the papers page is reachable from the menu, the footer and site search', () => {
   assert.ok(read('src/components/Nav.astro').includes("{ href: '/papers/', label: 'Research papers' }"));
   assert.ok(read('src/components/Footer.astro').includes('href={`${base}/papers/`}'));
