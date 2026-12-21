@@ -416,5 +416,74 @@
       "Claude Sonnet 5.5",
       "Claude Fable 5.2"
     ]
+  },
+  {
+    "slug": "outside-reading-openai-bsd-statement-files",
+    "field": "readings",
+    "title": "An outside reading of the statement files of OpenAI's Birch and Swinnerton-Dyer family",
+    "version": "1",
+    "date": "2026-12-21",
+    "firstPublished": "2026-12-21",
+    "doi": "10.5281/zenodo.25467972",
+    "conceptDoi": "10.5281/zenodo.25467971",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.outside-reading-openai-bsd-statement-files",
+    "pdf": "outside_reading_openai_bsd_statement_files.pdf",
+    "pdfMd5": "52fafc96906d9580ddd7afe60372cee9",
+    "pdfBytes": 493132,
+    "pages": 12,
+    "summary": "Do the Lean statement files of OpenAI's Birch and Swinnerton-Dyer family say what the headline says? On this reading they do: no concern of high or medium severity, three low-severity leads for experts, and eleven Lean probes compiled.",
+    "abstract": [
+      "OpenAI’s repository openai/math pairs each formalized result with a Lean statement file. A Lean check confirms that a proof proves the sentence in such a file; it does not confirm that the sentence says what the headline says. This report reads the statement files of OpenAI’s family 386 at commit 25d68c071, against Mathlib at tag v4.34.1, with the main attention on the two long ones: FunctionFieldBSD.lean (753 lines, the full Birch and Swinnerton-Dyer formula over global function fields) and TateDivisorsSurface.lean (351 lines, the Tate conjecture for divisors in dimension at most two over finite fields). Both build their own Picard groups and ℓ-adic cohomology as Lean structures, the function-field file also Néron models, heights and L-functions, and the theorems of both files begin with “there exist”. For every structure we asked whether its fields pin the intended object down, and tried to fill it with a degenerate object. No concern of high or medium severity was found, and on this reading the files state what their headlines say. Three low-severity points and one informational point are recorded as leads for experts. Eleven Lean probes were compiled, ten on exact copies of the first 94 to 393 lines of the long file and one against Mathlib alone. They check specific uniqueness facts and conventions there (Picard groups, the base curve, degrees, completions, the dual variety, the height pairing, inverse images of sheaves and the conventions of the final clause); everything else, including the Tate file’s own lines, rests on reading. The other fifteen probes need lines that Lean did not get past in our workspace, and were not run."
+    ],
+    "whatsNew": null,
+    "made": "The reading reported here, the Lean runs and the text of this report were produced by AI models under the direction of the author, in a Claude chat session and its sub-agents, on Claude Mythos 5.2 and, after a usage limit was reached during the work, on Claude Opus 5.5 (Anthropic): eight reader agents, each with one slice of a file, one adversary agent, and a lead agent that read the three short files, ran Lean and drafted this report. Before publication a referee agent read the draft and its notes, and the referee’s findings were applied. The author is not a specialist. No specialist has reviewed this report or the notes behind it. Its findings are leads for experts, not verdicts.",
+    "keywords": [
+      "Lean 4",
+      "Mathlib",
+      "formal verification",
+      "statement audit",
+      "Birch and Swinnerton-Dyer conjecture",
+      "global function fields",
+      "Tate conjecture",
+      "OpenAI",
+      "AI-assisted research",
+      "Claude Mythos 5.2",
+      "Claude Opus 5.5"
+    ]
+  },
+  {
+    "slug": "outside-reading-openai-ultraflat-littlewood",
+    "field": "readings",
+    "title": "An outside reading of OpenAI's ultraflat Littlewood family",
+    "version": "1",
+    "date": "2026-12-21",
+    "firstPublished": "2026-12-21",
+    "doi": "10.5281/zenodo.25490198",
+    "conceptDoi": "10.5281/zenodo.25490197",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2612.outside-reading-openai-ultraflat-littlewood",
+    "pdf": "outside_reading_openai_ultraflat_littlewood.pdf",
+    "pdfMd5": "880760725ac62251076e06775da677c5",
+    "pdfBytes": 723319,
+    "pages": 13,
+    "summary": "The two Lean statement files of OpenAI's ultraflat Littlewood family match the September paper, and a Lean chain on OpenAI's proof gives ±1 sequences whose merit factors tend to infinity. One point of medium severity: the headline marks the two-sided claim \"(Lean)\", which Lean does not cover.",
+    "abstract": [
+      "OpenAI’s repository openai/math pairs each formalized result with a Lean statement file. A Lean check confirms that a proof proves the sentence in such a file; it does not confirm that the sentence says what the headline says. This report reads family 076, “Real ultraflat Littlewood polynomials and unbounded binary merit factors”, at commit 25d68c071. Its two statement files say exactly what OpenAI’s preprint of 23 September 2026 proves: Theorem 1.1 in its “equivalently” form, and Corollary 7.1. No cheap or degenerate way to satisfy either was found. OpenAI’s Lean proofs of both compile against Mathlib v4.34.1, and their theorems depend only on the axioms propext, Classical.choice and Quot.sound. The family’s merit-factor claim is not stated in any OpenAI Lean file. We proved in Lean, with our own definitions of the autocorrelation and the merit factor, that a one-family form of it follows from the second statement, and compiled this bridge together with OpenAI’s proof of that statement, on which it rests: there is one sequence of ±1 vectors, one of every length, whose merit factors tend to infinity, with the same three axioms. The form with the largest merit factor over all sequences of each length follows from this in one line on paper and is not in Lean. One point of medium severity concerns presentation, not the Lean files. The family headline in CONTENTS.md claims two-sided ultraflatness next to a “(Lean)” link, while Lean covers the upper bound and L^p flatness. The two-sided theorem rests on a 16-page preprint of 5 October and two lemmas of its 28-page companion; our referee agent read the 16-page preprint without finding a gap, as an earlier public review did. OpenAI’s scope note and the September paper state the scope correctly. For engineers the results are existential: they give no sequence, no rate and no starting length. Among the sequences we evaluated at lengths 13 to 138,682, none reaches 1.1√N: the exhaustive optima at lengths 13 to 28 lie between 1.21√N and 1.33√N, and the best large family, Rudin–Shapiro at powers of two, lies at √(2N)."
+    ],
+    "whatsNew": null,
+    "made": "The readings, the Lean runs, the computations and the text of this report were produced by AI models under the direction of the author, in a Claude session and its sub-agents, all on Claude Opus 5.5 (Anthropic): two reader agents, one for each statement file, who also ran Lean (L1, L2); an adversary agent who also ran Lean probes (L3); a literature agent (L4); an engineering agent who wrote and ran the numerical code (L5); a referee agent for the two-sided preprint (L6); the coordinating session, which compiled the four further modules of OpenAI’s second proof and ran the chain check that joins OpenAI’s proof and L2’s bridge; a writer agent that drafted this report and repeated the chain check; a second referee agent that checked the draft of this report and its archive against the notes, the Lean outputs and OpenAI’s repository; and an editing agent that applied that referee’s findings before publication. The author is not a specialist. No specialist has reviewed this report or the notes behind it. Its findings are leads for experts, not verdicts.",
+    "keywords": [
+      "Lean 4",
+      "Mathlib",
+      "formal verification",
+      "statement audit",
+      "Littlewood polynomials",
+      "ultraflat polynomials",
+      "merit factor",
+      "low autocorrelation binary sequences",
+      "Erdős problems",
+      "OpenAI",
+      "AI-assisted research",
+      "Claude Opus 5.5"
+    ]
   }
 ]

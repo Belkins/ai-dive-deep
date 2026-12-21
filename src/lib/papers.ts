@@ -9,7 +9,7 @@
 // that names its full text in citation_pdf_url.
 import papersJson from '@/data/papers.json';
 
-export type PaperField = 'radio' | 'combinatorics';
+export type PaperField = 'radio' | 'combinatorics' | 'readings';
 
 export interface Paper {
   slug: string;
@@ -44,6 +44,8 @@ export const PAPERS = papersJson as Paper[];
 export const PAPER_FIELDS: { id: PaperField; label: string }[] = [
   { id: 'radio', label: 'Radio and signals' },
   { id: 'combinatorics', label: 'Combinatorics' },
+  // Reports that check whether OpenAI's Lean statement files say what their headlines say.
+  { id: 'readings', label: "Outside readings of OpenAI's math release" },
 ];
 
 export const PAPER_AUTHOR = 'Vlad Podoliako';

@@ -37,7 +37,7 @@ const collectionLd = {
 ---
 <BaseLayout
   title="Research papers"
-  description={`${PAPERS.length} research preprints by Vlad Podoliako in combinatorics and radio signal design, written with Claude models. Each with its PDF and DOI.`}
+  description={`${PAPERS.length} research preprints by Vlad Podoliako in combinatorics and radio signal design, and outside readings of OpenAI's math release, written with Claude models. Each with its PDF and DOI.`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(collectionLd)} />
 
@@ -45,7 +45,7 @@ const collectionLd = {
     <div class="eyebrow eyebrow-loud mb-3" style="color: rgb(var(--accent))">Papers</div>
     <h1>Research papers</h1>
     <p class="mt-4 text-lg leading-relaxed" style="color: rgb(var(--fg) / 0.92)">
-      {PAPERS.length} preprints in combinatorics and radio signal design. Vlad Podoliako ran the project. Claude models from Anthropic did the searching, the proofs, the programs and the writing, and each paper says which model did what.
+      {PAPERS.length} preprints in combinatorics and radio signal design, and outside readings of OpenAI's math release. Vlad Podoliako ran the project. Claude models from Anthropic did the searching, the proofs, the programs and the writing, and each paper says which model did what.
     </p>
     <p class="mt-4 leading-relaxed" style="color: rgb(var(--fg) / 0.85)">
       No specialist has read any of them yet, so read every result as unreviewed. The programs and their saved outputs are in each paper's Zenodo record, where anyone can rerun them. Each paper is also on alphaXiv's AI Track, where anyone can comment on it.

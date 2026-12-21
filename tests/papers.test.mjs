@@ -25,7 +25,7 @@ test('every paper has its own slug, a version DOI, a DOI for all versions, and r
       assert.equal(new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10), date, paper.slug);
     }
     assert.ok(paper.firstPublished <= paper.date, paper.slug);
-    assert.ok(['radio', 'combinatorics'].includes(paper.field), paper.slug);
+    assert.ok(['radio', 'combinatorics', 'readings'].includes(paper.field), paper.slug);
     assert.ok(paper.title.length > 0 && paper.summary.length > 0 && paper.abstract.length > 0, paper.slug);
   }
 });
@@ -46,7 +46,8 @@ test('each PDF sits beside its abstract page, is the published file, and fits th
 test('every paper says which model did what and that no specialist has read it', () => {
   for (const paper of papers) {
     assert.match(paper.made, /Claude (?:Mythos|Fable|Opus|Sonnet) \d/, paper.slug);
-    assert.match(paper.made, /No specialist has read/, paper.slug);
+    // The readings of OpenAI's release say "No specialist has reviewed this report".
+    assert.match(paper.made, /No specialist has (?:read|reviewed)/, paper.slug);
   }
 });
 
