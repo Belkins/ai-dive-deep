@@ -83,7 +83,8 @@ test("the papers page links the author's ORCID, Google Scholar and alphaXiv prof
   assert.ok(page.includes('href={AUTHOR_PROFILES.alphaxiv}'));
 });
 
-test('the papers page is reachable from the menu, the footer and site search', () => {
+test('the papers page is reachable from the header, the menu, the footer and site search', () => {
+  assert.match(read('src/components/Nav.astro'), /<a href=\{`\$\{base\}\/papers\/`\} data-papers-link class="hidden md:inline-flex[^"]*"[^>]*>Papers<\/a>/);
   assert.ok(read('src/components/Nav.astro').includes("{ href: '/papers/', label: 'Research papers' }"));
   assert.ok(read('src/components/Footer.astro').includes('href={`${base}/papers/`}'));
   assert.ok(read('src/lib/search-catalog.ts').includes('href: `${base}/papers/`'));
