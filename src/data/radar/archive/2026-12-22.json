@@ -1,22 +1,22 @@
 {
   "date": "2026-12-22",
-  "generated": "2026-12-22T06:40:38.659Z",
+  "generated": "2026-12-22T06:49:38.707Z",
   "count": 40,
   "stats": {
     "relevance": {
-      "demoted": 18
+      "demoted": 17
     },
     "feedsTotal": 78,
     "feedsLive": 67,
-    "itemsTracked": 22455,
+    "itemsTracked": 22461,
     "travellingFires": 20,
     "sinceFirstSeen": "2026-06-30T11:21:52.862Z"
   },
   "summary": {
     "byStage": {
       "Papers": 0,
-      "Repos": 0,
-      "Community": 38,
+      "Repos": 1,
+      "Community": 37,
       "Analysis": 2
     },
     "byTier": {
@@ -25,16 +25,16 @@
     },
     "flow": {
       "Papers": 0,
-      "Repos": 6,
-      "Community": 328,
+      "Repos": 7,
+      "Community": 333,
       "Analysis": 33
     },
     "newToday": 40,
     "heatingNow": 3,
     "travelledNow": 1,
     "medianLeadHours": 3,
-    "freshestHours": 1,
-    "oldestSurvivorHours": 24.7,
+    "freshestHours": 0.1,
+    "oldestSurvivorHours": 24.8,
     "topDomains": [
       {
         "domain": "lesswrong.com",
@@ -42,7 +42,7 @@
       },
       {
         "domain": "github.com",
-        "count": 6
+        "count": 8
       },
       {
         "domain": "openai.com",
@@ -119,11 +119,12 @@
       "firstSource": "Hacker News front",
       "sources": [
         "Hacker News front",
-        "Simon Willison"
+        "Simon Willison",
+        "HN 200+ points"
       ],
-      "nSources": 2,
+      "nSources": 3,
       "nFam": 2,
-      "ageHours": 6.9,
+      "ageHours": 7,
       "firstSeen": "2026-12-22T01:49:14.815Z",
       "heating": true,
       "travelled": true,
@@ -134,6 +135,29 @@
     },
     {
       "rank": 2,
+      "title": "How to search documents we can’t read",
+      "url": "https://confer.to/blog/2026/08/private-ai-document-search",
+      "domain": "confer.to",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Lobsters",
+      "sources": [
+        "Lobsters"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.1,
+      "firstSeen": "2026-12-22T06:49:35.617Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "operator_practice",
+      "demoted": false
+    },
+    {
+      "rank": 3,
       "title": "Introducing OpenAI Voyager",
       "url": "https://openai.com/index/voyager",
       "domain": "openai.com",
@@ -149,7 +173,7 @@
       ],
       "nSources": 4,
       "nFam": 2,
-      "ageHours": 16.7,
+      "ageHours": 16.9,
       "firstSeen": "2026-12-21T14:34:43.325Z",
       "heating": true,
       "travelled": false,
@@ -159,7 +183,78 @@
       "demoted": false
     },
     {
-      "rank": 3,
+      "rank": 4,
+      "title": "A dialogue on AGI timelines",
+      "url": "https://www.lesswrong.com/posts/LBnfBtwxRPBwWMKFR/a-dialogue-on-agi-timelines",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.4,
+      "firstSeen": "2026-12-22T06:49:35.617Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "policy_or_safety",
+      "demoted": false
+    },
+    {
+      "rank": 5,
+      "title": "Claude won't finish an XSS audit on my own website without \"Defense Access\"",
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "domain": "comentr.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.7,
+      "firstSeen": "2026-12-22T06:49:35.617Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [
+        "09-dont-get-owned"
+      ],
+      "topic": "policy_or_safety",
+      "demoted": false
+    },
+    {
+      "rank": 6,
+      "title": "v2.1.355",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.355",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Repos",
+      "firstSource": "Claude Code releases",
+      "sources": [
+        "Claude Code releases"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.9,
+      "firstSeen": "2026-12-22T06:49:35.617Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "tooling_or_framework",
+      "demoted": false
+    },
+    {
+      "rank": 7,
       "title": "Starburst and Perplexity",
       "url": "https://www.lesswrong.com/posts/XpSLaKCvv8sQ4nb2h/starburst-and-perplexity",
       "domain": "lesswrong.com",
@@ -172,7 +267,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1,
+      "ageHours": 1.1,
       "firstSeen": "2026-12-22T05:48:41.464Z",
       "heating": false,
       "travelled": false,
@@ -181,7 +276,7 @@
       "demoted": false
     },
     {
-      "rank": 4,
+      "rank": 8,
       "title": "Show HN: SutraDB – Embedded Rust hybrid vector/BM25 DB (0.38ms filtered)",
       "url": "https://news.ycombinator.com/item?id=51001806",
       "domain": "news.ycombinator.com",
@@ -194,7 +289,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.2,
+      "ageHours": 2.4,
       "firstSeen": "2026-12-22T05:48:41.464Z",
       "heating": false,
       "travelled": false,
@@ -203,32 +298,9 @@
       "demoted": false
     },
     {
-      "rank": 5,
+      "rank": 9,
       "title": "Handoverism Is About Power",
       "url": "https://www.lesswrong.com/posts/iQpACHToZuRsrKcuJ/handoverism-is-about-power",
-      "domain": "lesswrong.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "LessWrong",
-      "sources": [
-        "LessWrong"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.2,
-      "firstSeen": "2026-12-22T04:48:26.122Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "policy_or_safety",
-      "demoted": false
-    },
-    {
-      "rank": 6,
-      "title": "The Castle Wall",
-      "url": "https://www.lesswrong.com/posts/9u7mtNwsYERJSzdxs/the-castle-wall-1",
       "domain": "lesswrong.com",
       "tier": 0,
       "tierLabel": "Live Signal",
@@ -245,12 +317,13 @@
       "travelled": false,
       "leadHours": null,
       "chapters": [],
+      "topic": "policy_or_safety",
       "demoted": false
     },
     {
-      "rank": 7,
-      "title": "Physical Security at Hyperscale Data Centers in the US",
-      "url": "https://www.lesswrong.com/posts/prvStvFqcvnRKs4zE/physical-security-at-hyperscale-data-centers-in-the-us",
+      "rank": 10,
+      "title": "The Castle Wall",
+      "url": "https://www.lesswrong.com/posts/9u7mtNwsYERJSzdxs/the-castle-wall-1",
       "domain": "lesswrong.com",
       "tier": 0,
       "tierLabel": "Live Signal",
@@ -270,7 +343,29 @@
       "demoted": false
     },
     {
-      "rank": 8,
+      "rank": 11,
+      "title": "Physical Security at Hyperscale Data Centers in the US",
+      "url": "https://www.lesswrong.com/posts/prvStvFqcvnRKs4zE/physical-security-at-hyperscale-data-centers-in-the-us",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.7,
+      "firstSeen": "2026-12-22T04:48:26.122Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": false
+    },
+    {
+      "rank": 12,
       "title": "Piloting a speed limit on AI self-improvement",
       "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
       "domain": "anthropic.com",
@@ -283,7 +378,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.8,
+      "ageHours": 2.9,
       "firstSeen": "2026-12-22T04:48:26.122Z",
       "heating": false,
       "travelled": false,
@@ -293,7 +388,7 @@
       "demoted": false
     },
     {
-      "rank": 9,
+      "rank": 13,
       "title": "The new threat to Quiet",
       "url": "https://www.lesswrong.com/posts/w3AwTzdkubiz5nTQr/the-new-threat-to-quiet",
       "domain": "lesswrong.com",
@@ -306,7 +401,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.8,
+      "ageHours": 3,
       "firstSeen": "2026-12-22T04:48:26.122Z",
       "heating": false,
       "travelled": false,
@@ -315,7 +410,7 @@
       "demoted": false
     },
     {
-      "rank": 10,
+      "rank": 14,
       "title": "Show HN: Robot Arm Operations – A self-evolving AI organization for the SO-101",
       "url": "https://github.com/wes-zheng/ai_institutions/blob/main/examples/robot_arm_ops_team/README.md",
       "domain": "github.com",
@@ -328,7 +423,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.9,
+      "ageHours": 3.1,
       "firstSeen": "2026-12-22T04:48:26.122Z",
       "heating": false,
       "travelled": false,
@@ -337,7 +432,7 @@
       "demoted": false
     },
     {
-      "rank": 11,
+      "rank": 15,
       "title": "I guess we one-boxing now",
       "url": "https://www.lesswrong.com/posts/8NBsGXqd873ygrThT/i-guess-we-one-boxing-now",
       "domain": "lesswrong.com",
@@ -350,7 +445,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3,
+      "ageHours": 3.2,
       "firstSeen": "2026-12-22T03:48:23.166Z",
       "heating": false,
       "travelled": false,
@@ -359,7 +454,7 @@
       "demoted": false
     },
     {
-      "rank": 12,
+      "rank": 16,
       "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
       "url": "https://github.com/day50-dev/unrefuse",
       "domain": "github.com",
@@ -373,7 +468,7 @@
       ],
       "nSources": 2,
       "nFam": 1,
-      "ageHours": 3,
+      "ageHours": 3.2,
       "firstSeen": "2026-12-22T04:48:26.122Z",
       "heating": false,
       "travelled": false,
@@ -385,29 +480,7 @@
       "demoted": false
     },
     {
-      "rank": 13,
-      "title": "Sitting Congress members have ties to Anthropic",
-      "url": "https://kevinnbass.github.io/anthropic-network-money-congress",
-      "domain": "kevinnbass.github.io",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3.1,
-      "firstSeen": "2026-12-22T04:48:26.122Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": false
-    },
-    {
-      "rank": 14,
+      "rank": 17,
       "title": "GPT-Ada helps physicists make progress on decades-old problems",
       "url": "https://openai.com/index/gpt-ada-physics",
       "domain": "openai.com",
@@ -423,7 +496,7 @@
       ],
       "nSources": 4,
       "nFam": 2,
-      "ageHours": 24.7,
+      "ageHours": 24.8,
       "firstSeen": "2026-12-21T14:34:43.325Z",
       "heating": true,
       "travelled": false,
@@ -432,7 +505,30 @@
       "demoted": false
     },
     {
-      "rank": 15,
+      "rank": 18,
+      "title": "Sitting Congress members have ties to Anthropic",
+      "url": "https://kevinnbass.github.io/anthropic-network-money-congress",
+      "domain": "kevinnbass.github.io",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front",
+        "HN 200+ points"
+      ],
+      "nSources": 2,
+      "nFam": 1,
+      "ageHours": 3.3,
+      "firstSeen": "2026-12-22T04:48:26.122Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": false
+    },
+    {
+      "rank": 19,
       "title": "Show HN: DeepClause Rules – Prolog-Based Policy Layer for Pi",
       "url": "https://github.com/deepclause/deepclause-rules",
       "domain": "github.com",
@@ -445,7 +541,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.6,
+      "ageHours": 3.7,
       "firstSeen": "2026-12-22T03:48:23.166Z",
       "heating": false,
       "travelled": false,
@@ -454,7 +550,7 @@
       "demoted": false
     },
     {
-      "rank": 16,
+      "rank": 20,
       "title": "Show HN: App Pain API – ranked pain points from any app's reviews, via MCP",
       "url": "https://hawkmill.com/?src=show-hn",
       "domain": "hawkmill.com",
@@ -467,7 +563,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.6,
+      "ageHours": 3.8,
       "firstSeen": "2026-12-22T03:48:23.166Z",
       "heating": false,
       "travelled": false,
@@ -479,7 +575,7 @@
       "demoted": false
     },
     {
-      "rank": 17,
+      "rank": 21,
       "title": "Time to Influence the Future",
       "url": "https://www.lesswrong.com/posts/RA9wynAz5LiHSZ9ys/time-to-influence-the-future",
       "domain": "lesswrong.com",
@@ -492,7 +588,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.8,
+      "ageHours": 4,
       "firstSeen": "2026-12-22T03:48:23.166Z",
       "heating": false,
       "travelled": false,
@@ -501,7 +597,7 @@
       "demoted": false
     },
     {
-      "rank": 18,
+      "rank": 22,
       "title": "Show HN: A token Exchange Rate board for AI models",
       "url": "https://tokenrate.shiptiffin.app/",
       "domain": "tokenrate.shiptiffin.app",
@@ -514,7 +610,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.9,
+      "ageHours": 4,
       "firstSeen": "2026-12-22T03:48:23.166Z",
       "heating": false,
       "travelled": false,
@@ -525,7 +621,7 @@
       "demoted": false
     },
     {
-      "rank": 19,
+      "rank": 23,
       "title": "Dasher Project: Demonstrations",
       "url": "https://www.inference.org.uk/dasher/Demonstrations.html",
       "domain": "inference.org.uk",
@@ -538,87 +634,38 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.1,
-      "firstSeen": "2026-12-22T02:48:03.617Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": false
-    },
-    {
-      "rank": 20,
-      "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
-      "url": "https://news.ycombinator.com/item?id=51000903",
-      "domain": "news.ycombinator.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front",
-        "Ask HN 100+ points"
-      ],
-      "nSources": 2,
-      "nFam": 1,
-      "ageHours": 4.2,
-      "firstSeen": "2026-12-22T04:48:26.122Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "policy_or_safety",
-      "demoted": false
-    },
-    {
-      "rank": 21,
-      "title": "We don't know if compute verification works against people who're hiding",
-      "url": "https://www.lesswrong.com/posts/pegSBPkfdxcDcjRXS/we-don-t-know-if-compute-verification-works-against-people",
-      "domain": "lesswrong.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "LessWrong",
-      "sources": [
-        "LessWrong"
-      ],
-      "nSources": 1,
-      "nFam": 1,
       "ageHours": 4.3,
       "firstSeen": "2026-12-22T02:48:03.617Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
       "chapters": [],
-      "topic": "policy_or_safety",
       "demoted": false
     },
     {
-      "rank": 22,
-      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic",
-      "domain": "mutable.cc",
+      "rank": 24,
+      "title": "Show HN: Spindle – A turntable wallpaper for macOS, written in Rust",
+      "url": "https://github.com/svviitzerland/spindle",
+      "domain": "github.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
-      "firstSource": "Hacker News front",
+      "firstSource": "Show HN",
       "sources": [
-        "Hacker News front"
+        "Show HN"
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.4,
-      "firstSeen": "2026-12-22T02:48:03.617Z",
+      "ageHours": 1,
+      "firstSeen": "2026-12-22T06:49:35.617Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
-      "chapters": [
-        "29-cost-economics"
-      ],
-      "demoted": false
+      "chapters": [],
+      "demoted": true
     },
     {
-      "rank": 23,
+      "rank": 25,
       "title": "The Joy of Missing Out",
       "url": "https://luminousmen.com/post/the-joy-of-missing-out",
       "domain": "luminousmen.com",
@@ -631,7 +678,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1,
+      "ageHours": 1.1,
       "firstSeen": "2026-12-22T05:48:41.464Z",
       "heating": false,
       "travelled": false,
@@ -640,7 +687,7 @@
       "demoted": true
     },
     {
-      "rank": 24,
+      "rank": 26,
       "title": "Shared Value Bias: Can a Stereotype Justify Unfair Blame?",
       "url": "https://www.lesswrong.com/posts/XwPxgEq8ArQiH367y/shared-value-bias-can-a-stereotype-justify-unfair-blame",
       "domain": "lesswrong.com",
@@ -653,7 +700,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.4,
+      "ageHours": 1.6,
       "firstSeen": "2026-12-22T05:48:41.464Z",
       "heating": false,
       "travelled": false,
@@ -662,7 +709,7 @@
       "demoted": true
     },
     {
-      "rank": 25,
+      "rank": 27,
       "title": "Show HN: Looking back at 17 years of HN predictions",
       "url": "https://eagleclaw0075.github.io/hn-oracle",
       "domain": "eagleclaw0075.github.io",
@@ -675,7 +722,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.5,
+      "ageHours": 1.7,
       "firstSeen": "2026-12-22T05:48:41.464Z",
       "heating": false,
       "travelled": false,
@@ -684,7 +731,7 @@
       "demoted": true
     },
     {
-      "rank": 26,
+      "rank": 28,
       "title": "rammux: Why We Wrote Our Own TCP Multiplexer",
       "url": "https://metalbear.com/blog/rammux",
       "domain": "metalbear.com",
@@ -697,7 +744,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.8,
+      "ageHours": 1.9,
       "firstSeen": "2026-12-22T05:48:41.464Z",
       "heating": false,
       "travelled": false,
@@ -706,7 +753,7 @@
       "demoted": true
     },
     {
-      "rank": 27,
+      "rank": 29,
       "title": "Radiance Sweeping – Building Real-Time Global Illumination",
       "url": "https://jason.today/radiance-sweeping-post",
       "domain": "jason.today",
@@ -719,7 +766,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.8,
+      "ageHours": 1.9,
       "firstSeen": "2026-12-22T05:48:41.464Z",
       "heating": false,
       "travelled": false,
@@ -728,7 +775,7 @@
       "demoted": true
     },
     {
-      "rank": 28,
+      "rank": 30,
       "title": "Show HN: I checked 500 US brand websites for a way to reach a human",
       "url": "https://github.com/inoion/Human-Reach-500",
       "domain": "github.com",
@@ -741,7 +788,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.8,
+      "ageHours": 1.9,
       "firstSeen": "2026-12-22T05:48:41.464Z",
       "heating": false,
       "travelled": false,
@@ -750,7 +797,7 @@
       "demoted": true
     },
     {
-      "rank": 29,
+      "rank": 31,
       "title": "Curl 2026 unwrapped with graphs",
       "url": "https://daniel.haxx.se/blog/2026/12/21/curl-2026-unwrapped-with-graphs",
       "domain": "daniel.haxx.se",
@@ -763,7 +810,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.1,
+      "ageHours": 2.2,
       "firstSeen": "2026-12-22T04:48:26.122Z",
       "heating": false,
       "travelled": false,
@@ -772,7 +819,7 @@
       "demoted": true
     },
     {
-      "rank": 30,
+      "rank": 32,
       "title": "Show HN: Canvonce – one shared canvas where every stroke is recorded",
       "url": "https://canvonce.com/?from=hn",
       "domain": "canvonce.com",
@@ -785,7 +832,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.2,
+      "ageHours": 2.4,
       "firstSeen": "2026-12-22T05:48:41.464Z",
       "heating": false,
       "travelled": false,
@@ -794,7 +841,7 @@
       "demoted": true
     },
     {
-      "rank": 31,
+      "rank": 33,
       "title": "Show HN: Ursa Agent – a free task scheduler for Windows",
       "url": "https://confound-it.com/ursa",
       "domain": "confound-it.com",
@@ -807,7 +854,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.3,
+      "ageHours": 2.5,
       "firstSeen": "2026-12-22T04:48:26.122Z",
       "heating": false,
       "travelled": false,
@@ -816,32 +863,10 @@
       "demoted": true
     },
     {
-      "rank": 32,
+      "rank": 34,
       "title": "Show HN: I built a browser viewer for Microsoft Project (.mpp) files",
       "url": "https://mppview.com/",
       "domain": "mppview.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2.8,
-      "firstSeen": "2026-12-22T04:48:26.122Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 33,
-      "title": "Show HN: Free browser-based 9:16 creator tools (no upload, no login)",
-      "url": "https://reelmemes.app/tools",
-      "domain": "reelmemes.app",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -860,32 +885,10 @@
       "demoted": true
     },
     {
-      "rank": 34,
-      "title": "Show HN: The Basilisk License",
-      "url": "https://gist.github.com/Posnet/ab7f83d3f8f7afadc2f4efab7fa53fa0",
-      "domain": "gist.github.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3,
-      "firstSeen": "2026-12-22T04:48:26.122Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
       "rank": 35,
-      "title": "Show HN: Sqlx-Admin – Admin UI for Rust/Axum/Actix Apps, No ORM or Node.js",
-      "url": "https://github.com/dzmitrys-dev/sqlx-admin",
-      "domain": "github.com",
+      "title": "Show HN: Free browser-based 9:16 creator tools (no upload, no login)",
+      "url": "https://reelmemes.app/tools",
+      "domain": "reelmemes.app",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -905,8 +908,30 @@
     },
     {
       "rank": 36,
-      "title": "Show HN: Wodenbase – A MySQL-compatible database built from scratch in Rust",
-      "url": "https://github.com/yzsind/wodenbase",
+      "title": "Show HN: The Basilisk License",
+      "url": "https://gist.github.com/Posnet/ab7f83d3f8f7afadc2f4efab7fa53fa0",
+      "domain": "gist.github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 3.1,
+      "firstSeen": "2026-12-22T04:48:26.122Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 37,
+      "title": "Show HN: Sqlx-Admin – Admin UI for Rust/Axum/Actix Apps, No ORM or Node.js",
+      "url": "https://github.com/dzmitrys-dev/sqlx-admin",
       "domain": "github.com",
       "tier": 0,
       "tierLabel": "Live Signal",
@@ -926,7 +951,29 @@
       "demoted": true
     },
     {
-      "rank": 37,
+      "rank": 38,
+      "title": "Show HN: Wodenbase – A MySQL-compatible database built from scratch in Rust",
+      "url": "https://github.com/yzsind/wodenbase",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 3.4,
+      "firstSeen": "2026-12-22T04:48:26.122Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 39,
       "title": "C Appreciation: curl",
       "url": "https://aartaka.me/curl.html",
       "domain": "aartaka.me",
@@ -939,7 +986,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.8,
+      "ageHours": 4,
       "firstSeen": "2026-12-22T03:48:23.166Z",
       "heating": false,
       "travelled": false,
@@ -948,7 +995,7 @@
       "demoted": true
     },
     {
-      "rank": 38,
+      "rank": 40,
       "title": "Reminder to Live: A highly opinionated piece of advice, based on personal downfalls, on how to make a comeback from mediocrity",
       "url": "https://www.lesswrong.com/posts/hqbk47kqbdNu9K9nG/reminder-to-live-a-highly-opinionated-piece-of-advice-based",
       "domain": "lesswrong.com",
@@ -961,51 +1008,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.2,
-      "firstSeen": "2026-12-22T02:48:03.617Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 39,
-      "title": "More Permissive Assignment Expression Grammar",
-      "url": "https://ziglang.org/devlog/2026?2026-12-21",
-      "domain": "ziglang.org",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Lobsters",
-      "sources": [
-        "Lobsters"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.2,
-      "firstSeen": "2026-12-22T02:48:03.617Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 40,
-      "title": "Show HN: Map of Wikipedia articles mentioning a New York City address",
-      "url": "https://nycwikipedia.greg.technology/",
-      "domain": "nycwikipedia.greg.technology",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.4,
+      "ageHours": 4.3,
       "firstSeen": "2026-12-22T02:48:03.617Z",
       "heating": false,
       "travelled": false,
