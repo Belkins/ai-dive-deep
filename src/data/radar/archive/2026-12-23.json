@@ -1,51 +1,51 @@
 {
   "date": "2026-12-23",
-  "generated": "2026-12-23T08:34:55.896Z",
+  "generated": "2026-12-23T08:48:26.581Z",
   "count": 40,
   "stats": {
     "relevance": {
-      "demoted": 17
+      "demoted": 21
     },
     "feedsTotal": 78,
-    "feedsLive": 67,
-    "itemsTracked": 23226,
+    "feedsLive": 66,
+    "itemsTracked": 23231,
     "travellingFires": 20,
     "sinceFirstSeen": "2026-06-30T11:21:52.862Z"
   },
   "summary": {
     "byStage": {
       "Papers": 0,
-      "Repos": 6,
-      "Community": 33,
+      "Repos": 2,
+      "Community": 37,
       "Analysis": 1
     },
     "byTier": {
-      "AI Firehose": 7,
-      "Live Signal": 33
+      "Live Signal": 37,
+      "AI Firehose": 3
     },
     "flow": {
       "Papers": 644,
-      "Repos": 16,
-      "Community": 347,
+      "Repos": 8,
+      "Community": 346,
       "Analysis": 29
     },
     "newToday": 40,
     "heatingNow": 2,
     "travelledNow": 0,
     "medianLeadHours": 3,
-    "freshestHours": 0,
-    "oldestSurvivorHours": 20.6,
+    "freshestHours": 0.2,
+    "oldestSurvivorHours": 20.8,
     "topDomains": [
       {
         "domain": "github.com",
-        "count": 12
+        "count": 8
       },
       {
         "domain": "lesswrong.com",
         "count": 6
       },
       {
-        "domain": "openai.com",
+        "domain": "tech.marksblogg.com",
         "count": 1
       }
     ]
@@ -110,6 +110,28 @@
   "items": [
     {
       "rank": 1,
+      "title": "Microsoft's 1.4B Buildings",
+      "url": "https://tech.marksblogg.com/ms-buildings-2026-11.html",
+      "domain": "tech.marksblogg.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.1,
+      "firstSeen": "2026-12-23T08:48:16.913Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": false
+    },
+    {
+      "rank": 2,
       "title": "An update on OpenAI’s approach to safety cases",
       "url": "https://openai.com/index/openai-safety-cases-update",
       "domain": "openai.com",
@@ -123,7 +145,7 @@
       ],
       "nSources": 2,
       "nFam": 2,
-      "ageHours": 20.6,
+      "ageHours": 20.8,
       "firstSeen": "2026-12-22T20:34:29.513Z",
       "heating": true,
       "travelled": false,
@@ -133,7 +155,7 @@
       "demoted": false
     },
     {
-      "rank": 2,
+      "rank": 3,
       "title": "How To Half-Arse The MSE Wholeheartedly",
       "url": "https://www.lesswrong.com/posts/tnneW46dkWnBctfGw/how-to-half-arse-the-mse-wholeheartedly",
       "domain": "lesswrong.com",
@@ -146,7 +168,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.7,
+      "ageHours": 2,
       "firstSeen": "2026-12-23T07:48:09.176Z",
       "heating": false,
       "travelled": false,
@@ -155,7 +177,7 @@
       "demoted": false
     },
     {
-      "rank": 3,
+      "rank": 4,
       "title": "Show HN: The_vission – AI News for Engineers",
       "url": "https://jayaragul.github.io/THE_VISSION",
       "domain": "jayaragul.github.io",
@@ -168,92 +190,20 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.8,
+      "ageHours": 2,
       "firstSeen": "2026-12-23T07:48:09.176Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
       "chapters": [],
       "topic": "tooling_or_framework",
-      "demoted": false
-    },
-    {
-      "rank": 4,
-      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
-      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment",
-      "domain": "metr.org",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 1.9,
-      "firstSeen": "2026-12-23T07:48:09.176Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "policy_or_safety",
       "demoted": false
     },
     {
       "rank": 5,
-      "title": "Targeted model compression leads to compute multipliers",
-      "url": "https://www.doubleai.com/research/compression-and-mechanistic-intervention",
-      "domain": "doubleai.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2,
-      "firstSeen": "2026-12-23T07:48:09.176Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "research_paper",
-      "demoted": false
-    },
-    {
-      "rank": 6,
-      "title": "Show HN: Airlock – let AI agents query production databases without a password",
-      "url": "https://dbshifts.com/demo",
-      "domain": "dbshifts.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 2,
-      "firstSeen": "2026-12-23T07:48:09.176Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [
-        "09-dont-get-owned",
-        "12-connectors-mcp"
-      ],
-      "topic": "tooling_or_framework",
-      "demoted": false
-    },
-    {
-      "rank": 7,
-      "title": "Moonshot Kimi 3.2 Flash",
-      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
-      "domain": "platform.kimi.ai",
+      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment",
+      "domain": "metr.org",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -269,11 +219,83 @@
       "travelled": false,
       "leadHours": null,
       "chapters": [],
-      "topic": "model_release",
+      "topic": "policy_or_safety",
+      "demoted": false
+    },
+    {
+      "rank": 6,
+      "title": "Targeted model compression leads to compute multipliers",
+      "url": "https://www.doubleai.com/research/compression-and-mechanistic-intervention",
+      "domain": "doubleai.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.2,
+      "firstSeen": "2026-12-23T07:48:09.176Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "research_paper",
+      "demoted": false
+    },
+    {
+      "rank": 7,
+      "title": "Show HN: Airlock – let AI agents query production databases without a password",
+      "url": "https://dbshifts.com/demo",
+      "domain": "dbshifts.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.2,
+      "firstSeen": "2026-12-23T07:48:09.176Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [
+        "09-dont-get-owned",
+        "12-connectors-mcp"
+      ],
+      "topic": "tooling_or_framework",
       "demoted": false
     },
     {
       "rank": 8,
+      "title": "Moonshot Kimi 3.2 Flash",
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+      "domain": "platform.kimi.ai",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.3,
+      "firstSeen": "2026-12-23T07:48:09.176Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "model_release",
+      "demoted": false
+    },
+    {
+      "rank": 9,
       "title": "A simple trick to fix the data center debate",
       "url": "https://andymasley.com/writing/a-simple-trick-to-fix-the-data-center",
       "domain": "andymasley.com",
@@ -286,7 +308,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.5,
+      "ageHours": 2.7,
       "firstSeen": "2026-12-23T06:49:29.972Z",
       "heating": false,
       "travelled": false,
@@ -295,7 +317,7 @@
       "demoted": false
     },
     {
-      "rank": 9,
+      "rank": 10,
       "title": "Show HN: Colleo – run a full AI team on your Mac that uses your real apps",
       "url": "https://colleo.ideastone.tech/",
       "domain": "colleo.ideastone.tech",
@@ -308,7 +330,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.6,
+      "ageHours": 2.8,
       "firstSeen": "2026-12-23T06:49:29.972Z",
       "heating": false,
       "travelled": false,
@@ -318,7 +340,7 @@
       "demoted": false
     },
     {
-      "rank": 10,
+      "rank": 11,
       "title": "Andreessen Horowitz has invested in 'nudify' apps and sex chatbots",
       "url": "https://www.ft.com/content/0efebbc8-b889-4637-b25b-957761dfde03",
       "domain": "ft.com",
@@ -331,7 +353,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3,
+      "ageHours": 3.2,
       "firstSeen": "2026-12-23T06:49:29.972Z",
       "heating": false,
       "travelled": false,
@@ -341,7 +363,7 @@
       "demoted": false
     },
     {
-      "rank": 11,
+      "rank": 12,
       "title": "Bloom: a (wip) design language for agentic development",
       "url": "https://smallcultfollowing.com/babysteps/blog/2026/12/22/bloom",
       "domain": "smallcultfollowing.com",
@@ -354,7 +376,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.1,
+      "ageHours": 3.3,
       "firstSeen": "2026-12-23T05:48:18.792Z",
       "heating": false,
       "travelled": false,
@@ -364,7 +386,7 @@
       "demoted": false
     },
     {
-      "rank": 12,
+      "rank": 13,
       "title": "Help me understand AI scheming. I'm having trouble distinguishing it from paranoia",
       "url": "https://www.lesswrong.com/posts/EFR6KgCmBgM8zMqnJ/help-me-understand-ai-scheming-i-m-having-trouble",
       "domain": "lesswrong.com",
@@ -377,7 +399,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.3,
+      "ageHours": 3.5,
       "firstSeen": "2026-12-23T05:48:18.792Z",
       "heating": false,
       "travelled": false,
@@ -387,7 +409,7 @@
       "demoted": false
     },
     {
-      "rank": 13,
+      "rank": 14,
       "title": "JP Morgan AI Tracker report [pdf]",
       "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf",
       "domain": "am.jpmorgan.com",
@@ -400,7 +422,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.5,
+      "ageHours": 3.8,
       "firstSeen": "2026-12-23T06:49:29.972Z",
       "heating": false,
       "travelled": false,
@@ -410,7 +432,7 @@
       "demoted": false
     },
     {
-      "rank": 14,
+      "rank": 15,
       "title": "Show HN: Frugl a compiler that trains small LLMs on your laptop",
       "url": "https://github.com/ambujone/frugl",
       "domain": "github.com",
@@ -423,7 +445,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.9,
+      "ageHours": 4.1,
       "firstSeen": "2026-12-23T05:48:18.792Z",
       "heating": false,
       "travelled": false,
@@ -433,7 +455,7 @@
       "demoted": false
     },
     {
-      "rank": 15,
+      "rank": 16,
       "title": "Short unilateral training pauses can make sense purely economically",
       "url": "https://www.lesswrong.com/posts/WTijzWghrmnHeLfnt/short-unilateral-training-pauses-can-make-sense-purely",
       "domain": "lesswrong.com",
@@ -446,7 +468,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.2,
+      "ageHours": 4.4,
       "firstSeen": "2026-12-23T04:48:25.204Z",
       "heating": false,
       "travelled": false,
@@ -455,7 +477,7 @@
       "demoted": false
     },
     {
-      "rank": 16,
+      "rank": 17,
       "title": "The Aurora Beta is here",
       "url": "https://aurorasilicon.org/blog/aurora-beta",
       "domain": "aurorasilicon.org",
@@ -468,7 +490,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.2,
+      "ageHours": 4.5,
       "firstSeen": "2026-12-23T07:48:09.176Z",
       "heating": false,
       "travelled": false,
@@ -477,7 +499,7 @@
       "demoted": false
     },
     {
-      "rank": 17,
+      "rank": 18,
       "title": "hacksider/Deep-Live-Cam",
       "url": "https://github.com/hacksider/Deep-Live-Cam",
       "domain": "github.com",
@@ -490,7 +512,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 0,
+      "ageHours": 0.2,
       "firstSeen": "2026-12-23T08:34:52.564Z",
       "heating": false,
       "travelled": false,
@@ -500,7 +522,7 @@
       "demoted": false
     },
     {
-      "rank": 18,
+      "rank": 19,
       "title": "K-Dense-AI/scientific-agent-skills",
       "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
       "domain": "github.com",
@@ -513,30 +535,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 0,
-      "firstSeen": "2026-12-23T08:34:52.564Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "tooling_or_framework",
-      "demoted": false
-    },
-    {
-      "rank": 19,
-      "title": "MDX-Tom/gpt-instruct",
-      "url": "https://github.com/MDX-Tom/gpt-instruct",
-      "domain": "github.com",
-      "tier": 1,
-      "tierLabel": "AI Firehose",
-      "stage": "Repos",
-      "firstSource": "GitHub Trending Python",
-      "sources": [
-        "GitHub Trending Python"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 0,
+      "ageHours": 0.2,
       "firstSeen": "2026-12-23T08:34:52.564Z",
       "heating": false,
       "travelled": false,
@@ -547,102 +546,6 @@
     },
     {
       "rank": 20,
-      "title": "NVIDIA/TensorRT-LLM",
-      "url": "https://github.com/NVIDIA/TensorRT-LLM",
-      "domain": "github.com",
-      "tier": 1,
-      "tierLabel": "AI Firehose",
-      "stage": "Repos",
-      "firstSource": "GitHub Trending Python",
-      "sources": [
-        "GitHub Trending Python"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 0,
-      "firstSeen": "2026-12-23T08:34:52.564Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "tooling_or_framework",
-      "demoted": false
-    },
-    {
-      "rank": 21,
-      "title": "QwenLM/Qwen3-TTS",
-      "url": "https://github.com/QwenLM/Qwen3-TTS",
-      "domain": "github.com",
-      "tier": 1,
-      "tierLabel": "AI Firehose",
-      "stage": "Repos",
-      "firstSource": "GitHub Trending Python",
-      "sources": [
-        "GitHub Trending Python"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 0,
-      "firstSeen": "2026-12-23T08:34:52.564Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "model_release",
-      "demoted": false
-    },
-    {
-      "rank": 22,
-      "title": "sirkirby/unifi-mcp",
-      "url": "https://github.com/sirkirby/unifi-mcp",
-      "domain": "github.com",
-      "tier": 1,
-      "tierLabel": "AI Firehose",
-      "stage": "Repos",
-      "firstSource": "GitHub Trending Python",
-      "sources": [
-        "GitHub Trending Python"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 0,
-      "firstSeen": "2026-12-23T08:34:52.564Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [
-        "12-connectors-mcp"
-      ],
-      "topic": "tooling_or_framework",
-      "demoted": false
-    },
-    {
-      "rank": 23,
-      "title": "My personal takes on METR’s alignment assessment of Anthropic models",
-      "url": "https://www.lesswrong.com/posts/bn2tAgg5SH6ghbygM/my-personal-takes-on-metr-s-alignment-assessment-of",
-      "domain": "lesswrong.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "LessWrong",
-      "sources": [
-        "LessWrong",
-        "Alignment Forum"
-      ],
-      "nSources": 2,
-      "nFam": 1,
-      "ageHours": 4.9,
-      "firstSeen": "2026-12-23T03:48:34.862Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [
-        "25-evals-or-hope"
-      ],
-      "demoted": false
-    },
-    {
-      "rank": 24,
       "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
       "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221",
       "domain": "quantamagazine.org",
@@ -656,7 +559,7 @@
       ],
       "nSources": 2,
       "nFam": 2,
-      "ageHours": 3.8,
+      "ageHours": 4,
       "firstSeen": "2026-12-23T05:48:18.792Z",
       "heating": true,
       "travelled": false,
@@ -665,7 +568,73 @@
       "demoted": true
     },
     {
-      "rank": 25,
+      "rank": 21,
+      "title": "Fiction As Skill Training",
+      "url": "https://www.lesswrong.com/posts/Ckhc76P2CtQ9fsTmj/fiction-as-skill-training",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.2,
+      "firstSeen": "2026-12-23T08:48:16.913Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 22,
+      "title": "Show HN: SaaSHub – Software Alternatives and Reviews",
+      "url": "https://www.adomnia-dev.com/",
+      "domain": "adomnia-dev.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1,
+      "firstSeen": "2026-12-23T08:48:16.913Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 23,
+      "title": "Show HN: Dayplanet a Futuristic Daily Planner",
+      "url": "https://abhinavverma0907.github.io/dayplanet",
+      "domain": "abhinavverma0907.github.io",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.3,
+      "firstSeen": "2026-12-23T08:48:16.913Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 24,
       "title": "Show HN: Xsporty – A social network app for all type of recreational players",
       "url": "https://news.ycombinator.com/item?id=51019523",
       "domain": "news.ycombinator.com",
@@ -678,7 +647,30 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.3,
+      "ageHours": 1.6,
+      "firstSeen": "2026-12-23T07:48:09.176Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 25,
+      "title": "Show HN: Elda – Erlang with a simpler syntax and a live-reloading shell",
+      "url": "https://github.com/otthe/elda",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN",
+        "Hacker News front"
+      ],
+      "nSources": 2,
+      "nFam": 1,
+      "ageHours": 1.6,
       "firstSeen": "2026-12-23T07:48:09.176Z",
       "heating": false,
       "travelled": false,
@@ -688,20 +680,20 @@
     },
     {
       "rank": 26,
-      "title": "Show HN: Elda – Erlang with a simpler syntax and a live-reloading shell",
-      "url": "https://github.com/otthe/elda",
-      "domain": "github.com",
+      "title": "Baldur's Gate II",
+      "url": "https://www.filfre.net/2026/12/baldurs-gate-ii",
+      "domain": "filfre.net",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
-      "firstSource": "Show HN",
+      "firstSource": "Hacker News front",
       "sources": [
-        "Show HN"
+        "Hacker News front"
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.4,
-      "firstSeen": "2026-12-23T07:48:09.176Z",
+      "ageHours": 1.6,
+      "firstSeen": "2026-12-23T08:48:16.913Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
@@ -722,7 +714,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.5,
+      "ageHours": 1.8,
       "firstSeen": "2026-12-23T07:48:09.176Z",
       "heating": false,
       "travelled": false,
@@ -744,7 +736,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.9,
+      "ageHours": 2.1,
       "firstSeen": "2026-12-23T07:48:09.176Z",
       "heating": false,
       "travelled": false,
@@ -766,7 +758,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.3,
+      "ageHours": 2.6,
       "firstSeen": "2026-12-23T06:49:29.972Z",
       "heating": false,
       "travelled": false,
@@ -788,7 +780,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.5,
+      "ageHours": 2.8,
       "firstSeen": "2026-12-23T06:49:29.972Z",
       "heating": false,
       "travelled": false,
@@ -810,7 +802,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.1,
+      "ageHours": 3.3,
       "firstSeen": "2026-12-23T06:49:29.972Z",
       "heating": false,
       "travelled": false,
@@ -832,7 +824,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.4,
+      "ageHours": 3.6,
       "firstSeen": "2026-12-23T05:48:18.792Z",
       "heating": false,
       "travelled": false,
@@ -854,7 +846,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.6,
+      "ageHours": 3.8,
       "firstSeen": "2026-12-23T05:48:18.792Z",
       "heating": false,
       "travelled": false,
@@ -876,7 +868,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.8,
+      "ageHours": 4.1,
       "firstSeen": "2026-12-23T05:48:18.792Z",
       "heating": false,
       "travelled": false,
@@ -898,7 +890,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.9,
+      "ageHours": 4.1,
       "firstSeen": "2026-12-23T05:48:18.792Z",
       "heating": false,
       "travelled": false,
@@ -920,7 +912,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.2,
+      "ageHours": 4.4,
       "firstSeen": "2026-12-23T04:48:25.204Z",
       "heating": false,
       "travelled": false,
@@ -942,7 +934,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.2,
+      "ageHours": 4.5,
       "firstSeen": "2026-12-23T05:48:18.792Z",
       "heating": false,
       "travelled": false,
@@ -964,7 +956,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.5,
+      "ageHours": 4.7,
       "firstSeen": "2026-12-23T04:48:25.204Z",
       "heating": false,
       "travelled": false,
@@ -986,7 +978,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.5,
+      "ageHours": 4.8,
       "firstSeen": "2026-12-23T04:48:25.204Z",
       "heating": false,
       "travelled": false,
@@ -1008,7 +1000,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.6,
+      "ageHours": 4.8,
       "firstSeen": "2026-12-23T04:48:25.204Z",
       "heating": false,
       "travelled": false,
