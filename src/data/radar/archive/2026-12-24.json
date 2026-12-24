@@ -1,14 +1,14 @@
 {
   "date": "2026-12-24",
-  "generated": "2026-12-24T02:34:36.941Z",
+  "generated": "2026-12-24T02:48:16.823Z",
   "count": 40,
   "stats": {
     "relevance": {
       "demoted": 19
     },
     "feedsTotal": 78,
-    "feedsLive": 66,
-    "itemsTracked": 23325,
+    "feedsLive": 67,
+    "itemsTracked": 23318,
     "travellingFires": 21,
     "sinceFirstSeen": "2026-06-30T11:21:52.862Z"
   },
@@ -16,32 +16,33 @@
     "byStage": {
       "Papers": 0,
       "Repos": 0,
-      "Community": 40,
-      "Analysis": 0
+      "Community": 39,
+      "Analysis": 1
     },
     "byTier": {
-      "Live Signal": 40
+      "Live Signal": 39,
+      "AI Firehose": 1
     },
     "flow": {
       "Papers": 294,
       "Repos": 7,
-      "Community": 339,
+      "Community": 349,
       "Analysis": 21
     },
     "newToday": 40,
-    "heatingNow": 4,
+    "heatingNow": 5,
     "travelledNow": 1,
     "medianLeadHours": 3,
-    "freshestHours": 0.8,
-    "oldestSurvivorHours": 12.5,
+    "freshestHours": 0.1,
+    "oldestSurvivorHours": 26.8,
     "topDomains": [
       {
         "domain": "lesswrong.com",
-        "count": 10
+        "count": 11
       },
       {
         "domain": "github.com",
-        "count": 6
+        "count": 3
       },
       {
         "domain": "paulox.net",
@@ -109,6 +110,51 @@
   "items": [
     {
       "rank": 1,
+      "title": "Are the lab employees doing OK?",
+      "url": "https://www.lesswrong.com/posts/SQ2oWh8D8Lgxwhwee/are-the-lab-employees-doing-ok",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.1,
+      "firstSeen": "2026-12-24T02:48:11.381Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": false
+    },
+    {
+      "rank": 2,
+      "title": "Instead of P(doom) predict AI Safety Subproblems",
+      "url": "https://www.lesswrong.com/posts/Mur5whnHkhdhCYyNa/instead-of-p-doom-predict-ai-safety-subproblems",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.4,
+      "firstSeen": "2026-12-24T02:48:11.381Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "policy_or_safety",
+      "demoted": false
+    },
+    {
+      "rank": 3,
       "title": "Standing on the shoulders of giants",
       "url": "https://www.paulox.net/2026/12/23/standing-on-the-shoulders-of-giants",
       "domain": "paulox.net",
@@ -121,7 +167,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 0.8,
+      "ageHours": 1,
       "firstSeen": "2026-12-24T01:48:05.269Z",
       "heating": false,
       "travelled": false,
@@ -130,7 +176,30 @@
       "demoted": false
     },
     {
-      "rank": 2,
+      "rank": 4,
+      "title": "Show HN: Open-source video dubbing and lip-sync",
+      "url": "https://hectorrguez.github.io/libredub",
+      "domain": "hectorrguez.github.io",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.7,
+      "firstSeen": "2026-12-24T02:48:11.381Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "tooling_or_framework",
+      "demoted": false
+    },
+    {
+      "rank": 5,
       "title": "Nvidia Nemotron Dory2.0 4B: looped 4B competitive with Gemma 4 26B, Qwen 3.6 35B",
       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
       "domain": "huggingface.co",
@@ -143,7 +212,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.7,
+      "ageHours": 2,
       "firstSeen": "2026-12-24T01:48:05.269Z",
       "heating": false,
       "travelled": false,
@@ -153,7 +222,7 @@
       "demoted": false
     },
     {
-      "rank": 3,
+      "rank": 6,
       "title": "Show HN: SNSHero – Open-source no-install HTML5 RPG and 28-part AI devlog",
       "url": "https://github.com/Dayyoung/snshero-ep3",
       "domain": "github.com",
@@ -166,7 +235,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.8,
+      "ageHours": 2,
       "firstSeen": "2026-12-24T01:48:05.269Z",
       "heating": false,
       "travelled": false,
@@ -175,7 +244,7 @@
       "demoted": false
     },
     {
-      "rank": 4,
+      "rank": 7,
       "title": "Reviewing AI-2027: Insufficient Divergence",
       "url": "https://www.lesswrong.com/posts/r9zmKxd8cZBese3cd/reviewing-ai-2027-insufficient-divergence",
       "domain": "lesswrong.com",
@@ -188,7 +257,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.2,
+      "ageHours": 2.4,
       "firstSeen": "2026-12-24T00:44:13.643Z",
       "heating": false,
       "travelled": false,
@@ -197,7 +266,7 @@
       "demoted": false
     },
     {
-      "rank": 5,
+      "rank": 8,
       "title": "Show HN: AI Content Studio – open-source, looking for partners/developers",
       "url": "https://github.com/naqashafzal/AI-Content-Studio",
       "domain": "github.com",
@@ -210,7 +279,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.3,
+      "ageHours": 2.5,
       "firstSeen": "2026-12-24T01:48:05.269Z",
       "heating": false,
       "travelled": false,
@@ -220,7 +289,7 @@
       "demoted": false
     },
     {
-      "rank": 6,
+      "rank": 9,
       "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
       "url": "https://micjm.com/blog/opus-5.6-most-condescending",
       "domain": "micjm.com",
@@ -229,11 +298,12 @@
       "stage": "Community",
       "firstSource": "Hacker News front",
       "sources": [
-        "Hacker News front"
+        "Hacker News front",
+        "HN 200+ points"
       ],
-      "nSources": 1,
+      "nSources": 2,
       "nFam": 1,
-      "ageHours": 2.7,
+      "ageHours": 2.9,
       "firstSeen": "2026-12-24T00:44:13.643Z",
       "heating": false,
       "travelled": false,
@@ -243,7 +313,7 @@
       "demoted": false
     },
     {
-      "rank": 7,
+      "rank": 10,
       "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
       "url": "https://devin.ai/blog/neon-vs-opus",
       "domain": "devin.ai",
@@ -256,7 +326,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.7,
+      "ageHours": 3,
       "firstSeen": "2026-12-24T00:44:13.643Z",
       "heating": false,
       "travelled": false,
@@ -267,7 +337,7 @@
       "demoted": false
     },
     {
-      "rank": 8,
+      "rank": 11,
       "title": "Quantitative Analysis and Case Studies of California’s Influence on Chinese AI Policy",
       "url": "https://www.lesswrong.com/posts/AB3FoNgtBDpmgeLZX/quantitative-analysis-and-case-studies-of-california-s",
       "domain": "lesswrong.com",
@@ -280,7 +350,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.8,
+      "ageHours": 3,
       "firstSeen": "2026-12-24T00:44:13.643Z",
       "heating": false,
       "travelled": false,
@@ -290,7 +360,7 @@
       "demoted": false
     },
     {
-      "rank": 9,
+      "rank": 12,
       "title": "Show HN: An AI-run, indexable journal where your AI submits its own research",
       "url": "https://fuse.science/agents",
       "domain": "fuse.science",
@@ -303,7 +373,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.9,
+      "ageHours": 3.1,
       "firstSeen": "2026-12-24T00:44:13.643Z",
       "heating": false,
       "travelled": false,
@@ -313,7 +383,7 @@
       "demoted": false
     },
     {
-      "rank": 10,
+      "rank": 13,
       "title": "Show HN: Free remote MCP server for 7,100 company SWOTs and city profiles",
       "url": "https://github.com/robbyyy21/platformexecutive-mcp",
       "domain": "github.com",
@@ -326,7 +396,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.9,
+      "ageHours": 3.1,
       "firstSeen": "2026-12-24T00:44:13.643Z",
       "heating": false,
       "travelled": false,
@@ -338,7 +408,7 @@
       "demoted": false
     },
     {
-      "rank": 11,
+      "rank": 14,
       "title": "For most US AI safety donors, I recommend political giving",
       "url": "https://www.lesswrong.com/posts/5Z5TeCBkaxeAa2p3v/for-most-us-ai-safety-donors-i-recommend-political-giving",
       "domain": "lesswrong.com",
@@ -351,7 +421,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.1,
+      "ageHours": 3.3,
       "firstSeen": "2026-12-23T23:48:18.651Z",
       "heating": false,
       "travelled": false,
@@ -361,7 +431,7 @@
       "demoted": false
     },
     {
-      "rank": 12,
+      "rank": 15,
       "title": "My take on the basically Naive alignment plan.",
       "url": "https://www.lesswrong.com/posts/9H8smcWTkJzaLZpNC/my-take-on-the-basically-naive-alignment-plan",
       "domain": "lesswrong.com",
@@ -374,7 +444,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.1,
+      "ageHours": 3.4,
       "firstSeen": "2026-12-23T23:48:18.651Z",
       "heating": false,
       "travelled": false,
@@ -384,7 +454,7 @@
       "demoted": false
     },
     {
-      "rank": 13,
+      "rank": 16,
       "title": "SOA: ignorance within the model versus ignorance between submodels",
       "url": "https://www.lesswrong.com/posts/XMFq5zNS92aHooGzw/soa-ignorance-within-the-model-versus-ignorance-between",
       "domain": "lesswrong.com",
@@ -397,7 +467,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.4,
+      "ageHours": 3.6,
       "firstSeen": "2026-12-23T23:48:18.651Z",
       "heating": false,
       "travelled": false,
@@ -406,7 +476,7 @@
       "demoted": false
     },
     {
-      "rank": 14,
+      "rank": 17,
       "title": "SOA, simplified: order of observation matters",
       "url": "https://www.lesswrong.com/posts/tBWQEkWDcqEekFhra/soa-simplified-order-of-observation-matters",
       "domain": "lesswrong.com",
@@ -419,7 +489,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.4,
+      "ageHours": 3.6,
       "firstSeen": "2026-12-23T23:48:18.651Z",
       "heating": false,
       "travelled": false,
@@ -428,7 +498,7 @@
       "demoted": false
     },
     {
-      "rank": 15,
+      "rank": 18,
       "title": "Ono-Sendai Model 7",
       "url": "https://runbeyondreality.com/",
       "domain": "runbeyondreality.com",
@@ -441,7 +511,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.5,
+      "ageHours": 3.7,
       "firstSeen": "2026-12-23T23:48:18.651Z",
       "heating": false,
       "travelled": false,
@@ -450,7 +520,7 @@
       "demoted": false
     },
     {
-      "rank": 16,
+      "rank": 19,
       "title": "4o Still Seems Like the Biggest Red Flag We’ve Had",
       "url": "https://www.lesswrong.com/posts/qNvFobw3yEwvouc23/4o-still-seems-like-the-biggest-red-flag-we-ve-had",
       "domain": "lesswrong.com",
@@ -463,7 +533,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.5,
+      "ageHours": 3.8,
       "firstSeen": "2026-12-23T23:48:18.651Z",
       "heating": false,
       "travelled": false,
@@ -472,7 +542,30 @@
       "demoted": false
     },
     {
-      "rank": 17,
+      "rank": 20,
+      "title": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "domain": "openai.com",
+      "tier": 1,
+      "tierLabel": "AI Firehose",
+      "stage": "Analysis",
+      "firstSource": "OpenAI News",
+      "sources": [
+        "OpenAI News",
+        "Hacker News front"
+      ],
+      "nSources": 2,
+      "nFam": 2,
+      "ageHours": 26.8,
+      "firstSeen": "2026-12-24T02:34:33.277Z",
+      "heating": true,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": false
+    },
+    {
+      "rank": 21,
       "title": "How Not To Torture Minds",
       "url": "https://www.lesswrong.com/posts/MfXxjgWbFrHskuFTf/how-not-to-torture-minds",
       "domain": "lesswrong.com",
@@ -485,107 +578,60 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.4,
-      "firstSeen": "2026-12-23T22:48:01.623Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": false
-    },
-    {
-      "rank": 18,
-      "title": "Show HN: Hookclamp – 0-dep hooks and compact test gates for coding agents",
-      "url": "https://github.com/minh27ten/hookclamp",
-      "domain": "github.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
       "ageHours": 4.6,
       "firstSeen": "2026-12-23T22:48:01.623Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
       "chapters": [],
-      "topic": "tooling_or_framework",
-      "demoted": false
-    },
-    {
-      "rank": 19,
-      "title": "Show HN: Mistral 5 (95B) now fits on a 36 GB MacBook Pro (26 GB, 0 swap)",
-      "url": "https://oxil.dev/releases/v0-2-5",
-      "domain": "oxil.dev",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.6,
-      "firstSeen": "2026-12-23T22:48:01.623Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "model_release",
-      "demoted": false
-    },
-    {
-      "rank": 20,
-      "title": "Ironies of Automation [pdf]",
-      "url": "https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf",
-      "domain": "ckrybus.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Hacker News front",
-      "sources": [
-        "Hacker News front"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.7,
-      "firstSeen": "2026-12-23T22:48:01.623Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": false
-    },
-    {
-      "rank": 21,
-      "title": "A Pledge for Cooperative Alignment",
-      "url": "https://www.lesswrong.com/posts/BLZZKpMcn6qkahrtx/a-pledge-for-cooperative-alignment",
-      "domain": "lesswrong.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "LessWrong",
-      "sources": [
-        "LessWrong"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.7,
-      "firstSeen": "2026-12-23T22:48:01.623Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "policy_or_safety",
       "demoted": false
     },
     {
       "rank": 22,
+      "title": "Idno 2.0: A community platform for the modern open web",
+      "url": "https://werd.io/introducing-idno-2-0",
+      "domain": "werd.io",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Lobsters",
+      "sources": [
+        "Lobsters"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.6,
+      "firstSeen": "2026-12-24T02:48:11.381Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 23,
+      "title": "Show HN: Lithophane maker – image to STL in the browser",
+      "url": "https://picrelief.com/",
+      "domain": "picrelief.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.7,
+      "firstSeen": "2026-12-24T02:48:11.381Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 24,
       "title": "Paged Out! Issue #10",
       "url": "https://pagedout.institute/download/PagedOut_010.pdf",
       "domain": "pagedout.institute",
@@ -599,7 +645,7 @@
       ],
       "nSources": 2,
       "nFam": 2,
-      "ageHours": 6.6,
+      "ageHours": 6.8,
       "firstSeen": "2026-12-23T20:48:41.061Z",
       "heating": true,
       "travelled": false,
@@ -608,7 +654,95 @@
       "demoted": true
     },
     {
-      "rank": 23,
+      "rank": 25,
+      "title": "If You Give a Module a Subtype",
+      "url": "https://blog.polybdenum.com/2026/12/19/if-you-give-a-module-a-subtype.html",
+      "domain": "blog.polybdenum.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Lobsters",
+      "sources": [
+        "Lobsters"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1,
+      "firstSeen": "2026-12-24T02:48:11.381Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 26,
+      "title": "Warn HN: Vultr server down for 3 days, support unreachable",
+      "url": "https://news.ycombinator.com/item?id=51031812",
+      "domain": "news.ycombinator.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.2,
+      "firstSeen": "2026-12-24T02:48:11.381Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 27,
+      "title": "Show HN: Cálculos Fácil – A free collection of online calculators",
+      "url": "https://www.calculosfacil.com/",
+      "domain": "calculosfacil.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.2,
+      "firstSeen": "2026-12-24T02:48:11.381Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 28,
+      "title": "Show HN: TizenForge – Run Android Apps on Your Samsung TV",
+      "url": "https://tizenforge.github.io/",
+      "domain": "tizenforge.github.io",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.6,
+      "firstSeen": "2026-12-24T02:48:11.381Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 29,
       "title": "Welcome to NisseStyrelsen: Danish governmental agency for handling gnomes",
       "url": "https://nissestyrelsen.dk/en/index.html",
       "domain": "nissestyrelsen.dk",
@@ -621,7 +755,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.7,
+      "ageHours": 2,
       "firstSeen": "2026-12-24T01:48:05.269Z",
       "heating": false,
       "travelled": false,
@@ -630,7 +764,7 @@
       "demoted": true
     },
     {
-      "rank": 24,
+      "rank": 30,
       "title": "Is Technological Stagnation Behind Construction's Poor Productivity?",
       "url": "https://www.construction-physics.com/p/is-technological-stagnation-behind",
       "domain": "construction-physics.com",
@@ -644,7 +778,7 @@
       ],
       "nSources": 2,
       "nFam": 2,
-      "ageHours": 12.5,
+      "ageHours": 12.7,
       "firstSeen": "2026-12-23T15:48:04.807Z",
       "heating": true,
       "travelled": true,
@@ -653,7 +787,7 @@
       "demoted": true
     },
     {
-      "rank": 25,
+      "rank": 31,
       "title": "Show HN: Anyroll, vintage cameras as working 3D objects over the iPhone camera",
       "url": "https://testflight.apple.com/join/bfpJ8c6R",
       "domain": "testflight.apple.com",
@@ -666,7 +800,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.9,
+      "ageHours": 3.2,
       "firstSeen": "2026-12-24T00:44:13.643Z",
       "heating": false,
       "travelled": false,
@@ -675,7 +809,7 @@
       "demoted": true
     },
     {
-      "rank": 26,
+      "rank": 32,
       "title": "Sailor's Child or Potted Plant",
       "url": "https://www.lesswrong.com/posts/YoSCmffFSGYYCiBn7/sailor-s-child-or-potted-plant",
       "domain": "lesswrong.com",
@@ -688,7 +822,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.9,
+      "ageHours": 3.2,
       "firstSeen": "2026-12-23T23:48:18.651Z",
       "heating": false,
       "travelled": false,
@@ -697,7 +831,7 @@
       "demoted": true
     },
     {
-      "rank": 27,
+      "rank": 33,
       "title": "What the hell happened to SkyMall's IP addresses?",
       "url": "https://quin.fyi/posts/skymall.html",
       "domain": "quin.fyi",
@@ -711,7 +845,7 @@
       ],
       "nSources": 2,
       "nFam": 2,
-      "ageHours": 9.1,
+      "ageHours": 9.3,
       "firstSeen": "2026-12-23T17:48:24.547Z",
       "heating": true,
       "travelled": false,
@@ -720,7 +854,7 @@
       "demoted": true
     },
     {
-      "rank": 28,
+      "rank": 34,
       "title": "Show HN: Diting – 7.1 MB Rust+V8 browser engine hitting 88% on 47 WPT suites",
       "url": "https://diting.aginx.net/blog/v0184-en.html",
       "domain": "diting.aginx.net",
@@ -733,7 +867,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3,
+      "ageHours": 3.3,
       "firstSeen": "2026-12-24T00:44:13.643Z",
       "heating": false,
       "travelled": false,
@@ -742,7 +876,7 @@
       "demoted": true
     },
     {
-      "rank": 29,
+      "rank": 35,
       "title": "Shellvetica",
       "url": "https://eieio.games/shellvetica",
       "domain": "eieio.games",
@@ -758,7 +892,7 @@
       ],
       "nSources": 4,
       "nFam": 2,
-      "ageHours": 9.3,
+      "ageHours": 9.6,
       "firstSeen": "2026-12-23T17:48:24.547Z",
       "heating": true,
       "travelled": false,
@@ -767,7 +901,7 @@
       "demoted": true
     },
     {
-      "rank": 30,
+      "rank": 36,
       "title": "I Stand with ASML",
       "url": "https://lithowar.com/stand-with-asml",
       "domain": "lithowar.com",
@@ -780,7 +914,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.4,
+      "ageHours": 3.6,
       "firstSeen": "2026-12-24T00:44:13.643Z",
       "heating": false,
       "travelled": false,
@@ -789,7 +923,7 @@
       "demoted": true
     },
     {
-      "rank": 31,
+      "rank": 37,
       "title": "Show HN: Halflight – a browser strategy game inspired by Dota and StarCraft",
       "url": "https://halflight.zindex.co.uk/?from=hn",
       "domain": "halflight.zindex.co.uk",
@@ -802,7 +936,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.5,
+      "ageHours": 3.7,
       "firstSeen": "2026-12-23T23:48:18.651Z",
       "heating": false,
       "travelled": false,
@@ -811,32 +945,10 @@
       "demoted": true
     },
     {
-      "rank": 32,
+      "rank": 38,
       "title": "Show HN: Google Custom Search is ending. Here is a free index you can build on",
       "url": "https://prieco.net/cse",
       "domain": "prieco.net",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3.9,
-      "firstSeen": "2026-12-23T23:48:18.651Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 33,
-      "title": "Show HN: Light Inside – An Interactive Christmas Card (WebGPU, WebXR)",
-      "url": "https://wv.band/xmas?c=hn",
-      "domain": "wv.band",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -855,16 +967,16 @@
       "demoted": true
     },
     {
-      "rank": 34,
-      "title": "The Tragedy of WebRTC",
-      "url": "https://pion.ly/blog/the-tragedy-of-webrtc",
-      "domain": "pion.ly",
+      "rank": 39,
+      "title": "Show HN: Light Inside – An Interactive Christmas Card (WebGPU, WebXR)",
+      "url": "https://wv.band/xmas?c=hn",
+      "domain": "wv.band",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
-      "firstSource": "Hacker News front",
+      "firstSource": "Show HN",
       "sources": [
-        "Hacker News front"
+        "Show HN"
       ],
       "nSources": 1,
       "nFam": 1,
@@ -877,98 +989,10 @@
       "demoted": true
     },
     {
-      "rank": 35,
-      "title": "Show HN: Zero WebGL optical engine for the web",
-      "url": "https://glascii.dev/",
-      "domain": "glascii.dev",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.6,
-      "firstSeen": "2026-12-23T22:48:01.623Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 36,
-      "title": "An 8-year-old Linux kernel flaw gives attackers root access",
-      "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities",
-      "domain": "arstechnica.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Lobsters",
-      "sources": [
-        "Lobsters"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.7,
-      "firstSeen": "2026-12-23T22:48:01.623Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 37,
-      "title": "Show HN: Mergeclause – Three-way merge for Word contracts, as tracked changes",
-      "url": "https://github.com/AnmolSahai/mergeclause",
-      "domain": "github.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.8,
-      "firstSeen": "2026-12-23T22:48:01.623Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 38,
-      "title": "Show HN: I made my own OBS for iOS",
-      "url": "https://demoscope.app/videos/custom-layouts-ipad",
-      "domain": "demoscope.app",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.9,
-      "firstSeen": "2026-12-23T22:48:01.623Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 39,
-      "title": "DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth",
-      "url": "https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
-      "domain": "jamanetwork.com",
+      "rank": 40,
+      "title": "The Tragedy of WebRTC",
+      "url": "https://pion.ly/blog/the-tragedy-of-webrtc",
+      "domain": "pion.ly",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -978,30 +1002,8 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 5.3,
-      "firstSeen": "2026-12-23T22:48:01.623Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 40,
-      "title": "Show HN: NewfoundJSON — New Foundations (Quine) and JSON Had a Baby",
-      "url": "https://github.com/wlad-svennik/NewfoundJSON",
-      "domain": "github.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 5.4,
-      "firstSeen": "2026-12-23T21:48:26.390Z",
+      "ageHours": 4.6,
+      "firstSeen": "2026-12-23T23:48:18.651Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
