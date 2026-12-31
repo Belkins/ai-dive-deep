@@ -1,14 +1,14 @@
 {
   "date": "2026-12-31",
-  "generated": "2026-12-31T05:34:31.487Z",
+  "generated": "2026-12-31T05:48:29.364Z",
   "count": 40,
   "stats": {
     "relevance": {
-      "demoted": 27
+      "demoted": 25
     },
     "feedsTotal": 78,
     "feedsLive": 67,
-    "itemsTracked": 23340,
+    "itemsTracked": 23547,
     "travellingFires": 22,
     "sinceFirstSeen": "2026-07-05T08:20:14.946Z"
   },
@@ -23,17 +23,17 @@
       "Live Signal": 40
     },
     "flow": {
-      "Papers": 213,
+      "Papers": 201,
       "Repos": 5,
-      "Community": 301,
+      "Community": 300,
       "Analysis": 20
     },
     "newToday": 40,
     "heatingNow": 3,
     "travelledNow": 0,
     "medianLeadHours": 3,
-    "freshestHours": 1,
-    "oldestSurvivorHours": 7.4,
+    "freshestHours": 0.4,
+    "oldestSurvivorHours": 7.6,
     "topDomains": [
       {
         "domain": "github.com",
@@ -41,7 +41,7 @@
       },
       {
         "domain": "lesswrong.com",
-        "count": 3
+        "count": 4
       },
       {
         "domain": "xeiaso.net",
@@ -109,6 +109,29 @@
   "items": [
     {
       "rank": 1,
+      "title": "Throw Away the LoRA, Keep the Direction",
+      "url": "https://www.lesswrong.com/posts/R6tNLHsWhzie5ZgAu/throw-away-the-lora-keep-the-direction",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.7,
+      "firstSeen": "2026-12-31T05:48:24.859Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "operator_practice",
+      "demoted": false
+    },
+    {
+      "rank": 2,
       "title": "How to Install Anubis on SteamOS",
       "url": "https://xeiaso.net/blog/2026/anubis-steam-deck",
       "domain": "xeiaso.net",
@@ -122,7 +145,7 @@
       ],
       "nSources": 2,
       "nFam": 2,
-      "ageHours": 6.6,
+      "ageHours": 6.8,
       "firstSeen": "2026-12-30T23:48:09.266Z",
       "heating": true,
       "travelled": false,
@@ -131,7 +154,30 @@
       "demoted": false
     },
     {
-      "rank": 2,
+      "rank": 3,
+      "title": "Request Your Claude Data",
+      "url": "https://declauding.org/",
+      "domain": "declauding.org",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.4,
+      "firstSeen": "2026-12-31T05:48:24.859Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "policy_or_safety",
+      "demoted": false
+    },
+    {
+      "rank": 4,
       "title": "Show HN: Realdetector MCP – Reality check and injection firewall for AI agents",
       "url": "https://realdetector.ai/agents",
       "domain": "realdetector.ai",
@@ -144,7 +190,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.5,
+      "ageHours": 1.7,
       "firstSeen": "2026-12-31T04:48:25.879Z",
       "heating": false,
       "travelled": false,
@@ -157,33 +203,10 @@
       "demoted": false
     },
     {
-      "rank": 3,
+      "rank": 5,
       "title": "Show HN: Prometheus.md – bring Robert Anton Wilson's eight circuits to AI agents",
       "url": "https://github.com/eliyastein/prometheus.md",
       "domain": "github.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 1.8,
-      "firstSeen": "2026-12-31T04:48:25.879Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "topic": "tooling_or_framework",
-      "demoted": false
-    },
-    {
-      "rank": 4,
-      "title": "Show HN: Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers",
-      "url": "https://sgyal.ai/",
-      "domain": "sgyal.ai",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -203,7 +226,30 @@
       "demoted": false
     },
     {
-      "rank": 5,
+      "rank": 6,
+      "title": "Show HN: Sgyal – Local AI for Mac/Linux with a scanner for Claude trackers",
+      "url": "https://sgyal.ai/",
+      "domain": "sgyal.ai",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 2.3,
+      "firstSeen": "2026-12-31T04:48:25.879Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "topic": "tooling_or_framework",
+      "demoted": false
+    },
+    {
+      "rank": 7,
       "title": "Multistep Machines",
       "url": "https://blog.cofree.coffee/2026-12-30-multistep-machines",
       "domain": "blog.cofree.coffee",
@@ -216,7 +262,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.6,
+      "ageHours": 2.8,
       "firstSeen": "2026-12-31T03:48:09.021Z",
       "heating": false,
       "travelled": false,
@@ -225,7 +271,7 @@
       "demoted": false
     },
     {
-      "rank": 6,
+      "rank": 8,
       "title": "Introduction to Hyperdimensional Computing with Gistish",
       "url": "https://alexalejandre.com/programming/lisp/gistish-intro",
       "domain": "alexalejandre.com",
@@ -238,7 +284,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.1,
+      "ageHours": 3.3,
       "firstSeen": "2026-12-31T02:48:10.174Z",
       "heating": false,
       "travelled": false,
@@ -247,7 +293,7 @@
       "demoted": false
     },
     {
-      "rank": 7,
+      "rank": 9,
       "title": "Show HN: 16MB speech recognition in web assembly",
       "url": "https://chuanqisun.github.io/warp-stt",
       "domain": "chuanqisun.github.io",
@@ -260,7 +306,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.4,
+      "ageHours": 3.6,
       "firstSeen": "2026-12-31T03:48:09.021Z",
       "heating": false,
       "travelled": false,
@@ -270,7 +316,7 @@
       "demoted": false
     },
     {
-      "rank": 8,
+      "rank": 10,
       "title": "Computer, Please",
       "url": "https://computerplease.dev/",
       "domain": "computerplease.dev",
@@ -283,7 +329,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.2,
+      "ageHours": 4.5,
       "firstSeen": "2026-12-31T01:48:15.531Z",
       "heating": false,
       "travelled": false,
@@ -292,7 +338,7 @@
       "demoted": false
     },
     {
-      "rank": 9,
+      "rank": 11,
       "title": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
       "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another",
       "domain": "reddit.com",
@@ -302,11 +348,12 @@
       "firstSource": "Hacker News front",
       "sources": [
         "Hacker News front",
-        "HN 200+ points"
+        "HN 200+ points",
+        "Hacker News best"
       ],
-      "nSources": 2,
+      "nSources": 3,
       "nFam": 1,
-      "ageHours": 4.3,
+      "ageHours": 4.6,
       "firstSeen": "2026-12-31T02:48:10.174Z",
       "heating": false,
       "travelled": false,
@@ -316,7 +363,7 @@
       "demoted": false
     },
     {
-      "rank": 10,
+      "rank": 12,
       "title": "Cuba Strikes, Military AI, and Silicon Valley",
       "url": "https://www.lesswrong.com/posts/nkbyPJxoR5zvds5gx/cuba-strikes-military-ai-and-silicon-valley",
       "domain": "lesswrong.com",
@@ -329,7 +376,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.8,
+      "ageHours": 5,
       "firstSeen": "2026-12-31T01:48:15.531Z",
       "heating": false,
       "travelled": false,
@@ -339,7 +386,7 @@
       "demoted": false
     },
     {
-      "rank": 11,
+      "rank": 13,
       "title": "Show HN: LLM Inference on a VAX",
       "url": "https://github.com/dboreham/vaxllm",
       "domain": "github.com",
@@ -352,7 +399,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 5.7,
+      "ageHours": 6,
       "firstSeen": "2026-12-31T00:51:13.458Z",
       "heating": false,
       "travelled": false,
@@ -361,7 +408,7 @@
       "demoted": false
     },
     {
-      "rank": 12,
+      "rank": 14,
       "title": "Show HN: Benchmarking Frontier LLMs over Time Using Logic Games",
       "url": "https://wordspies.com/research.html",
       "domain": "wordspies.com",
@@ -374,7 +421,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 6.1,
+      "ageHours": 6.3,
       "firstSeen": "2026-12-31T00:51:13.458Z",
       "heating": false,
       "travelled": false,
@@ -386,7 +433,7 @@
       "demoted": false
     },
     {
-      "rank": 13,
+      "rank": 15,
       "title": "The Most Important Question of the Post-AI Era",
       "url": "https://www.fredgao.com/p/black-myth-wukongs-creator-just-wrote",
       "domain": "fredgao.com",
@@ -399,7 +446,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 6.3,
+      "ageHours": 6.5,
       "firstSeen": "2026-12-31T00:51:13.458Z",
       "heating": false,
       "travelled": false,
@@ -408,7 +455,51 @@
       "demoted": false
     },
     {
-      "rank": 14,
+      "rank": 16,
+      "title": "Show HN: Tellawynn – A living 3D planet with a 5084M New Year's Eve lantern peak",
+      "url": "https://tellawynn.com/",
+      "domain": "tellawynn.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.4,
+      "firstSeen": "2026-12-31T05:48:24.859Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 17,
+      "title": "Show HN: Vpdf – Vim-inspired terminal PDF reader",
+      "url": "https://github.com/letientai299/vpdf",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 0.7,
+      "firstSeen": "2026-12-31T05:48:24.859Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 18,
       "title": "NIST – Cryptographic Algorithm Transitions",
       "url": "https://csrc.nist.gov/projects/crypto-transitions",
       "domain": "csrc.nist.gov",
@@ -424,7 +515,7 @@
       ],
       "nSources": 4,
       "nFam": 2,
-      "ageHours": 6.8,
+      "ageHours": 7,
       "firstSeen": "2026-12-30T23:48:09.266Z",
       "heating": true,
       "travelled": false,
@@ -433,7 +524,7 @@
       "demoted": true
     },
     {
-      "rank": 15,
+      "rank": 19,
       "title": "Show HN: WebSite Locker – a local attention ledger, browser tab to router DNS",
       "url": "https://chromewebstore.google.com/detail/website-locker-site-block/hngbkmjophpbjgfkpcjnelkmmlinbhmg",
       "domain": "chromewebstore.google.com",
@@ -446,7 +537,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1,
+      "ageHours": 1.2,
       "firstSeen": "2026-12-31T04:48:25.879Z",
       "heating": false,
       "travelled": false,
@@ -455,7 +546,7 @@
       "demoted": true
     },
     {
-      "rank": 16,
+      "rank": 20,
       "title": "Show HN: A little puzzle game about Xmas",
       "url": "https://xmasgame.wasteofserver.com/",
       "domain": "xmasgame.wasteofserver.com",
@@ -468,7 +559,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.3,
+      "ageHours": 1.6,
       "firstSeen": "2026-12-31T04:48:25.879Z",
       "heating": false,
       "travelled": false,
@@ -477,7 +568,7 @@
       "demoted": true
     },
     {
-      "rank": 17,
+      "rank": 21,
       "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
       "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography",
       "domain": "nsa.gov",
@@ -491,7 +582,7 @@
       ],
       "nSources": 2,
       "nFam": 2,
-      "ageHours": 7.4,
+      "ageHours": 7.6,
       "firstSeen": "2026-12-30T22:48:17.975Z",
       "heating": true,
       "travelled": false,
@@ -500,7 +591,29 @@
       "demoted": true
     },
     {
-      "rank": 18,
+      "rank": 22,
+      "title": "We live in a poorly written sci-fi movie",
+      "url": "https://galshaya.com/sci-fi",
+      "domain": "galshaya.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Hacker News front",
+      "sources": [
+        "Hacker News front"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 1.6,
+      "firstSeen": "2026-12-31T05:48:24.859Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 23,
       "title": "Show HN: Cross-timezone airport transfer deadline checker and bag rules",
       "url": "https://roboride.cc/airport-transfer-deadline",
       "domain": "roboride.cc",
@@ -513,7 +626,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 1.7,
+      "ageHours": 2,
       "firstSeen": "2026-12-31T04:48:25.879Z",
       "heating": false,
       "travelled": false,
@@ -522,7 +635,7 @@
       "demoted": true
     },
     {
-      "rank": 19,
+      "rank": 24,
       "title": "Show HN: PCBsmith – From 45 lines of YAML to a routed KiCad board",
       "url": "https://github.com/wellkilo/pcbsmith",
       "domain": "github.com",
@@ -535,7 +648,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 2.4,
+      "ageHours": 2.6,
       "firstSeen": "2026-12-31T04:48:25.879Z",
       "heating": false,
       "travelled": false,
@@ -544,7 +657,7 @@
       "demoted": true
     },
     {
-      "rank": 20,
+      "rank": 25,
       "title": "Show HN: Is It Shorts Weather?",
       "url": "https://shorts.chrishannah.me/",
       "domain": "shorts.chrishannah.me",
@@ -557,7 +670,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3,
+      "ageHours": 3.2,
       "firstSeen": "2026-12-31T04:48:25.879Z",
       "heating": false,
       "travelled": false,
@@ -566,32 +679,10 @@
       "demoted": true
     },
     {
-      "rank": 21,
+      "rank": 26,
       "title": "Show HN: Illustrated themes for Windows Terminal and Mac terminals",
       "url": "https://github.com/Abdullahbinaqeel/Terminal-Themes",
       "domain": "github.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3.1,
-      "firstSeen": "2026-12-31T03:48:09.021Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 22,
-      "title": "Show HN: Navix terminal now supports Helix-mode scrollback navigation",
-      "url": "https://www.navix.run/",
-      "domain": "navix.run",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -610,7 +701,29 @@
       "demoted": true
     },
     {
-      "rank": 23,
+      "rank": 27,
+      "title": "Show HN: Navix terminal now supports Helix-mode scrollback navigation",
+      "url": "https://www.navix.run/",
+      "domain": "navix.run",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 3.7,
+      "firstSeen": "2026-12-31T03:48:09.021Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 28,
       "title": "Show HN: Code with Dory 2 (looped) on Mac 92 tps",
       "url": "https://github.com/maralski/dory2-metal",
       "domain": "github.com",
@@ -623,7 +736,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.5,
+      "ageHours": 3.7,
       "firstSeen": "2026-12-31T03:48:09.021Z",
       "heating": false,
       "travelled": false,
@@ -632,7 +745,7 @@
       "demoted": true
     },
     {
-      "rank": 24,
+      "rank": 29,
       "title": "Show HN: Battlemat-atlas: Draw fantasy world maps, scenes, and dungeons",
       "url": "https://github.com/battlecorp/battlemat-atlas",
       "domain": "github.com",
@@ -645,7 +758,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 3.8,
+      "ageHours": 4,
       "firstSeen": "2026-12-31T02:48:10.174Z",
       "heating": false,
       "travelled": false,
@@ -654,31 +767,9 @@
       "demoted": true
     },
     {
-      "rank": 25,
+      "rank": 30,
       "title": "Show HN: iOS-OTA-Deploy – Zero-VPN iOS OTA Installs on Cloudflare Workers",
       "url": "https://github.com/zacalex/ios-ota-deploy",
-      "domain": "github.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 3.8,
-      "firstSeen": "2026-12-31T02:48:10.174Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 26,
-      "title": "Show HN: The Wlang Programming Language",
-      "url": "https://github.com/athumjs/wlang",
       "domain": "github.com",
       "tier": 0,
       "tierLabel": "Live Signal",
@@ -698,9 +789,9 @@
       "demoted": true
     },
     {
-      "rank": 27,
-      "title": "Show HN: F1lehub – Like cl1p.net, but for file sharing with web and CLI",
-      "url": "https://github.com/sabgkang/f1lehub",
+      "rank": 31,
+      "title": "Show HN: The Wlang Programming Language",
+      "url": "https://github.com/athumjs/wlang",
       "domain": "github.com",
       "tier": 0,
       "tierLabel": "Live Signal",
@@ -711,8 +802,8 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 4.7,
-      "firstSeen": "2026-12-31T01:48:15.531Z",
+      "ageHours": 4.4,
+      "firstSeen": "2026-12-31T02:48:10.174Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
@@ -720,53 +811,9 @@
       "demoted": true
     },
     {
-      "rank": 28,
-      "title": "Do the English love flowers?",
-      "url": "https://www.lesswrong.com/posts/nN7JtvN3zqKYD8Saa/do-the-english-love-flowers",
-      "domain": "lesswrong.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "LessWrong",
-      "sources": [
-        "LessWrong"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.9,
-      "firstSeen": "2026-12-31T00:51:13.458Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 29,
-      "title": "Not all detox is bullshit",
-      "url": "https://www.lesswrong.com/posts/xGmrCfmEDAkgzKyWh/not-all-detox-is-bullshit",
-      "domain": "lesswrong.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "LessWrong",
-      "sources": [
-        "LessWrong"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 4.9,
-      "firstSeen": "2026-12-31T00:51:13.458Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 30,
-      "title": "Show HN: Envwhere – see which file set an environment variable",
-      "url": "https://github.com/bugshunter666/envwhere",
+      "rank": 32,
+      "title": "Show HN: F1lehub – Like cl1p.net, but for file sharing with web and CLI",
+      "url": "https://github.com/sabgkang/f1lehub",
       "domain": "github.com",
       "tier": 0,
       "tierLabel": "Live Signal",
@@ -786,7 +833,73 @@
       "demoted": true
     },
     {
-      "rank": 31,
+      "rank": 33,
+      "title": "Do the English love flowers?",
+      "url": "https://www.lesswrong.com/posts/nN7JtvN3zqKYD8Saa/do-the-english-love-flowers",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 5.1,
+      "firstSeen": "2026-12-31T00:51:13.458Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 34,
+      "title": "Not all detox is bullshit",
+      "url": "https://www.lesswrong.com/posts/xGmrCfmEDAkgzKyWh/not-all-detox-is-bullshit",
+      "domain": "lesswrong.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "LessWrong",
+      "sources": [
+        "LessWrong"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 5.2,
+      "firstSeen": "2026-12-31T00:51:13.458Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 35,
+      "title": "Show HN: Envwhere – see which file set an environment variable",
+      "url": "https://github.com/bugshunter666/envwhere",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 5.2,
+      "firstSeen": "2026-12-31T01:48:15.531Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 36,
       "title": "I just stole $960 from the lemmy.1095.me spambots",
       "url": "https://fedia.io/m/fediverse@lemmy.world/t/4716636",
       "domain": "fedia.io",
@@ -799,7 +912,7 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 5.4,
+      "ageHours": 5.7,
       "firstSeen": "2026-12-31T00:51:13.458Z",
       "heating": false,
       "travelled": false,
@@ -808,54 +921,10 @@
       "demoted": true
     },
     {
-      "rank": 32,
+      "rank": 37,
       "title": "Show HN: BBBoxStudio – Free box dieline generator with real board thickness",
       "url": "https://bbboxstudio-a01d8.web.app/",
       "domain": "bbboxstudio-a01d8.web.app",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 5.5,
-      "firstSeen": "2026-12-31T00:51:13.458Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 33,
-      "title": "Show HN: A catalogue and price tracker for old computers and consoles",
-      "url": "https://retrotechcollector.app/",
-      "domain": "retrotechcollector.app",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 5.5,
-      "firstSeen": "2026-12-31T00:51:13.458Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 34,
-      "title": "Show HN: A colorful QR-like code w/ 10x text capacity and high distortion resist",
-      "url": "https://github.com/minimaxir/qoolr",
-      "domain": "github.com",
       "tier": 0,
       "tierLabel": "Live Signal",
       "stage": "Community",
@@ -874,7 +943,51 @@
       "demoted": true
     },
     {
-      "rank": 35,
+      "rank": 38,
+      "title": "Show HN: A catalogue and price tracker for old computers and consoles",
+      "url": "https://retrotechcollector.app/",
+      "domain": "retrotechcollector.app",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 5.8,
+      "firstSeen": "2026-12-31T00:51:13.458Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 39,
+      "title": "Show HN: A colorful QR-like code w/ 10x text capacity and high distortion resist",
+      "url": "https://github.com/minimaxir/qoolr",
+      "domain": "github.com",
+      "tier": 0,
+      "tierLabel": "Live Signal",
+      "stage": "Community",
+      "firstSource": "Show HN",
+      "sources": [
+        "Show HN"
+      ],
+      "nSources": 1,
+      "nFam": 1,
+      "ageHours": 5.9,
+      "firstSeen": "2026-12-31T00:51:13.458Z",
+      "heating": false,
+      "travelled": false,
+      "leadHours": null,
+      "chapters": [],
+      "demoted": true
+    },
+    {
+      "rank": 40,
       "title": "Show HN: WatchLog – Detect and replay server break-ins",
       "url": "https://demo.watchlog.io/demo?redirect=%2Fsecurity%3Fcluster%3D01a1d458-8e06-725a-b079-6c6b1fceddc7",
       "domain": "demo.watchlog.io",
@@ -887,118 +1000,8 @@
       ],
       "nSources": 1,
       "nFam": 1,
-      "ageHours": 6,
+      "ageHours": 6.2,
       "firstSeen": "2026-12-31T00:51:13.458Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 36,
-      "title": "TinyGo on a Macintosh Plus",
-      "url": "https://dave.cheney.net/tinygo-m68k",
-      "domain": "dave.cheney.net",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Lobsters",
-      "sources": [
-        "Lobsters"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 6.4,
-      "firstSeen": "2026-12-31T02:48:10.174Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 37,
-      "title": "Show HN: Nudge is a design panel for your (web) codebase",
-      "url": "https://nudgeui.com/",
-      "domain": "nudgeui.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 6.5,
-      "firstSeen": "2026-12-30T23:48:09.266Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 38,
-      "title": "Show HN: Museum of Ancient Software Engineering",
-      "url": "https://greenere.github.io/mase",
-      "domain": "greenere.github.io",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 6.5,
-      "firstSeen": "2026-12-30T23:48:09.266Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 39,
-      "title": "Show HN: AmpBull, keep a plugged-in MacBook awake with the lid closed",
-      "url": "https://github.com/hassant/ampbull",
-      "domain": "github.com",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 6.6,
-      "firstSeen": "2026-12-30T23:48:09.266Z",
-      "heating": false,
-      "travelled": false,
-      "leadHours": null,
-      "chapters": [],
-      "demoted": true
-    },
-    {
-      "rank": 40,
-      "title": "Show HN: I built my ideal keyboard",
-      "url": "https://hackaday.io/project/208016-nianzu-keyboard",
-      "domain": "hackaday.io",
-      "tier": 0,
-      "tierLabel": "Live Signal",
-      "stage": "Community",
-      "firstSource": "Show HN",
-      "sources": [
-        "Show HN"
-      ],
-      "nSources": 1,
-      "nFam": 1,
-      "ageHours": 6.7,
-      "firstSeen": "2026-12-30T23:48:09.266Z",
       "heating": false,
       "travelled": false,
       "leadHours": null,
