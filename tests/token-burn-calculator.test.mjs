@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { loadTs } from './helpers/load-ts.mjs';
 
 const modelReleases = loadTs(new URL('../src/lib/model-releases.ts', import.meta.url));
-const aaSnapshot = loadTs(new URL('../src/lib/artificial-analysis.ts', import.meta.url));
+const aaSnapshot = loadTs(new URL('../src/lib/aa-december-2026.ts', import.meta.url));
 const calculatorMod = loadTs(new URL('../src/widgets/TokenBurnCalculator.tsx', import.meta.url));
 
 const {
@@ -18,7 +18,7 @@ const {
   calculatePairComparison,
 } = calculatorMod;
 
-test('all 8 frontier presets match model-releases.ts and artificial-analysis.ts to the decimal', () => {
+test('all 8 frontier presets match model-releases.ts and aa-december-2026.ts to the decimal', () => {
   assert.equal(FRONTIER_PRESETS.length, 8);
   const expectedIds = [
     'claude-haiku-5-5',

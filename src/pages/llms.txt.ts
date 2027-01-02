@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { AA_SNAPSHOT, AA_INDEX_VERSION, OPUS5_EFFORT_CAPTURED } from '@/lib/artificial-analysis';
-import { LMARENA_SNAPSHOT } from '@/lib/lmarena';
+import { LMARENA_SNAPSHOT, ARENA_AGENT_META } from '@/lib/lmarena';
 import { MODEL_RELEASES_CHECKED } from '@/lib/model-releases';
 import { MODEL_TIERS_UPDATED } from '@/lib/model-tiers';
 import { LEARNING_PATHS } from '@/lib/library';
@@ -30,7 +30,7 @@ export const GET: APIRoute = async () => {
   lines.push('');
   lines.push('Quote freely. Link the chapter URL, not the homepage.');
   lines.push(`Machine-readable index with TL;DR + pull-quote per chapter: ${SITE}/chapters.json`);
-  lines.push(`Machine-readable frontier benchmarks, release rates, Arena boards, AA v5.0.2 & operator tiers: ${SITE}/benchmarks.json`);
+  lines.push(`Machine-readable frontier benchmarks, release rates, Arena boards, Artificial Analysis ${AA_INDEX_VERSION} & operator tiers: ${SITE}/benchmarks.json`);
   lines.push(`Machine-readable upcoming model deprecations, pricing changes & compliance cliffs: ${SITE}/deprecations.json`);
   lines.push('');
   // Any non-radar sitemap page missing from this list is appended at build time by
@@ -46,7 +46,7 @@ export const GET: APIRoute = async () => {
   lines.push(`- [Sections](${SITE}/sections/) — chapters grouped by topic`);
   lines.push(`- [Research notes](${SITE}/research-notes/) — 15 dated external papers and market signals folded into operator implications (Dec 3 Post-Quantum / NSA Advisory — full runbook in ${SITE}/chapters/62-post-ai-cryptography/, The Data Gold Rush, OPS-204, Anthropic 81k-interviews, etc.)`);
   lines.push(`- [Radar](${SITE}/radar/) — running index of what's moving in AI, re-snapshotted on every ingest run of its pipeline (several times a day, on no fixed clock; the page carries the exact stamp of the snapshot and how old it is), ranked by the lead-time gradient (papers → repos → community → analysis); dated archive permalinks at /radar/YYYY-MM-DD`);
-  lines.push(`- [Tier list](${SITE}/tier-list/) — Gemini 4 Neon/Carbon/Hydrogen, GPT-6.2 Astra/Sol, and Claude Fable 5.2 / 5.5 release notes checked ${MODEL_RELEASES_CHECKED}, followed by Arena crowd boards captured ${LMARENA_SNAPSHOT} with per-board vote cutoffs, Artificial Analysis ${AA_INDEX_VERSION} task economics captured ${AA_SNAPSHOT}, the dated July 27, 2026 lab comparison archive, Arena's separate Net Improvement Score board, Vlad's model tiers updated ${MODEL_TIERS_UPDATED} (personal placements, SSS to Google), and the July 27 tools tiers. Index versions are not numerically comparable; effort, harness and fallback conditions remain part of each result. Visible FAQs derive the captured score and cost leaders from the data, not a universal-winner claim. For cost-per-task dispersion, harness multipliers and the overthinking curve see ${SITE}/chapters/61-sticker-price-lies/; for private-data licensing economics see ${SITE}/chapters/60-data-gold-rush/. Current model notes: ${SITE}/tier-list/#sec-models.`);
+  lines.push(`- [Tier list](${SITE}/tier-list/) — Arena crowd boards captured ${LMARENA_SNAPSHOT} with individual publication dates, Artificial Analysis ${AA_INDEX_VERSION} task economics captured ${AA_SNAPSHOT}, the July 27, 2026 lab archive, Arena’s separate ${ARENA_AGENT_META.metric} board, Vlad’s personal model tiers updated ${MODEL_TIERS_UPDATED}, and release notes checked ${MODEL_RELEASES_CHECKED} covering GPT-6.3 Astra, Claude Opus and Sonnet 5.6, Gemini Helium and Grok 5 Beta. Index versions are not numerically comparable; effort, harness and fallback conditions remain part of each result. Visible FAQs derive the captured score and cost leaders from the data, not a universal-winner claim. For cost-per-task dispersion, harness multipliers and the overthinking curve see ${SITE}/chapters/61-sticker-price-lies/; for private-data licensing economics see ${SITE}/chapters/60-data-gold-rush/. Current model notes: ${SITE}/tier-list/#sec-models.`);
   lines.push(`- [Day zero](${SITE}/day-zero/) — a safe first task and a full setup checklist budgeted at about 70 minutes`);
   lines.push(`- [Vault starter](${SITE}/vault-starter/) — Obsidian as working memory, with a cloneable starter vault`);
   lines.push(`- [Weekend builds](${SITE}/weekend-builds/) — the multi-AI 3-agent swarm pattern`);

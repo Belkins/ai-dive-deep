@@ -15,39 +15,40 @@ const arenaLibrary = await import(`data:text/javascript;base64,${Buffer.from(out
 const { LMARENA, LMARENA_SNAPSHOT, LMARENA_MIRROR, ARENA_AGENT, ARENA_AGENT_META, LAB_CLAIMS, VENDOR_META } = arenaLibrary;
 const board = id => LMARENA.find(category => category.id === id);
 
-// Exact official HF dataset metadata and rounded leaders, captured 2026-12-02
-// (Image-to-Code retains its dated 2026-09-05 single-sourced capture).
+// Exact official HF dataset metadata and rounded leaders, captured 2027-01-02.
+// Image-to-WebDev is verified from Arena's canonical board because it is absent
+// from the HF feed.
 const published = [
-  ['text', '2026-12-02', '2026-11-22T00:00:00.000Z', 427, 'Gemini 4 Carbon (High)', 1527],
-  ['code', '2026-12-02', '2026-11-23T00:00:00.000Z', 162, 'Claude Fable 5.2 (xHigh)', 1822],
-  ['image-to-code', '2026-09-05', '2026-08-25T00:00:00.000Z', 44, 'claude-opus-5-max', 1664],
-  ['document', '2026-12-02', '2026-11-30T00:00:00.000Z', 48, 'Claude Fable 5.1 (Max)', 1514],
-  ['vision', '2026-12-02', '2026-11-25T00:00:00.000Z', 170, 'Claude Fable 5 (High)', 1309],
-  ['search', '2026-12-02', '2026-11-19T00:00:00.000Z', 45, 'Amazon-Web-Search-Agent', 1266],
-  ['text-to-image', '2026-12-02', '2026-11-29T00:00:00.000Z', 88, 'GPT-Image-2.5 Sunburst', 1430],
-  ['image-edit', '2026-12-02', '2026-11-29T00:00:00.000Z', 65, 'GPT-Image-2.5 Sunburst', 1519],
-  ['text-to-video', '2026-12-02', '2026-11-30T00:00:00.000Z', 51, 'Gemini Omni 1.2 Flash', 1541],
-  ['image-to-video', '2026-12-02', '2026-11-30T00:00:00.000Z', 51, 'Gemini Omni 1.2 Flash', 1510],
-  ['video-to-video', '2026-12-02', '2026-11-10T00:00:00.000Z', 12, 'Wan 3.0', 1424],
+  ['text', '2027-01-02', '2026-12-28T00:00:00.000Z', 437, 'https://arena.ai/leaderboard/chat/text', 'GPT-6.3 Astra (Max)', 1551],
+  ['code', '2027-01-02', '2026-12-29T00:00:00.000Z', 180, 'https://arena.ai/leaderboard/code/webdev', 'GPT-6.3 Astra (Max)', 1933],
+  ['image-to-code', '2027-01-02', '2026-12-28T00:00:00.000Z', 77, 'https://arena.ai/leaderboard/code/image-to-webdev', 'GPT-6.3 Astra (Max)', 1872],
+  ['document', '2027-01-02', '2026-12-28T00:00:00.000Z', 55, 'https://arena.ai/leaderboard/chat/document', 'GPT-6.3 Astra (Max)', 1578],
+  ['vision', '2027-01-02', '2026-12-28T00:00:00.000Z', 181, 'https://arena.ai/leaderboard/chat/vision', 'GPT-6.3 Astra (Max)', 1361],
+  ['search', '2027-01-02', '2026-11-19T00:00:00.000Z', 45, 'https://arena.ai/leaderboard/chat/search', 'Amazon-Web-Search-Agent', 1266],
+  ['text-to-image', '2027-01-02', '2026-12-29T00:00:00.000Z', 91, 'https://arena.ai/leaderboard/image/text-to-image', 'GPT-Image-2.5 Sunburst', 1429],
+  ['image-edit', '2027-01-02', '2026-12-29T00:00:00.000Z', 68, 'https://arena.ai/leaderboard/image/image-edit/single-image', 'GPT-Image-2.5 Sunburst', 1517],
+  ['text-to-video', '2027-01-02', '2026-12-22T00:00:00.000Z', 53, 'https://arena.ai/leaderboard/video/text-to-video', 'Muse Video 2', 1612],
+  ['image-to-video', '2027-01-02', '2026-12-22T00:00:00.000Z', 53, 'https://arena.ai/leaderboard/video/image-to-video', 'Muse Video 2', 1584],
+  ['video-to-video', '2027-01-02', '2026-12-22T00:00:00.000Z', 14, 'https://arena.ai/leaderboard/video/video-edit', 'Muse Video 2', 1454],
 ];
 
-test('all eleven boards retain exact primary cutoffs separately from capture dates', () => {
-  assert.equal(LMARENA_SNAPSHOT, '2026-12-02');
+test('all eleven boards retain publication dates separately from capture dates', () => {
+  assert.equal(LMARENA_SNAPSHOT, '2027-01-02');
   assert.deepEqual(LMARENA.map(category => category.id), published.map(row => row[0]));
-  for (const [id, captured, cutoff, models, leader, score] of published) {
+  for (const [id, captured, publishedDate, models, url, leader, score] of published) {
     const category = board(id);
-    assert.equal(category.source.url, `https://arena.ai/leaderboard/${id}`);
+    assert.equal(category.source.url, url);
     assert.equal(category.source.captured, captured);
-    assert.equal(category.source.voteCutoffISOString, cutoff);
+    assert.equal(category.source.publishedISOString, publishedDate);
     assert.equal(category.source.totalModels, models);
-    assert.ok(category.freshness.startsWith(`votes through ${cutoff.slice(0, 10)}`));
-    assert.ok(Date.parse(cutoff) < Date.parse(`${category.source.captured}T00:00:00Z`));
+    assert.ok(category.freshness.startsWith(`published ${publishedDate.slice(0, 10)}`));
+    assert.ok(Date.parse(publishedDate) < Date.parse(`${category.source.captured}T00:00:00Z`));
     assert.equal(category.rows[0].model, leader);
     assert.equal(category.rows[0].score, score);
   }
-  assert.equal(board('image-to-code').source.totalVotes, 110117);
-  assert.match(board('image-to-code').freshness, /dated 2026-09-05 capture/);
-  assert.match(board('image-to-code').note, /omits image_to_webdev/i);
+  assert.equal(board('image-to-code').source.totalVotes, 255931);
+  assert.match(board('image-to-code').freshness, /Arena Image-to-WebDev/);
+  assert.match(board('image-to-code').note, /Arena calls this board Image-to-WebDev/i);
   assert.equal(LMARENA_MIRROR, 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset');
 });
 
@@ -64,7 +65,7 @@ test('board adjustments and renamed payload slugs are not silently mixed', () =>
 
 test('published ranks survive rounded score ties across boards', () => {
   for (const category of LMARENA) {
-    assert.equal(category.rows.length, ['text', 'code'].includes(category.id) ? 12 : 10);
+    assert.equal(category.rows.length, ['search', 'image-to-code'].includes(category.id) ? 10 : 12);
     assert.equal(new Set(category.rows.map(row => row.model)).size, category.rows.length);
     category.rows.forEach((row, index) => {
       assert.equal(row.rank, index + 1);
@@ -75,53 +76,69 @@ test('published ranks survive rounded score ties across boards', () => {
     });
   }
   assert.deepEqual(board('text').rows.slice(2, 4).map(({ rank, model, score }) => [rank, model, score]), [
-    [3, 'Gemini 4 Neon (High)', 1512],
-    [4, 'Muse Wonder (Max)', 1512],
+    [3, 'Gemini 4 Argon (High)', 1523],
+    [4, 'Gemini 4 Neon (xHigh)', 1519],
   ]);
-  assert.deepEqual(board('text-to-video').rows.slice(4, 6).map(({ rank, model, score }) => [rank, model, score]), [
-    [5, 'Grok Imagine Video 1.5', 1487],
-    [6, 'Dreamina Seedance 2.5 (720p)', 1487],
+  assert.deepEqual(board('text-to-video').rows.slice(6, 8).map(({ rank, model, score }) => [rank, model, score]), [
+    [7, 'Grok Imagine Video 1.5', 1487],
+    [8, 'Dreamina Seedance 2.5 (720p)', 1487],
   ]);
-  assert.deepEqual(board('image-to-video').rows.slice(2, 4).map(({ rank, model, score }) => [rank, model, score]), [
-    [3, 'MiniMax H3', 1495],
-    [4, 'Dreamina Seedance 2.5 (720p)', 1495],
+  assert.deepEqual(board('image-to-video').rows.slice(3, 5).map(({ rank, model, score }) => [rank, model, score]), [
+    [4, 'MiniMax H3', 1498],
+    [5, 'kling-4.0-20261103', 1498],
   ]);
 });
 
 test('late-2026 frontier models preserve effort labels and are never fabricated onto omitted boards', () => {
-  assert.ok(board('text').rows.some(row => row.model === 'Gemini 4 Neon (High)' && row.rank === 3 && row.score === 1512));
-  assert.ok(board('code').rows.some(row => row.model === 'Claude Fable 5.2 (xHigh)' && row.rank === 1 && row.score === 1822));
-  assert.ok(board('code').rows.some(row => row.model === 'Gemini 4 Neon (xHigh)' && row.rank === 5 && row.score === 1765));
-  assert.ok(board('code').rows.some(row => row.model === 'GPT-6.2 Astra (Max)' && row.rank === 7 && row.score === 1761));
-  assert.ok(board('vision').rows.some(row => row.model === 'Claude Fable 5.2 (Max)' && row.rank === 2 && row.score === 1302));
-  assert.equal(board('image-to-code').rows.some(row => /fable 5\.2|gpt-6\.2|gemini 4/i.test(row.model)), false);
-  assert.match(board('image-to-code').note, /Do not transfer December/);
+  assert.ok(board('text').rows.some(row => row.model === 'GPT-6.3 Astra (Max)' && row.rank === 1 && row.score === 1551));
+  assert.ok(board('code').rows.some(row => row.model === 'Claude Opus 5.6 (Max)' && row.rank === 2 && row.score === 1914));
+  assert.ok(board('code').rows.some(row => row.model === 'Kimi K3.2 Flash (Max)' && row.rank === 7 && row.score === 1772));
+  assert.ok(board('code').rows.some(row => row.model === 'GPT-6.2 Astra (Max)' && row.rank === 6 && row.score === 1778));
+  assert.ok(board('vision').rows.some(row => row.model === 'GPT-6.3 Astra (Max)' && row.rank === 1 && row.score === 1361));
+  assert.ok(board('image-to-code').rows.some(row => row.model === 'GPT-6.3 Astra (Max)' && row.rank === 1 && row.score === 1872));
+  assert.match(board('image-to-code').note, /screenshot tasks/);
 });
 
-test('Agent preserves percentage CIs, published date and its separate metric', () => {
+test('Agent preserves anchored index CIs, published date and its separate metric', () => {
   assert.equal(ARENA_AGENT_META.source, 'https://arena.ai/leaderboard/agent');
-  assert.equal(ARENA_AGENT_META.published, '2026-11-22');
-  assert.equal(ARENA_AGENT_META.captured, '2026-12-02');
-  assert.equal(ARENA_AGENT_META.lastUpdatedISOString, '2026-11-22T00:00:00.000Z');
-  assert.equal(ARENA_AGENT_META.totalModels, 69);
-  assert.equal(ARENA_AGENT_META.metric, 'Net Improvement Score');
+  assert.equal(ARENA_AGENT_META.published, '2026-12-28');
+  assert.equal(ARENA_AGENT_META.captured, '2027-01-02');
+  assert.equal(ARENA_AGENT_META.lastUpdatedISOString, '2026-12-28T00:00:00.000Z');
+  assert.equal(ARENA_AGENT_META.totalModels, 82);
+  assert.equal(ARENA_AGENT_META.metric, 'Agent Arena Index Score');
+  assert.deepEqual(ARENA_AGENT.map(row => [row.model, row.score, row.ci]), [
+    ['Claude Fable 5.2 (Max)', 1441, '1,416–1,466'],
+    ['GPT-6.3 Astra (Max)', 1395, '1,369–1,421'],
+    ['Claude Opus 5.5 (Max)', 1383, '1,354–1,412'],
+    ['Claude Opus 5.6 (High)', 1380, '1,362–1,397'],
+    ['Claude Sonnet 5.6 (Max)', 1349, '1,326–1,373'],
+    ['Gemini 4 Neon (xHigh)', 1336, '1,320–1,353'],
+    ['Gemini 4 Carbon (High)', 1313, '1,305–1,321'],
+    ['GPT-6.3 Astra (Medium)', 1309, '1,284–1,333'],
+    ['Claude Sonnet 5.5 (Max)', 1308, '1,265–1,351'],
+    ['Gemini Helium (xHigh)', 1284, '1,261–1,307'],
+  ]);
   assert.deepEqual(ARENA_AGENT.map(row => [row.model, row.net]), [
-    ['Claude Fable 5.2 (Max)', '27.44% \u00b1 3.00%'],
-    ['Claude Opus 5.5 (Max)', '19.12% \u00b1 2.07%'],
-    ['Gemini 4 Neon (High)', '18.29% \u00b1 2.50%'],
-    ['Gemini 4 Carbon (High)', '16.13% \u00b1 0.69%'],
-    ['Claude Sonnet 5.5 (Max)', '15.21% \u00b1 2.90%'],
-    ['GPT-6 Astra (Max)', '14.64% \u00b1 2.04%'],
-    ['GPT-6.2 Astra (Max)', '13.91% \u00b1 2.90%'],
-    ['Claude Opus 5.5 (High)', '13.86% \u00b1 1.07%'],
-    ['Gemini 4 Hydrogen (High)', '13.59% \u00b1 1.76%'],
-    ['Claude Fable 5.1 (Max)', '13.15% \u00b1 2.08%'],
+    ['Claude Fable 5.2 (Max)', '34.16% ± 2.51%'],
+    ['GPT-6.3 Astra (Max)', '29.54% ± 2.57%'],
+    ['Claude Opus 5.5 (Max)', '28.41% ± 2.90%'],
+    ['Claude Opus 5.6 (High)', '28.05% ± 1.71%'],
+    ['Claude Sonnet 5.6 (Max)', '25.01% ± 2.31%'],
+    ['Gemini 4 Neon (xHigh)', '23.70% ± 1.67%'],
+    ['Gemini 4 Carbon (High)', '21.39% ± 0.80%'],
+    ['GPT-6.3 Astra (Medium)', '20.93% ± 2.40%'],
+    ['Claude Sonnet 5.5 (Max)', '20.86% ± 4.30%'],
+    ['Gemini Helium (xHigh)', '18.44% ± 2.27%'],
   ]);
   ARENA_AGENT.forEach((row, index) => {
     assert.equal(row.rank, index + 1);
-    assert.equal(Object.hasOwn(row, 'score'), false);
+    assert.ok(Number.isInteger(row.score) && row.score > 1000);
+    assert.match(row.ci, /^\d{1,3}(?:,\d{3})?–\d{1,3}(?:,\d{3})?$/);
     assert.ok(Object.hasOwn(VENDOR_META, row.vendor));
   });
+  assert.equal(ARENA_AGENT[9].preliminary, true);
+  assert.match(ARENA_AGENT_META.legacyMetric, /Net Improvement Score/);
+  assert.match(ARENA_AGENT_META.note, /intervals.*overlap/i);
 });
 
 test('historical lab claims stay dated and retain their fallback caveat', () => {
@@ -154,7 +171,8 @@ test('widget preserves full configuration labels and board-specific provenance',
     assert.ok(html.includes(`href="${category.source.url}"`));
     assert.ok(html.includes(`href="${LMARENA_MIRROR}"`));
     assert.ok(html.includes('Hugging Face leaderboard dataset'));
-    assert.ok(html.includes('Image-to-Code retains its dated 2026-09-05 single-sourced capture'));
+    assert.ok(html.includes('We verified Image-to-WebDev directly on Arena'));
+    assert.ok(html.includes('updated 2026-12-31'));
     assert.doesNotMatch(html, /NaN|undefined/);
     for (const row of category.rows) {
       assert.ok(html.includes(`>${row.model}</div>`), row.model);
@@ -168,8 +186,8 @@ test('widget preserves full configuration labels and board-specific provenance',
 
 test('top-ten callout excludes rows eleven and twelve and qualifies the inference', () => {
   const html = renderBoard(board('text'));
-  assert.match(html, /holds 6 of the top 10 here/);
-  assert.match(html, /top 10 is 26 points/);
+  assert.match(html, /holds 5 of the top 10 here/);
+  assert.match(html, /top 10 is 50 points/);
   assert.match(html, /spread alone does not establish a statistically resolved ranking/);
   assert.doesNotMatch(html, /top 10 is 29 points/);
 });

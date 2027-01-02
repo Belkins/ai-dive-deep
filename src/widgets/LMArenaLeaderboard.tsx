@@ -4,19 +4,8 @@ import {
   type Vendor, type Category,
 } from '@/lib/lmarena';
 
-// Snapshot-only, deliberately.
-//
-// This widget used to fetch the lmarena-ai/leaderboard-dataset HF feed live and
-// fall back to the static mirror on failure. That feed was retired when LMArena
-// rebranded to Arena and now returns 404 on every request, so the "live" path
-// was a guaranteed round-trip to a dead endpoint on every tab click, ending in
-// the fallback it always ends in. Arena publishes no replacement public API.
-// Removed rather than left to fail quietly — a fetch that can only fail is not
-// a freshness guarantee, it is a freshness costume.
-//
-// Freshness is instead carried honestly: each board renders its OWN vote cutoff
-// from `freshness`, because Arena recomputes each on its own cadence and the
-// capture date is not a substitute for the published data cutoff.
+// Render the reviewed snapshot. Each board has a publication date independent
+// of the day we captured its results.
 
 export default function LMArenaLeaderboard() {
   const cats = LMARENA;
@@ -40,13 +29,13 @@ export default function LMArenaLeaderboard() {
     .lmb-wrap{background:rgb(var(--paper));border:1px solid rgb(var(--line));border-radius:14px;overflow:hidden}
     .lmb-head{padding:20px 24px;border-bottom:1px solid rgb(var(--line));display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
     .lmb-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:14px 20px;border-bottom:1px solid rgb(var(--line))}
-    .lmb-tab{font:600 12px/1 var(--font-sans,inherit);letter-spacing:.04em;padding:7px 12px;border-radius:999px;border:1px solid rgb(var(--line));background:transparent;color:rgb(var(--muted));cursor:pointer;white-space:nowrap;transition:all .12s}
+    .lmb-tab{font:600 12px/1 var(--font-sans,sans-serif);letter-spacing:.04em;padding:7px 12px;border-radius:999px;border:1px solid rgb(var(--line));background:transparent;color:rgb(var(--muted));cursor:pointer;white-space:nowrap;transition:all .12s}
     .lmb-tab:hover{color:rgb(var(--fg));border-color:rgb(var(--muted) / .5)}
     .lmb-tab[data-on="1"]{background:rgb(var(--accent));border-color:rgb(var(--accent));color:rgb(var(--on-accent))}
     .lmb-row{display:grid;grid-template-columns:42px 132px minmax(0,1fr) 110px 72px;align-items:center;gap:12px;padding:9px 24px;border-bottom:1px solid rgb(var(--line) / .5)}
     .lmb-row:last-child{border-bottom:0}
     .lmb-rk{font:500 17px/1 var(--font-display,Georgia,serif);color:rgb(var(--fg))}
-    .lmb-vd{font:600 10px/1.3 var(--font-sans,inherit);letter-spacing:.08em;text-transform:uppercase}
+    .lmb-vd{font:600 10px/1.3 var(--font-sans,sans-serif);letter-spacing:.08em;text-transform:uppercase}
     .lmb-md{min-width:0;font:400 14px/1.45 var(--font-mono,monospace);color:rgb(var(--fg));overflow-wrap:anywhere;white-space:normal}
     .lmb-track{height:6px;border-radius:3px;background:rgb(var(--line))}
     .lmb-fill{height:6px;border-radius:3px}
@@ -130,12 +119,11 @@ export default function LMArenaLeaderboard() {
 
         <div className="lmb-foot">
           <span>
-            Captured {cat.source.captured}. Ten of eleven Elo boards were captured on {LMARENA_SNAPSHOT}{' '}
-            from Arena's official{' '}
+            Captured {cat.source.captured}. Ten Elo boards came from Arena's official{' '}
             <a href={LMARENA_MIRROR} target="_blank" rel="noopener" style={{ color: 'rgb(var(--accent))' }}>
               Hugging Face leaderboard dataset
             </a>{' '}
-            (updated 2026-12-01); Image-to-Code retains its dated 2026-09-05 single-sourced capture because the HF dataset omits it. Arena remains the primary source.
+            (updated 2026-12-31). We verified Image-to-WebDev directly on Arena on {LMARENA_SNAPSHOT}.
           </span>
           <a href={cat.source.url} target="_blank" rel="noopener" style={{ color: 'rgb(var(--accent))', fontWeight: 600 }}>
             Open {cat.name} on arena.ai →

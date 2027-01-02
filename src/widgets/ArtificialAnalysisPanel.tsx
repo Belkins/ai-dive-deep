@@ -3,7 +3,7 @@ import { VENDOR_META, type Vendor } from '@/lib/lmarena';
 import { rankBy } from '@/lib/aa-rank';
 import {
   AA_MODELS, AA_SNAPSHOT, AA_INDEX_VERSION, AA_SOURCE_URL, AA_TERMS_URL, AA_ATTRIBUTION,
-  AA_METHODOLOGY_URL, AA_METHODOLOGY, AA_DISCLOSURE, AA_PRECISION, AA_AGENTIC_NOTE,
+  AA_METHODOLOGY_URL, AA_AGENTIC_URL, AA_AGENTIC_METHODOLOGY_URL, AA_METHODOLOGY, AA_DISCLOSURE, AA_PRECISION, AA_AGENTIC_NOTE,
   AA_SCOPE_NOTE, AA_SPEED_NOTE,
   type AAMetric, type AAModel,
 } from '@/lib/artificial-analysis';
@@ -21,6 +21,8 @@ type SortDef = {
 const SORTS: SortDef[] = [
   { key: 'intelligence', label: 'Intelligence', unit: AA_INDEX_VERSION.replace('Intelligence ', ''), higherBetter: true,
     value: (m) => m.intelligence, fmt: (v) => v.toFixed(1) },
+  { key: 'agentic', label: 'Agentic', unit: 'Coding Agent Index', higherBetter: true,
+    value: (m) => m.agentic, fmt: (v) => v.toFixed(1) },
   { key: 'cost', label: 'Cost / task', unit: 'USD per Index task', higherBetter: false,
     value: (m) => m.costPerTaskUsd, fmt: (v) => `$${v < 1 ? v.toFixed(3) : v.toFixed(2)}` },
   { key: 'speed', label: 'Speed', unit: 'tok/s', higherBetter: true,
@@ -42,7 +44,7 @@ function freshness(days: number): { tone: string; word: string } {
 }
 
 export default function ArtificialAnalysisPanel() {
-  const [active, setActive] = useState<AAMetric>('cost');
+  const [active, setActive] = useState<AAMetric>('intelligence');
   const sort = SORTS.find((s) => s.key === active) as SortDef;
 
   // missing values always sort last, regardless of direction — pinned by
@@ -74,18 +76,18 @@ export default function ArtificialAnalysisPanel() {
   const css = `
     .aap-wrap{background:rgb(var(--paper));border:1px solid rgb(var(--line));border-radius:14px;overflow:hidden}
     .aap-head{padding:20px 24px;border-bottom:1px solid rgb(var(--line));display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
-    .aap-eyebrow{font:600 11px/1 var(--font-sans,inherit);letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--accent-2))}
+    .aap-eyebrow{font:600 11px/1 var(--font-sans,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--accent-2))}
     .aap-title{font:1.4rem/1.2 var(--font-display,Georgia,serif);margin-top:4px;color:rgb(var(--fg))}
     .aap-fresh{text-align:right;font-size:12px;color:rgb(var(--muted))}
     .aap-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:middle}
     .aap-pills{display:flex;flex-wrap:wrap;gap:6px;padding:14px 20px;border-bottom:1px solid rgb(var(--line));align-items:center}
-    .aap-pills-lab{font:600 10px/1 var(--font-sans,inherit);letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--muted));margin-right:4px}
-    .aap-pill{font:600 12px/1 var(--font-sans,inherit);letter-spacing:.02em;padding:7px 12px;border-radius:999px;border:1px solid rgb(var(--line));background:transparent;color:rgb(var(--muted));cursor:pointer;white-space:nowrap;transition:all .12s}
+    .aap-pills-lab{font:600 10px/1 var(--font-sans,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--muted));margin-right:4px}
+    .aap-pill{font:600 12px/1 var(--font-sans,sans-serif);letter-spacing:.02em;padding:7px 12px;border-radius:999px;border:1px solid rgb(var(--line));background:transparent;color:rgb(var(--muted));cursor:pointer;white-space:nowrap;transition:all .12s}
     .aap-pill:hover{color:rgb(var(--fg));border-color:rgb(var(--muted) / .5)}
     .aap-pill[data-on="1"]{background:rgb(var(--accent));border-color:rgb(var(--accent));color:rgb(var(--on-accent))}
     .aap-pill small{font-weight:400;margin-left:5px;color:rgb(var(--muted))}
     .aap-pill[data-on="1"] small{color:rgb(var(--on-accent))}
-    .aap-row,.aap-colh{grid-template-columns:34px minmax(120px,1.3fr) 1fr 58px 70px 56px}
+    .aap-row,.aap-colh{grid-template-columns:34px minmax(120px,1.3fr) 1fr 64px 124px 86px 56px}
     .aap-row{display:grid;align-items:center;gap:12px;padding:9px 24px;border-bottom:1px solid rgb(var(--line) / .5)}
     .aap-row:last-child{border-bottom:0}
     .aap-rk{font:500 16px/1 var(--font-display,Georgia,serif);color:rgb(var(--muted))}
@@ -96,8 +98,10 @@ export default function ArtificialAnalysisPanel() {
     .aap-fill{height:6px;border-radius:3px;transition:width .35s cubic-bezier(.4,0,.2,1)}
     .aap-cell{font:500 13px/1 var(--font-mono,monospace);color:rgb(var(--muted));text-align:right}
     .aap-cell[data-on="1"]{font-weight:700;color:rgb(var(--fg))}
+    .aap-agentic{display:block}
+    .aap-agentic small{display:block;margin-top:4px;font:400 9px/1.25 var(--font-sans,sans-serif);color:rgb(var(--muted));white-space:normal;overflow-wrap:anywhere}
     .aap-colh{display:grid;gap:12px;padding:8px 24px;border-bottom:1px solid rgb(var(--line))}
-    .aap-colh span{font:600 9px/1.2 var(--font-sans,inherit);letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--muted))}
+    .aap-colh span{font:600 9px/1.2 var(--font-sans,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--muted))}
     .aap-colh .r{text-align:right}
     .aap-callout{margin:16px 24px 4px;padding:12px 16px;border:1px solid rgb(var(--accent-2) / .5);border-radius:10px;background:rgb(var(--accent-2) / .08);font-size:13px;line-height:1.5;color:rgb(var(--fg))}
     .aap-meth{margin:14px 24px;font-size:12.5px;color:rgb(var(--muted))}
@@ -106,7 +110,7 @@ export default function ArtificialAnalysisPanel() {
     .aap-meth li{margin:3px 0}
     .aap-foot{padding:14px 24px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;font-size:12px;color:rgb(var(--muted));border-top:1px solid rgb(var(--line))}
     @media (max-width:680px){
-      .aap-row,.aap-colh{grid-template-columns:28px 1fr 64px;gap:8px;padding:9px 16px}
+      .aap-row,.aap-colh{grid-template-columns:28px 1fr 96px;gap:8px;padding:9px 16px}
       .aap-track,.aap-sw{display:none}
       .aap-cell:not([data-on="1"]),.aap-colh .r:not([data-on="1"]),.aap-colh .h{display:none}
       .aap-head,.aap-pills,.aap-foot,.aap-callout,.aap-meth{padding-left:16px;padding-right:16px}
@@ -151,7 +155,8 @@ export default function ArtificialAnalysisPanel() {
           <span>Model</span>
           <span className="h">{sort.label}</span>
           <span className="r" data-on={active === 'intelligence' ? '1' : '0'}>Intel</span>
-          <span className="r" data-on={active === 'cost' ? '1' : '0'}>$/task</span>
+          <span className="r" data-on={active === 'agentic' ? '1' : '0'}>Agentic</span>
+          <span className="r" data-on={active === 'cost' ? '1' : '0'} title="Weighted USD cost per Intelligence Index task">$/Index task</span>
           <span className="r" data-on={active === 'speed' ? '1' : '0'}>tok/s</span>
         </div>
 
@@ -160,7 +165,7 @@ export default function ArtificialAnalysisPanel() {
             const vm = VENDOR_META[m.vendor as Vendor];
             return (
               <div className="aap-row" key={m.model}>
-                <div className="aap-rk">{i + 1}</div>
+                <div className="aap-rk">{v === undefined ? '—' : i + 1}</div>
                 <div className="aap-md">
                   <span className="aap-sw" style={{ background: vm.color }} title={vm.label || undefined} />
                   <span className="aap-mdname" title={m.model}>{m.model}</span>
@@ -169,6 +174,9 @@ export default function ArtificialAnalysisPanel() {
                   <div className="aap-fill" style={{ width: `${width(v)}%`, background: vm.color }} />
                 </div>
                 <div className="aap-cell" data-on={active === 'intelligence' ? '1' : '0'}>{m.intelligence.toFixed(1)}</div>
+                <div className="aap-cell" data-on={active === 'agentic' ? '1' : '0'} title={m.agenticHarness ? `Coding Agent Index harness: ${m.agenticHarness}` : undefined}>
+                  {m.agentic !== undefined ? <span className="aap-agentic">{m.agentic.toFixed(1)}<small>{m.agenticHarness}</small></span> : '—'}
+                </div>
                 <div className="aap-cell" data-on={active === 'cost' ? '1' : '0'}>{m.costPerTaskUsd < 1 ? `$${m.costPerTaskUsd.toFixed(3)}` : `$${m.costPerTaskUsd.toFixed(2)}`}</div>
                 <div className="aap-cell" data-on={active === 'speed' ? '1' : '0'}>{m.outputTokensPerSec !== undefined ? Math.round(m.outputTokensPerSec) : '—'}</div>
               </div>
@@ -206,6 +214,8 @@ export default function ArtificialAnalysisPanel() {
             <a href={AA_SOURCE_URL} target="_blank" rel="noopener" style={{ color: 'rgb(var(--accent))' }}>Artificial Analysis</a>
             {' '}· {AA_ATTRIBUTION} Limited public-data selection captured {AA_SNAPSHOT}; no keyed API.{' '}
             <a href={AA_METHODOLOGY_URL} target="_blank" rel="noopener" style={{ color: 'rgb(var(--accent))' }}>Methodology →</a>
+            {' '}· <a href={AA_AGENTIC_URL} target="_blank" rel="noopener" style={{ color: 'rgb(var(--accent))' }}>Coding Agent Index</a>{' '}
+            (<a href={AA_AGENTIC_METHODOLOGY_URL} target="_blank" rel="noopener" style={{ color: 'rgb(var(--accent))' }}>methodology</a>)
             {' '}· <a href={AA_TERMS_URL} target="_blank" rel="noopener" style={{ color: 'rgb(var(--accent))' }}>Source terms</a>
           </span>
           <a href={AA_SOURCE_URL} target="_blank" rel="noopener" style={{ color: 'rgb(var(--accent))', fontWeight: 600 }}>Open artificialanalysis.ai →</a>

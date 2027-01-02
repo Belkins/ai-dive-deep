@@ -1,11 +1,15 @@
 import type { APIRoute } from 'astro';
 import {
+  AA_AGENTIC_METHODOLOGY_URL,
+  AA_AGENTIC_NOTE,
+  AA_AGENTIC_URL,
   AA_ATTRIBUTION,
   AA_DISCLOSURE,
   AA_INDEX_VERSION,
   AA_METHODOLOGY_URL,
   AA_MODELS,
   AA_PRECISION,
+  AA_SCOPE_NOTE,
   AA_SNAPSHOT,
   AA_SOURCE_URL,
   AA_TERMS_URL,
@@ -26,7 +30,7 @@ const SITE = 'https://dive.vladyslavpodoliako.com';
 
 export const GET: APIRoute = async () => {
   const payload = {
-    schemaVersion: '1.0.0',
+    schemaVersion: '1.1.0',
     canonicalUrl: `${SITE}/benchmarks.json`,
     sourcePage: `${SITE}/tier-list/`,
     license: CONTENT_LICENSE_NAME,
@@ -43,6 +47,12 @@ export const GET: APIRoute = async () => {
       attribution: AA_ATTRIBUTION,
       disclosure: AA_DISCLOSURE,
       precision: AA_PRECISION,
+      scope: AA_SCOPE_NOTE,
+      codingAgents: {
+        note: AA_AGENTIC_NOTE,
+        sourceUrl: AA_AGENTIC_URL,
+        methodologyUrl: AA_AGENTIC_METHODOLOGY_URL,
+      },
       sourceUrl: AA_SOURCE_URL,
       methodologyUrl: AA_METHODOLOGY_URL,
       termsUrl: AA_TERMS_URL,
@@ -52,7 +62,15 @@ export const GET: APIRoute = async () => {
       snapshotDate: LMARENA_SNAPSHOT,
       liveUrl: LMARENA_LIVE,
       mirrorUrl: LMARENA_MIRROR,
-      boards: LMARENA,
+      dateNote: 'Use publishedISOString for Arena publication dates. The deprecated voteCutoffISOString field carries the same board date, as it did for the dataset boards in 1.0. Neither field gives the time of the last vote.',
+      boards: LMARENA.map(board => ({
+        ...board,
+        source: {
+          ...board.source,
+          // The 1.0 feed stored leaderboard_publish_date under this legacy key.
+          voteCutoffISOString: board.source.publishedISOString,
+        },
+      })),
       agentMeta: ARENA_AGENT_META,
       agentBoard: ARENA_AGENT,
     },

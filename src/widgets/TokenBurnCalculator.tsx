@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AA_INDEX_VERSION, AA_MODELS, AA_SNAPSHOT } from '@/lib/artificial-analysis';
+import { AA_INDEX_VERSION, AA_MODELS, AA_SNAPSHOT } from '@/lib/aa-december-2026';
 import { MODEL_RELEASES } from '@/lib/model-releases';
 
 export type PresetId =

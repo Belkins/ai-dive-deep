@@ -14,8 +14,13 @@ const dataUrl = `data:text/javascript;base64,${Buffer.from(outputText).toString(
 const { MODEL_RELEASES, MODEL_RELEASES_CHECKED } = await import(dataUrl);
 
 test('new models retain exact API identities, release dates, and source provenance', () => {
-  assert.equal(MODEL_RELEASES_CHECKED, '2026-12-02');
+  assert.equal(MODEL_RELEASES_CHECKED, '2027-01-02');
   assert.deepEqual(MODEL_RELEASES.map((m) => m.modelId), [
+    'grok-5-beta',
+    'claude-opus-5-6',
+    'claude-sonnet-5-6',
+    'gemini-helium',
+    'gpt-6.3-astra',
     'gemini-4-neon',
     'gpt-6.2-astra',
     'gpt-6.2-sol',
@@ -38,6 +43,19 @@ test('new models retain exact API identities, release dates, and source provenan
 
 test('pricing qualifiers and fallback boundaries remain adjacent to headline rates', () => {
   const byId = Object.fromEntries(MODEL_RELEASES.map((m) => [m.modelId, m]));
+  const december = MODEL_RELEASES.slice(0, 5);
+  assert.deepEqual(december.map(m => [m.released, m.inputPerMillion, m.outputPerMillion]), [
+    ['2026-12-31', 1, 3],
+    ['2026-12-21', 4, 20],
+    ['2026-12-21', 2, 10],
+    ['2026-12-18', 1.5, 7.5],
+    ['2026-12-11', 8, 40],
+  ]);
+  assert.match(byId['grok-5-beta'].pricingNote, /beta.*256,000.*\$2 \/ \$6/i);
+  assert.match(byId['claude-opus-5-6'].boundary, /fallback/i);
+  assert.match(byId['claude-sonnet-5-6'].boundary, /thinking/i);
+  assert.match(byId['gemini-helium'].context, /65,536/);
+  assert.match(byId['gpt-6.3-astra'].pricingNote, /272,000.*\$16 \/ \$60/);
   const neon = byId['gemini-4-neon'];
   const carbon = byId['gemini-4-carbon'];
   const hydrogen = byId['gemini-4-hydrogen'];

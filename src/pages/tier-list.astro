@@ -6,7 +6,7 @@ import ArtificialAnalysisPanel from '@/widgets/ArtificialAnalysisPanel.tsx';
 import CommandPaletteMount from '@/components/CommandPaletteMount.astro';
 import CurrentModels from '@/components/CurrentModels.astro';
 import ModelTierList from '@/components/ModelTierList.astro';
-import { LAB_CLAIMS, VENDOR_META, ARENA_AGENT, ARENA_AGENT_META, LMARENA_SNAPSHOT } from '@/lib/lmarena';
+import { LMARENA, LAB_CLAIMS, VENDOR_META, ARENA_AGENT, ARENA_AGENT_META, LMARENA_SNAPSHOT } from '@/lib/lmarena';
 import { AA_SNAPSHOT, AA_INDEX_VERSION, AA_MODELS, AA_SOURCE_URL } from '@/lib/artificial-analysis';
 import { MODEL_TIERS_UPDATED } from '@/lib/model-tiers';
 
@@ -21,6 +21,27 @@ const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD',
 const capturedAnswer = pricedModels.length
   ? `In our ${AA_SNAPSHOT} capture of Artificial Analysis's ${AA_INDEX_VERSION}, the highest listed score in this economics subset is ${highestScore} (${leaders}); the lowest listed cost is ${usd.format(lowestCost)} per Intelligence Index task (${cheapest}). Only models with both a score and a task cost are included. These are captured configurations, not a universal winner or a quote for your workflow.`
   : `Our ${AA_SNAPSHOT} capture of Artificial Analysis's ${AA_INDEX_VERSION} has no comparable rows with both a score and task cost. No winner or cheapest model is inferred from missing data.`;
+
+const highlights = [
+  ...LMARENA.filter(board => board.id === 'text' || board.id === 'code').map(board => ({
+    label: `Arena · ${board.name}`,
+    date: board.source.publishedISOString.slice(0, 10),
+    model: board.rows[0].model,
+    score: `${board.rows[0].score.toLocaleString('en-US')} Elo`,
+  })),
+  {
+    label: 'Arena · Agent',
+    date: ARENA_AGENT_META.published,
+    model: ARENA_AGENT[0].model,
+    score: `${ARENA_AGENT[0].score.toLocaleString('en-US')} Index`,
+  },
+  ...(pricedModels.length ? [{
+    label: 'Artificial Analysis',
+    date: AA_SNAPSHOT,
+    model: leaders,
+    score: `${highestScore} Index`,
+  }] : []),
+];
 
 // Visible answers and FAQPage use the same items so the schema cannot drift.
 const faqItems = [
@@ -51,42 +72,46 @@ const faqLd = {
   })),
 };
 ---
-<BaseLayout title="Public Benchmarks vs Operator Usefulness" description="Drag-and-drop your own AI tools tier list. Share via URL. Public benchmarks vs operator usefulness, side by side.">
-  <section class="container-prose pt-16 pb-4">
-    <div class="text-xs uppercase tracking-[0.25em] mb-3" style="color: rgb(var(--accent))">Chapter 24</div>
-    <h1>The tier list. Without mercy.</h1>
-    <p class="mt-3 text-lg" style="color: rgb(var(--muted))">Public leaderboards rank performance under specific conditions. Operators rank usefulness. Start with the current model notes, then compare crowd votes, independent task economics, archived lab claims, agent results and Vlad's personal tiers. These are different questions, not five votes for one universal winner.</p>
-    <div class="mt-6 border-l-2 pl-5 text-sm leading-relaxed" style="border-color: rgb(var(--accent)); color: rgb(var(--fg) / 0.9)">
-      <div class="text-[10px] uppercase tracking-wider mb-2" style="color: rgb(var(--accent))">Captured evidence, not a live feed</div>
-      <p class="m-0">Arena captured <time datetime={LMARENA_SNAPSHOT}>{LMARENA_SNAPSHOT}</time>; Artificial Analysis captured <time datetime={AA_SNAPSHOT}>{AA_SNAPSHOT}</time> ({AA_INDEX_VERSION}). Each Arena board carries its own vote cutoff. Capture dates describe when we read a source, not when every result was measured.</p>
-      <p class="mt-2 mb-0" style="color: rgb(var(--muted))">Keep effort settings, harnesses and fallback conditions attached to every score. New Index versions are not numerically comparable with earlier versions, and an unavailable source does not justify carrying an old score forward as current. The lab comparison archive, the {MODEL_TIERS_UPDATED} model tiers and the July 27 tools tiers are each dated separately.</p>
-    </div>
+<BaseLayout title="AI Model Rankings and Operator Tiers" description="Compare Arena rankings for text, code and agents with Artificial Analysis scores and cost per task. See Vlad's personal tiers and rank your own tools.">
+  <section class="container-prose pt-12 pb-4" aria-labelledby="ranking-title">
+    <div class="text-xs uppercase tracking-[0.25em] mb-3 text-accent">Chapter 24 · AI model rankings</div>
+    <h1 id="ranking-title" class="text-balance">The tier list. Without mercy.</h1>
+    <p class="mt-3 text-lg text-muted">Compare crowd votes, agent performance and cost per task. For the tools that earn a place in daily work, see <a class="link-inline" href="#sec-operator">Vlad’s personal tiers</a>.</p>
+    <h2 class="font-display text-2xl mt-6 mb-2">Who leads each board</h2>
+    <dl class="m-0 border-y border-line divide-y divide-line text-sm">
+      {highlights.map(({ label, date, model, score }) => (
+        <div class="grid sm:grid-cols-[10rem_1fr] sm:items-center gap-x-3 gap-y-1 py-3">
+          <dt class="flex sm:block items-baseline gap-2 text-xs text-muted">
+            <span class="font-semibold text-fg">{label}</span>
+            <time class="sm:block tabular-nums" datetime={date}>{date}</time>
+          </dt>
+          <dd class="m-0 flex items-baseline justify-between gap-3">
+            <strong class="font-semibold">{model}</strong>
+            <span class="font-mono shrink-0 text-xs tabular-nums">{score}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-3 mb-0 text-xs text-muted leading-relaxed">Arena dates come from each board’s publication record. We checked Arena on <time datetime={LMARENA_SNAPSHOT}>{LMARENA_SNAPSHOT}</time>. The Artificial Analysis date marks our capture of selected {AA_INDEX_VERSION} results. Compare scores within each board.</p>
   </section>
 
   <nav id="tl-sectionnav" aria-label="Tier list sections" class="sticky z-30 border-b backdrop-blur" style="top: 3.5rem; background: rgb(var(--bg) / 0.82); border-color: rgb(var(--line))">
     <div class="container-prose flex items-center gap-1 py-2.5 overflow-x-auto text-xs">
       <span class="uppercase tracking-wider mr-1 shrink-0" style="color: rgb(var(--muted))">Jump to</span>
-      <a href="#sec-models" data-spy="sec-models" class="tl-link">Models</a>
       <a href="#sec-crowd" data-spy="sec-crowd" class="tl-link">Crowd</a>
       <a href="#sec-independent" data-spy="sec-independent" class="tl-link">Independent</a>
       <a href="#sec-labs" data-spy="sec-labs" class="tl-link">Labs</a>
       <a href="#sec-agent" data-spy="sec-agent" class="tl-link">Agent</a>
       <a href="#sec-operator" data-spy="sec-operator" class="tl-link">Operator</a>
+      <a href="#sec-models" data-spy="sec-models" class="tl-link">Releases</a>
     </div>
   </nav>
-
-  <CurrentModels />
-  <div class="container-prose pb-6 text-sm space-y-3">
-    <p>Put the reference into a trial: start with the <a href={`${base}/chapters/59-gemini-4-neon/`}>Gemini 4 Neon field guide</a>, alongside the <a href={`${base}/chapters/49-gpt-6-astra/`}>GPT-6 Astra</a> and <a href={`${base}/chapters/50-claude-fable-5-1/`}>Claude Fable 5.1</a> guides. All three are source-backed guides with proposed exercises, not completed comparative tests. The <a href={`${base}/chapters/54-claude-opus-5-5/`}>Claude Opus 5.5</a> and <a href={`${base}/chapters/55-claude-sonnet-5-5/`}>Claude Sonnet 5.5</a> field guides add one small same-task measurement, two runs per setting.</p>
-    <p style="color: rgb(var(--muted))">Before pricing a model switch off per-token rates, read <a href={`${base}/chapters/61-sticker-price-lies/`} class="link-inline">Chapter 61: Sticker Price Lies</a> for cost-per-task dispersion (6.6x to 9.9x at identical sticker tiers), harness multipliers, Dec/Jan pricing cliffs, and the overthinking curve where max effort lowers accuracy.</p>
-    <p style="color: rgb(var(--muted))">As frontier task costs converge, private ground truth becomes the scarcest input. Read <a href={`${base}/chapters/60-data-gold-rush/`} class="link-inline">Chapter 60: The Data Gold Rush</a> alongside the December 2026 research note on <a href={`${base}/research-notes/#the-data-gold-rush-what-ai-labs-pay-for-private-data`} class="link-inline">The Data Gold Rush</a> for indicative private-data licensing ranges across repos, eval sets, and agent trajectories.</p>
-  </div>
 
   <section id="sec-crowd" style="scroll-margin-top: 7rem" class="container-prose pt-6 pb-2">
     <div class="text-xs uppercase tracking-wider mb-3" style="color: rgb(var(--accent-2))">What the public says</div>
     <h2 class="m-0 font-display text-2xl md:text-3xl leading-tight">Arena public leaderboard</h2>
     <p class="mt-3 text-sm" style="color: rgb(var(--muted))">Crowdsourced head-to-head model votes from <a href="https://arena.ai/" target="_blank" rel="noopener" class="link-inline">arena.ai</a>, formerly LMArena. Each board measures preference within its own task category and voting pool. A top row is not a guarantee of better results in your repository or workflow.</p>
-    <p class="mt-3 text-sm" style="color: rgb(var(--muted))">Read the board's date, vote coverage and confidence intervals before treating a rank gap as a meaningful difference. Model suffixes matter: effort levels, harnesses and preview variants are distinct configurations, not interchangeable names. An absent model is unmeasured here, not proven worse.</p>
+    <p class="mt-3 text-sm" style="color: rgb(var(--muted))">Check each board’s date and any reported confidence intervals. Two scores can round to the same number and still have different ranks. Keep the effort level and preview label attached when you compare models.</p>
   </section>
 
   <section class="pt-4 pb-2">
@@ -107,7 +132,7 @@ const faqLd = {
   <section id="sec-labs" style="scroll-margin-top: 7rem" class="container-prose pt-12 pb-2">
     <div class="text-xs uppercase tracking-wider mb-3" style="color: rgb(var(--accent-2))">Dated comparison archive</div>
     <h2 class="m-0 font-display text-2xl md:text-3xl leading-tight">Lab claims, with their test conditions</h2>
-    <p class="mt-3 text-sm" style="color: rgb(var(--muted))"><strong>Historical comparison captured 2026-07-27, not the latest model ranking.</strong> These cards preserve the Opus 5 launch-window claims and independent comparisons available then. Their scores, absences and commentary belong to that archive; Gemini 4 Neon, Carbon and Hydrogen, GPT-6.2 Astra and Sol, Claude Fable 5.2, and the Claude 5.5 lineup are covered in the <a href="#sec-models" class="link-inline">current model notes</a>.</p>
+    <p class="mt-3 text-sm" style="color: rgb(var(--muted))"><strong>Historical comparison captured 2026-07-27, not the latest model ranking.</strong> These cards preserve the Opus 5 launch-window claims and independent comparisons available then. See the <a href="#sec-models" class="link-inline">model release notes</a> for newer versions, API pricing and availability.</p>
     <p class="mt-3 text-sm" style="color: rgb(var(--muted))">Vendor-run and independently run results carry different provenance, not an automatic point adjustment. Check the dataset split, grader, tool access, effort setting and fallback model before trusting a comparison. Where those conditions differ, the gap is not a clean model-to-model result. Validate on your own workload; dated sources remain on the <a href={`${base}/research-notes/`} class="link-inline">research notes timeline</a>.</p>
     <div class="mt-6 grid gap-4 sm:grid-cols-2">
       {LAB_CLAIMS.map((c) => (
@@ -154,25 +179,28 @@ const faqLd = {
 
   <section id="sec-agent" style="scroll-margin-top: 7rem" class="container-prose pt-12 pb-2">
     <div class="text-xs uppercase tracking-wider mb-3" style="color: rgb(var(--accent-2))">A separate measure of agent work</div>
-    <h2 class="m-0 font-display text-2xl md:text-3xl leading-tight">Arena's Agent board — and why it isn't a tab above</h2>
+    <h2 class="m-0 font-display text-2xl md:text-3xl leading-tight">Agent Arena Index</h2>
     <p class="mt-3 text-sm" style="color: rgb(var(--muted))">
-      <a href={ARENA_AGENT_META.source} target="_blank" rel="noopener" class="link-inline">Arena's agent results</a> use <em>{ARENA_AGENT_META.metric}</em>, not the Elo scale of the crowd boards. The published snapshot covers {ARENA_AGENT_META.sessions}, captured {ARENA_AGENT_META.captured}. These scores describe agent performance under that board's conditions, not a direct comparison with the Intelligence Index or a substitute for testing your own workflow.
+      <a href={ARENA_AGENT_META.source} target="_blank" rel="noopener" class="link-inline">Arena’s agent results</a> measure how models perform in real agent sessions. This snapshot covers {ARENA_AGENT_META.totalModels} models and {ARENA_AGENT_META.sessions}. We captured it on {ARENA_AGENT_META.captured}.
     </p>
     <div class="mt-5 rounded-lg overflow-hidden" style="background: rgb(var(--paper)); border: 1px solid rgb(var(--line))">
       <div class="px-5 py-3 text-xs uppercase tracking-wider flex items-center justify-between gap-3 flex-wrap" style="border-bottom: 1px solid rgb(var(--line)); color: rgb(var(--muted))">
-        <span>{ARENA_AGENT_META.metric}</span>
+        <span>{ARENA_AGENT_META.metric} · 95% CI</span>
         <span>board published {ARENA_AGENT_META.published}</span>
       </div>
       {ARENA_AGENT.map((r) => (
         <div class="px-5 py-2 flex items-baseline gap-3 text-sm" style="border-bottom: 1px solid rgb(var(--line) / 0.5)">
           <span class="font-display w-6 shrink-0" style="color: rgb(var(--muted))">{r.rank}</span>
-          <span class="flex-1 min-w-0 [overflow-wrap:anywhere]" style={`color: ${VENDOR_META[r.vendor].color}`}>{r.model}</span>
-          <span class="font-mono text-xs shrink-0" style="color: rgb(var(--fg))">{r.net}</span>
+          <span class="flex-1 min-w-0 [overflow-wrap:anywhere]" style={`color: ${VENDOR_META[r.vendor].color}`}>{r.model}{r.preliminary && <small class="block text-muted">Preliminary</small>}</span>
+          <span class="font-mono text-xs text-right shrink-0 tabular-nums">
+            <strong>{r.score.toLocaleString('en-US')}</strong>
+            <span class="block sm:inline text-muted sm:ml-2">{r.ci}</span>
+          </span>
         </div>
       ))}
       <div class="px-5 py-3 text-[11px] leading-relaxed" style="color: rgb(var(--muted))">
         <p class="m-0">{ARENA_AGENT_META.note}</p>
-        <p class="mt-2 mb-0">Read the displayed intervals alongside rank and retain each row's effort setting. Net improvement is relative to the model pool: changes in that pool can move scores without a change in the model itself. Neither a raw-score delta nor a rank change across captures establishes a capability gain.</p>
+        <p class="mt-2 mb-0">The ranges show 95% confidence intervals. Arena’s older net improvement percentages and the Artificial Analysis Coding Agent Index use different scales.</p>
       </div>
     </div>
   </section>
@@ -181,7 +209,7 @@ const faqLd = {
     <div class="text-xs uppercase tracking-wider mb-3" style="color: rgb(var(--accent))">What an operator actually uses</div>
     <h2 class="m-0 font-display text-2xl md:text-3xl leading-tight">Vlad's tier list</h2>
     <p class="mt-3 text-sm" style="color: rgb(var(--muted))">
-      <strong>Model tiers updated <time datetime={MODEL_TIERS_UPDATED}>{MODEL_TIERS_UPDATED}</time>; tools tiers from 2026-07-27.</strong> Both are operator workflow preferences, not matched-workload benchmark tests. The December 3 refresh promotes the November 2026 supercycle (Claude Fable 5.2, GPT-6.2 Astra and Sol, Gemini 4 Neon, Carbon, and Hydrogen, Claude Sonnet 5.5 and Haiku 5.5, Kimi K3.1 Pro, Qwen4 Max, and Muse Wonder), graduating Gemini 4 out of the legacy Google Flash row into SSS, SS, and S.
+      <strong>Model tiers updated <time datetime={MODEL_TIERS_UPDATED}>{MODEL_TIERS_UPDATED}</time>; tools tiers from 2026-07-27.</strong> These placements reflect Vlad’s workflow at the time. Models released after that date can appear in the public rankings above without a personal tier.
     </p>
   </section>
 
@@ -193,6 +221,13 @@ const faqLd = {
   </section>
 
   <TierListBuilder client:load />
+
+  <CurrentModels />
+  <div class="container-prose pb-6 text-sm space-y-3">
+    <p>Put the reference into a trial: start with the <a href={`${base}/chapters/59-gemini-4-neon/`}>Gemini 4 Neon field guide</a>, alongside the <a href={`${base}/chapters/49-gpt-6-astra/`}>GPT-6 Astra</a> and <a href={`${base}/chapters/50-claude-fable-5-1/`}>Claude Fable 5.1</a> guides. All three are source-backed guides with proposed exercises, not completed comparative tests. The <a href={`${base}/chapters/54-claude-opus-5-5/`}>Claude Opus 5.5</a> and <a href={`${base}/chapters/55-claude-sonnet-5-5/`}>Claude Sonnet 5.5</a> field guides add one small same-task measurement, two runs per setting.</p>
+    <p style="color: rgb(var(--muted))">Before pricing a model switch off per-token rates, read <a href={`${base}/chapters/61-sticker-price-lies/`} class="link-inline">Chapter 61: Sticker Price Lies</a> for the December 2 comparison of task costs at identical token rates. The chapter uses the older Intelligence Index v5.0.2 snapshot.</p>
+    <p style="color: rgb(var(--muted))">As frontier task costs converge, private ground truth becomes the scarcest input. Read <a href={`${base}/chapters/60-data-gold-rush/`} class="link-inline">Chapter 60: The Data Gold Rush</a> alongside the December 2026 research note on <a href={`${base}/research-notes/#the-data-gold-rush-what-ai-labs-pay-for-private-data`} class="link-inline">The Data Gold Rush</a> for indicative private-data licensing ranges across repos, eval sets, and agent trajectories.</p>
+  </div>
 
   <section class="container-prose pt-12 pb-2" aria-labelledby="tier-faq-title">
     <h2 id="tier-faq-title" class="m-0 font-display text-2xl md:text-3xl leading-tight">Reading the evidence</h2>

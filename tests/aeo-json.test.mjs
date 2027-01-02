@@ -7,7 +7,7 @@ const read = (rel) => readFileSync(new URL(rel, import.meta.url), 'utf8');
 
 const benchmarksRoute = loadTs(new URL('../src/pages/benchmarks.json.ts', import.meta.url));
 const deprecationsRoute = loadTs(new URL('../src/pages/deprecations.json.ts', import.meta.url));
-const { AA_ATTRIBUTION, AA_TERMS_URL, AA_MODELS } = loadTs(new URL('../src/lib/artificial-analysis.ts', import.meta.url));
+const { AA_ATTRIBUTION, AA_TERMS_URL, AA_MODELS, AA_INDEX_VERSION, AA_SNAPSHOT, AA_AGENTIC_URL } = loadTs(new URL('../src/lib/artificial-analysis.ts', import.meta.url));
 const { LMARENA_SNAPSHOT } = loadTs(new URL('../src/lib/lmarena.ts', import.meta.url));
 const { MODEL_RELEASES } = loadTs(new URL('../src/lib/model-releases.ts', import.meta.url));
 const { MODEL_TIERS, MODEL_TIERS_UPDATED } = loadTs(new URL('../src/lib/model-tiers.ts', import.meta.url));
@@ -27,9 +27,21 @@ test('/benchmarks.json emits valid machine-readable JSON with AA attribution, te
   assert.equal(data.modelReleases.count, MODEL_RELEASES.length);
   assert.equal(data.artificialAnalysis.attribution, AA_ATTRIBUTION);
   assert.equal(data.artificialAnalysis.termsUrl, AA_TERMS_URL);
-  assert.equal(data.artificialAnalysis.models.length, AA_MODELS.length);
+  assert.deepEqual(data.artificialAnalysis.models, AA_MODELS);
+  assert.equal(data.artificialAnalysis.indexVersion, AA_INDEX_VERSION);
+  assert.equal(data.artificialAnalysis.capturedDate, AA_SNAPSHOT);
+  assert.equal(data.artificialAnalysis.codingAgents.sourceUrl, AA_AGENTIC_URL);
+  assert.match(data.artificialAnalysis.codingAgents.note, /Coding Agent Index/);
   assert.equal(data.lmarena.snapshotDate, LMARENA_SNAPSHOT);
-  assert.ok(Array.isArray(data.lmarena.boards) && data.lmarena.boards.length > 0);
+  assert.equal(data.lmarena.boards.length, 11);
+  assert.match(data.lmarena.dateNote, /deprecated voteCutoffISOString.*Neither field gives the time of the last vote/);
+  for (const { source } of data.lmarena.boards) {
+    assert.ok(source.publishedISOString);
+    assert.equal(source.voteCutoffISOString, source.publishedISOString, 'legacy date alias');
+  }
+  assert.equal(data.lmarena.agentBoard[0].score, 1441);
+  assert.equal(data.lmarena.agentBoard[0].net, '34.16% ± 2.51%');
+  assert.match(data.lmarena.agentMeta.legacyMetric, /Net Improvement Score/);
   assert.equal(data.operatorModelTiers.updatedDate, MODEL_TIERS_UPDATED);
   assert.deepEqual(data.operatorModelTiers.tiers.SSS, MODEL_TIERS.SSS);
 });

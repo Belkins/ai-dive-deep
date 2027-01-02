@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { loadTs } from './helpers/load-ts.mjs';
 
 const modelReleases = loadTs(new URL('../src/lib/model-releases.ts', import.meta.url));
-const aaSnapshot = loadTs(new URL('../src/lib/artificial-analysis.ts', import.meta.url));
+const aaSnapshot = loadTs(new URL('../src/lib/aa-december-2026.ts', import.meta.url));
 const routerMod = loadTs(new URL('../src/widgets/ModelEffortRouter.tsx', import.meta.url));
 
 const {
@@ -18,7 +18,7 @@ const {
   resolveModelRoute,
 } = routerMod;
 
-test('all 9 router models align to the decimal with model-releases.ts and artificial-analysis.ts', () => {
+test('all 9 router models align to the decimal with model-releases.ts and aa-december-2026.ts', () => {
   const releaseById = new Map(modelReleases.MODEL_RELEASES.map((m) => [m.modelId, m]));
   const aaByPrefix = (name) => aaSnapshot.AA_MODELS.find((m) => m.model.startsWith(name));
 
